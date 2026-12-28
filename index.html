@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');</script>
+<title>Nexvon Fluency — Domine qualquer idioma assistindo ao que você ama</title>
+<meta name="description" content="Aprenda inglês, espanhol e mais de 40 idiomas com filmes, séries, YouTube, podcasts e livros. Legendas bilíngues, dicionário com IA, parceira de conversação e Anki. Pagamento único, acesso vitalício.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050b1d; --bg2:#071330; --bg3:#0a1a40;
+  --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
+  --border:rgba(255,255,255,.10); --border-gold:rgba(246,200,92,.35);
+  --text:#f3f6ff; --muted:#a8b5d6; --faint:#7d8cb4;
+  --gold:#f6c85c; --gold2:#ffe19a; --gold-deep:#e3a534;
+  --blue:#4ea8ff; --cyan:#67e8f9;
+  --radius:18px;
+  --shadow-gold:0 18px 50px -18px rgba(246,200,92,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg); color:var(--text);
+  -webkit-font-smoothing:antialiased; line-height:1.55;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+em{font-family:'Playfair Display',serif; font-style:italic; font-weight:600; color:var(--gold2)}
+::selection{background:rgba(246,200,92,.3)}
+.container{width:min(1180px,92%);margin:0 auto}
+section{position:relative;padding:96px 0;overflow:hidden}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold2);border:1px solid var(--border-gold);border-radius:999px;
+  padding:8px 16px;background:rgba(246,200,92,.07);margin-bottom:22px;
+}
+h2.title{font-size:clamp(30px,4.6vw,52px);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;max-width:820px}
+h2.title em{text-transform:none}
+.lead{color:var(--muted);font-size:clamp(15px,1.6vw,18px);max-width:640px;margin-top:18px}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* ===== Botões ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-weight:700;font-size:15.5px;border-radius:14px;padding:16px 28px;
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;cursor:pointer;border:none;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold-deep));color:#1c1304;
+  box-shadow:var(--shadow-gold);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 24px 60px -16px rgba(246,200,92,.6)}
+.btn-ghost{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:var(--border-gold);background:rgba(246,200,92,.08)}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+
+/* ===== Glow orbs ===== */
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.orb.gold{background:radial-gradient(circle,rgba(246,200,92,.55),transparent 70%)}
+.orb.blue{background:radial-gradient(circle,rgba(78,168,255,.55),transparent 70%)}
+.float-slow{animation:floaty 9s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+
+/* ===== Nav ===== */
+header.nav{position:sticky;top:0;z-index:50;background:rgba(5,11,29,.78);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+header.nav.scrolled{border-color:var(--border);background:rgba(5,11,29,.92)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:38px;width:auto;border-radius:8px;object-fit:cover}
+.brand .name{font-weight:800;letter-spacing:.06em;font-size:15px}
+.brand .name small{display:block;font-weight:600;color:var(--gold2);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase}
+.nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--gold2)}
+.nav .btn{padding:11px 20px;font-size:14px}
+.burger{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:9px 12px;font-size:18px;cursor:pointer}
+.mobile-menu{display:none;flex-direction:column;gap:4px;padding:10px 4% 18px}
+.mobile-menu a{padding:11px 14px;border-radius:10px;color:var(--muted);font-weight:600}
+.mobile-menu a:hover{background:var(--surface2);color:var(--gold2)}
+.mobile-menu.open{display:flex}
+
+/* ===== Hero ===== */
+.hero{padding:70px 0 60px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,60px);font-weight:800;line-height:1.06;letter-spacing:-.025em;text-transform:uppercase}
+.hero h1 em{text-transform:none}
+.hero p.sub{color:var(--muted);font-size:clamp(15.5px,1.6vw,18.5px);margin-top:22px;max-width:560px}
+.trust{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:30px;color:var(--muted);font-size:13.5px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:8px}
+.trust b{color:var(--gold2)}
+/* player mockup */
+.player{
+  position:relative;background:linear-gradient(160deg,rgba(20,38,84,.85),rgba(8,16,40,.95));
+  border:1px solid var(--border);border-radius:22px;padding:18px;
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.8);
+}
+.player-top{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e63946;box-shadow:0 0 10px #e63946}
+.screen{
+  border-radius:14px;aspect-ratio:16/9.4;position:relative;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 20% 10%,rgba(78,168,255,.28),transparent 55%),
+    radial-gradient(120% 100% at 90% 90%,rgba(246,200,92,.18),transparent 55%),
+    linear-gradient(180deg,#0c1d44,#070f26);
+  border:1px solid rgba(255,255,255,.08);
+}
+.screen .fake-title{position:absolute;left:18px;top:16px;font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.55);text-transform:uppercase;font-weight:700}
+.screen .scene{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:26px}
+.sub-en{font-size:clamp(13px,1.5vw,17px);font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.sub-pt{font-size:clamp(12px,1.3vw,14.5px);color:var(--gold2);font-weight:600;text-shadow:0 2px 10px rgba(0,0,0,.9);margin-top:4px}
+.word-lookup{
+  position:absolute;top:38%;right:8%;background:rgba(8,16,40,.95);border:1px solid var(--border-gold);
+  border-radius:12px;padding:12px 14px;width:178px;font-size:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.8);
+  animation:pop 4s ease-in-out infinite;
+}
+.word-lookup b{color:var(--gold2);font-size:13px}
+.word-lookup .tr{color:var(--text);margin:4px 0 6px}
+.word-lookup .ex{color:var(--faint);font-size:11px;font-style:italic}
+@keyframes pop{0%,72%,100%{opacity:0;transform:translateY(8px) scale(.96)}82%,95%{opacity:1;transform:translateY(0) scale(1)}}
+.controls{display:flex;align-items:center;gap:12px;margin-top:14px}
+.chip{font-size:12px;font-weight:700;color:var(--cyan);background:rgba(103,232,249,.08);border:1px solid rgba(103,232,249,.25);border-radius:999px;padding:7px 13px}
+.chip.gold{color:var(--gold2);background:rgba(246,200,92,.08);border-color:var(--border-gold)}
+.progress{flex:1;height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress i{display:block;height:100%;width:38%;border-radius:999px;background:linear-gradient(90deg,var(--gold-deep),var(--gold2));animation:prog 6s ease-in-out infinite}
+@keyframes prog{0%{width:6%}55%{width:64%}100%{width:6%}}
+.float-chip{
+  position:absolute;display:flex;align-items:center;gap:8px;background:rgba(10,22,54,.92);
+  border:1px solid var(--border);border-radius:13px;padding:10px 14px;font-size:12.5px;font-weight:600;
+  box-shadow:0 16px 40px -14px rgba(0,0,0,.8);animation:floaty 6s ease-in-out infinite;
+}
+.float-chip .ic{font-size:16px}
+.fc1{top:-18px;right:26px}
+.fc2{bottom:64px;left:-26px;animation-delay:1.4s}
+.fc3{bottom:-20px;right:40px;animation-delay:2.6s}
+
+/* ===== Marquee ===== */
+.marquee{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:38px;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content}
+.marquee-track span{font-weight:800;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:38px}
+.marquee-track span b{color:var(--gold2)}
+.marquee-track .sep{color:var(--gold-deep)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ===== Pain section ===== */
+.pain{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:50px}
+.pain-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+  transition:transform .3s,border-color .3s,background .3s;
+}
+.pain-card:hover{transform:translateY(-5px);border-color:var(--border-gold);background:var(--surface2)}
+.pain-card .mock{height:118px;border-radius:13px;background:rgba(3,8,22,.6);border:1px solid var(--border);margin-bottom:20px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.pain-card h3{font-size:17px;font-weight:700;margin-bottom:8px}
+.pain-card p{color:var(--muted);font-size:13.8px}
+.solve{margin-top:14px;font-size:13px;font-weight:600;color:var(--gold2);display:flex;gap:8px;align-items:flex-start}
+.solve::before{content:"✦";color:var(--gold)}
+/* mock internals */
+.streak{display:flex;align-items:flex-end;gap:7px;height:64px}
+.streak i{flex:1;background:linear-gradient(180deg,var(--blue),rgba(78,168,255,.15));border-radius:4px 4px 2px 2px}
+.streak i:nth-child(7){background:linear-gradient(180deg,#ef476f,rgba(239,71,111,.15))}
+.price-row{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.12);padding:5px 2px}
+.price-row b{color:#ff8fa3}
+.player-mini{display:flex;flex-direction:column;gap:8px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1)}
+.bar i{display:block;height:100%;border-radius:99px;background:rgba(255,255,255,.14)}
+.saved{display:flex;gap:6px;flex-wrap:wrap}
+.saved i{width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.18)}
+.bubble{position:relative;align-self:flex-start;background:var(--surface2);border:1px solid var(--border);padding:12px 16px;border-radius:14px 14px 14px 4px;color:var(--muted);font-size:12.5px}
+.bubble .cross{position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;background:#ef476f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.deck{display:flex;flex-direction:column;gap:9px}
+.deck .card-mini{background:var(--surface2);border:1px solid var(--border);border-radius:9px;padding:8px 12px;font-size:12px;color:var(--muted)}
+.deck .card-mini.dim{opacity:.35}
+.maze{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center}
+.maze i{height:18px;border-radius:6px;background:rgba(255,255,255,.07)}
+.maze i.on{background:rgba(246,200,92,.35);border:1px solid var(--border-gold)}
+.maze .q{font-size:20px;color:var(--gold2);text-align:center}
+.pain-close{margin-top:46px;text-align:center}
+.pain-close p{color:var(--muted);max-width:640px;margin:0 auto 22px;font-size:16px}
+
+/* ===== Method ===== */
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.steps{display:flex;flex-direction:column;gap:22px;margin-top:36px}
+.step{display:flex;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+.step .num{font-family:'Playfair Display',serif;font-style:italic;font-size:30px;color:var(--gold2);min-width:44px}
+.step h3{font-size:17px;font-weight:700;margin-bottom:6px}
+.step p{color:var(--muted);font-size:14px}
+.demo{background:linear-gradient(160deg,rgba(20,38,84,.85),rgba(8,16,40,.95));border:1px solid var(--border);border-radius:22px;padding:22px}
+.demo-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:16px}
+.demo-lines{display:flex;flex-direction:column;gap:10px}
+.demo-line{background:rgba(3,8,22,.55);border:1px solid var(--border);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.demo-line .en{font-weight:600}
+.demo-line .pt{color:var(--gold2);font-size:12.5px;margin-top:3px}
+.demo-line.active{border-color:var(--border-gold)}
+.demo-line.active .en::after{content:" ◀ ouvindo";color:var(--cyan);font-size:11px;font-weight:700;margin-left:8px}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* ===== Tools ===== */
+.tools{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px 24px;
+  transition:transform .3s,border-color .3s;position:relative;overflow:hidden;
+}
+.tool-card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 200px at 20% 0%,rgba(78,168,255,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.tool-card:hover::before{opacity:1}
+.tool-card:hover{transform:translateY(-5px);border-color:var(--border-gold)}
+.tool-card .idx{font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:var(--faint);margin-bottom:14px}
+.tool-card .tic{width:46px;height:46px;border-radius:13px;background:rgba(246,200,92,.1);border:1px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:16px}
+.tool-card h3{font-size:16.5px;font-weight:700;margin-bottom:8px}
+.tool-card p{color:var(--muted);font-size:13.8px}
+
+/* ===== Journey ===== */
+.journey-wrap{margin-top:52px;position:relative}
+.journey-wrap::before{content:"";position:absolute;left:27px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--gold-deep),var(--blue));opacity:.35}
+.phase{position:relative;display:grid;grid-template-columns:56px 1fr;gap:24px;margin-bottom:22px}
+.phase .node{width:56px;height:56px;border-radius:16px;background:var(--bg3);border:1px solid var(--border-gold);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold2);z-index:1;box-shadow:0 0 0 6px rgba(246,200,92,.06)}
+.phase-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;transition:border-color .3s,transform .3s}
+.phase-card:hover{border-color:var(--border-gold);transform:translateX(4px)}
+.phase-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
+.phase-top h3{font-size:18px;font-weight:700}
+.phase-top .when{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(103,232,249,.3);background:rgba(103,232,249,.07);padding:5px 12px;border-radius:999px}
+.phase-card p{color:var(--muted);font-size:14px}
+.tool-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tool-tags span{font-size:12px;font-weight:700;color:var(--gold2);background:rgba(246,200,92,.08);border:1px solid var(--border-gold);border-radius:999px;padding:6px 13px}
+.phase-result{margin-top:12px;font-size:13px;font-weight:600;color:var(--cyan)}
+
+/* ===== Stats ===== */
+.stats{padding:60px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stat{text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:28px 16px}
+.stat b{display:block;font-size:clamp(26px,3vw,38px);font-weight:800;color:var(--gold2)}
+.stat span{color:var(--muted);font-size:13px;font-weight:600}
+
+/* ===== Pricing ===== */
+.pricing{background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.price-card{
+  max-width:680px;margin:48px auto 0;background:linear-gradient(170deg,rgba(246,200,92,.10),rgba(255,255,255,.03));
+  border:1px solid var(--border-gold);border-radius:26px;padding:38px 34px;box-shadow:0 40px 90px -30px rgba(246,200,92,.25);
+}
+.old{color:var(--faint);text-decoration:line-through;font-size:18px;font-weight:600}
+.price-big{font-size:clamp(40px,6vw,58px);font-weight:800;letter-spacing:-.02em;color:var(--gold2);line-height:1}
+.price-big span{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:10px;letter-spacing:0}
+.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+@media(max-width:960px){.pay-grid{grid-template-columns:1fr}}
+.pay-opt{background:rgba(3,8,22,.55);border:1px solid var(--border);border-radius:14px;padding:18px}
+.pay-opt .t{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-bottom:8px}
+.pay-opt .v{font-size:20px;font-weight:800}
+.pay-opt .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pay-opt.hot{border-color:var(--border-gold)}
+.checklist{list-style:none;margin:22px 0 26px;display:grid;gap:11px}
+.checklist li{display:flex;gap:12px;font-size:14.5px;color:var(--text)}
+.checklist li::before{content:"✓";color:var(--gold2);font-weight:800}
+.guarantee{display:flex;gap:16px;align-items:center;background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.25);border-radius:16px;padding:18px 20px;margin-bottom:26px}
+.guarantee .g-ic{font-size:30px}
+.guarantee b{display:block;font-size:15px}
+.guarantee span{color:var(--muted);font-size:13px}
+
+/* ===== FAQ ===== */
+.faq-list{max-width:820px;margin:44px auto 0;display:flex;flex-direction:column;gap:14px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;color:var(--text);font-family:inherit;font-size:15.5px;font-weight:700;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer}
+.faq-q .plus{color:var(--gold2);font-size:22px;transition:transform .3s;flex-shrink:0}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 22px 20px;color:var(--muted);font-size:14.5px}
+
+/* ===== Vídeo de apresentação ===== */
+.video-sec{padding:60px 0}
+.video-shell{position:relative;max-width:920px;margin:36px auto 0;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:#000;box-shadow:0 40px 90px -30px rgba(0,0,0,.8)}
+.video-shell video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.video-poster{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0a1533}
+.video-frame{width:100%;height:100%;aspect-ratio:16/9;border:0;display:block;background:#050b1c}
+.video-brand{position:absolute;left:1%;top:2.2%;z-index:3;width:17%;pointer-events:none;background:#08132e;border:1px solid rgba(212,175,55,.35);border-radius:8px;padding:3px 5px;box-sizing:border-box}
+.video-brand img{display:block;width:100%;height:auto}
+.video-cta{text-align:center;margin-top:18px}
+.video-cta h3{font-size:clamp(20px,3vw,30px);font-weight:800;text-transform:uppercase}
+.video-cta h3 em{color:var(--gold2)}
+.video-cta p{color:var(--muted);font-size:14px;max-width:480px;margin:8px auto 0}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:40px!important}
+.pw-eye{position:absolute;right:8px;top:12px;background:none;border:0;cursor:pointer;font-size:15px;color:var(--muted);padding:4px 6px;line-height:1}
+.video-play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;cursor:pointer;background:radial-gradient(60% 60% at 50% 40%,rgba(78,168,255,.14),transparent 70%)}
+.video-play .pbtn{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-size:28px;color:#1c1304;box-shadow:var(--shadow-gold);transition:transform .25s}
+.video-play:hover .pbtn{transform:scale(1.08)}
+.video-play span{font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);text-shadow:0 2px 10px #000}
+.video-cta-end{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:26px;background:rgba(5,11,29,.84);backdrop-filter:blur(6px)}
+.video-cta-end.show{display:flex}
+.video-cta-end h3{font-size:clamp(20px,3vw,30px);font-weight:800;text-transform:uppercase}
+.video-cta-end p{color:var(--muted);font-size:14px;max-width:460px}
+
+/* ===== Pré-cadastro (lead) ===== */
+.lead-modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,7,20,.82);backdrop-filter:blur(8px)}
+.lead-modal.open{display:flex}
+.lead-card{position:relative;width:min(540px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,#0c1c42,#07122b);border:1px solid var(--border-gold);border-radius:22px;padding:30px;box-shadow:0 40px 100px -30px rgba(0,0,0,.9)}
+.lead-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:16px;cursor:pointer}
+.lead-card h3{font-size:21px;font-weight:800;text-transform:uppercase;padding-right:40px}
+.lead-card .sub{color:var(--muted);font-size:13.5px;margin:8px 0 20px}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lead-field{display:flex;flex-direction:column;gap:6px}
+.lead-field.full{grid-column:1/-1}
+.lead-field label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.lead-field input,.lead-field select{background:rgba(3,8,22,.6);border:1px solid var(--border);border-radius:12px;padding:13px 14px;color:var(--text);font-family:inherit;font-size:14px;outline:none}
+.lead-field input:focus,.lead-field select:focus{border-color:var(--border-gold)}
+.lead-lock{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);margin:16px 0}
+.lead-note{font-size:11.5px;color:var(--faint);text-align:center;margin-top:12px}
+.lead-success{text-align:center}
+.lead-summary{background:rgba(212,175,55,.07);border:1px solid var(--border-gold);border-radius:12px;padding:12px 14px;font-size:12.5px;text-align:left;margin:14px 0;line-height:1.7;white-space:pre-line}
+.btn-whats{background:#25D366;color:#fff;justify-content:center}
+.btn-whats:hover{background:#1eb85b;color:#fff}
+.lead-mini{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;margin-top:12px;text-decoration:underline;font-family:inherit}
+.lead-mini:hover{color:var(--text)}
+
+/* ===== Overlay de acesso: admin / operador / afiliado ===== */
+.app-overlay{position:fixed;inset:0;z-index:130;display:none;background:radial-gradient(1100px 520px at 50% -10%,rgba(78,168,255,.13),transparent 60%),var(--bg);overflow-y:auto}
+.app-overlay.open{display:block}
+.app-top{position:sticky;top:0;z-index:5;background:rgba(5,11,29,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:13px 0}
+.app-top .container{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.app-brand{display:flex;align-items:center;gap:12px;font-weight:800}
+.app-brand img{height:34px;border-radius:8px}
+.app-brand small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.app-body{width:min(1120px,94%);margin:0 auto;padding:32px 0 90px}
+.app-body h2{font-size:clamp(24px,3vw,34px);text-transform:uppercase;font-weight:800;margin-bottom:6px}
+.app-body .sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+.app-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:18px}
+.app-card h3{font-size:16px;font-weight:800;margin-bottom:14px;color:var(--gold2)}
+.app-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.app-tab{background:var(--surface2);border:1px solid var(--border);color:var(--muted);border-radius:12px;padding:10px 16px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit}
+.app-tab.active{background:rgba(246,200,92,.14);border-color:var(--border-gold);color:var(--gold2)}
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px}
+.stat b{font-size:25px;font-weight:800;color:var(--gold2);display:block}
+.stat span{font-size:12.5px;color:var(--muted)}
+.app-table{width:100%;border-collapse:collapse;font-size:13px}
+.app-table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:10px 12px;border-bottom:1px solid var(--border)}
+.app-table td{padding:12px;border-bottom:1px solid var(--border);vertical-align:top}
+.app-table tr:hover td{background:rgba(255,255,255,.025)}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.badge.pendente{background:rgba(245,158,11,.16);color:#fbbf24}
+.badge.pago{background:rgba(34,197,94,.16);color:#4ade80}
+.badge.cancelado,.badge.rejeitado{background:rgba(239,68,68,.16);color:#f87171}
+.badge.aprovado{background:rgba(34,197,94,.16);color:#4ade80}
+.app-field{margin-bottom:12px}
+.app-field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.app-field input,.app-field select{width:100%;background:rgba(0,0,0,.30);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);font-family:inherit;font-size:14px}
+.app-field input:focus{outline:none;border-color:var(--border-gold)}
+.app-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{padding:7px 12px;font-size:12px;border-radius:10px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:inherit}
+.mini.gold{background:rgba(246,200,92,.16);color:var(--gold2);border-color:var(--border-gold)}
+.mini.red{background:rgba(239,68,68,.14);color:#f87171;border-color:rgba(239,68,68,.3)}
+.mini.green{background:rgba(34,197,94,.14);color:#4ade80;border-color:rgba(34,197,94,.3)}
+.mini.whats{background:#25D366;color:#fff;border-color:rgba(37,211,102,.4)}
+.app-hide{display:none!important}
+#appOverlay.open ~ .lead-modal{z-index:140}
+#kycBody img{max-width:100%;max-height:280px;border-radius:10px;margin:8px 0}
+.login-ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.login-way{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px}
+.login-way h4{font-size:16px;font-weight:800;margin-bottom:6px;color:var(--gold2)}
+.login-way p{font-size:13px;color:var(--muted);margin-bottom:16px}
+.login-way .switch{font-size:12.5px;color:var(--gold2);cursor:pointer;text-decoration:underline;margin-top:12px;display:inline-block}
+.lead-data{font-size:11.5px;color:var(--faint);margin-top:4px;line-height:1.6}
+.login-alert{background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.42);color:#fecaca;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.55;margin:10px 0;white-space:pre-line}
+.login-alert.ok{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.42);color:#bbf7d0}
+.login-status{font-size:11.5px;color:var(--faint);margin:8px 0 0;line-height:1.55}
+.app-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.app-toolbar input,.app-toolbar select{background:rgba(0,0,0,.30);border:1px solid var(--border);border-radius:11px;padding:9px 12px;color:var(--text);font-family:inherit;font-size:13px}
+.perm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 14px;margin:12px 0}
+.perm-item{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text)}
+.perm-item input{width:auto}
+.fin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.fin-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px}
+.fin-card b{display:block;font-size:22px;color:var(--gold2);font-weight:800}
+.fin-card span{font-size:12px;color:var(--muted)}
+.tax-row{display:grid;grid-template-columns:34px 1fr 130px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
+.tax-row:last-child{border-bottom:0}
+.tax-row label{font-size:13.5px}
+.tax-note{font-size:12px;color:var(--faint);line-height:1.6;margin:10px 0}
+.ledger-form{display:grid;grid-template-columns:1fr 1fr 1.6fr 120px 120px auto;gap:10px;align-items:end;margin:12px 0}
+.ledger-form .app-field{margin:0}
+.split-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.time-pill{display:inline-block;background:rgba(78,168,255,.14);color:#93c5fd;border:1px solid rgba(78,168,255,.25);border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700}
+@media(max-width:860px){.app-grid{grid-template-columns:repeat(2,1fr)}.login-ways{grid-template-columns:1fr}.app-row{grid-template-columns:1fr}.app-table{font-size:12px}.app-table .hide-sm{display:none}.fin-grid{grid-template-columns:repeat(2,1fr)}.split-2{grid-template-columns:1fr}.ledger-form{grid-template-columns:1fr 1fr}.tax-row{grid-template-columns:28px 1fr 100px}.perm-grid{grid-template-columns:repeat(2,1fr)}
+.pay-opt button{width:100%;margin-top:12px;padding:11px 12px;font-size:13px;border-radius:11px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:120;background:#0c1c42;border:1px solid rgba(34,197,94,.45);color:var(--text);padding:14px 22px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== Chat flutuante WhatsApp ===== */
+.wa-fab{position:fixed;right:18px;bottom:18px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -8px rgba(37,211,102,.55);cursor:pointer;border:none;transition:transform .25s}
+.wa-fab:hover{transform:scale(1.08)}
+.wa-fab svg{width:30px;height:30px;fill:#fff}
+.wa-fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(37,211,102,.5);animation:wapulse 2.2s ease-out infinite}
+@keyframes wapulse{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.wa-panel{position:fixed;right:18px;bottom:88px;z-index:90;width:min(332px,calc(100vw - 36px));background:linear-gradient(170deg,#0c1c42,#07122b);border:1px solid var(--border-gold);border-radius:18px;overflow:hidden;display:none;box-shadow:0 24px 60px -20px rgba(0,0,0,.85)}
+.wa-panel.open{display:block}
+.wa-head{background:linear-gradient(135deg,#0e2a5e,#0a1c40);padding:15px 16px;display:flex;gap:12px;align-items:center}
+.wa-head img{width:42px;height:42px;border-radius:12px;object-fit:cover}
+.wa-head b{font-size:14.5px;display:block}
+.wa-head span{font-size:12px;color:#7ee2a8}
+.wa-body{padding:14px;display:flex;flex-direction:column;gap:9px}
+.wa-msg{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:12px 12px 12px 4px;padding:11px 13px;font-size:13px}
+.wa-chip{text-align:left;background:rgba(37,211,102,.1);border:1px solid rgba(37,211,102,.35);color:var(--text);border-radius:12px;padding:11px 13px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .2s}
+.wa-chip:hover{background:rgba(37,211,102,.22)}
+.wa-foot{padding:0 14px 13px;font-size:11px;color:var(--faint);text-align:center}
+
+/* ===== Final CTA ===== */
+.final{text-align:center;padding:110px 0}
+.final h2{font-size:clamp(30px,4.6vw,50px);font-weight:800;text-transform:uppercase;line-height:1.1;letter-spacing:-.02em}
+.final p{color:var(--muted);max-width:560px;margin:20px auto 0}
+footer{border-top:1px solid var(--border);padding:44px 0 30px;background:var(--bg2)}
+.foot{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.foot img{height:54px;border-radius:10px}
+.foot .meta{color:var(--faint);font-size:13px;text-align:right}
+.foot .meta a{color:var(--gold2);font-weight:600}
+
+/* ===== Reveal ===== */
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.js .reveal{opacity:0;transform:translateY(26px)}
+.js .reveal.in{opacity:1;transform:none}
+[data-delay="1"]{transition-delay:.08s}[data-delay="2"]{transition-delay:.16s}[data-delay="3"]{transition-delay:.24s}[data-delay="4"]{transition-delay:.32s}
+
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  .hero-grid,.method-grid{grid-template-columns:1fr;gap:40px}
+  .pain-grid,.tools-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .nav .btn{display:none}
+  .burger{display:block}
+}
+@media(max-width:600px){
+  section{padding:70px 0}
+  .pain-grid,.tools-grid{grid-template-columns:1fr}
+  .pay-grid{grid-template-columns:1fr}
+  .lead-grid{grid-template-columns:1fr}
+  .float-chip{display:none}
+  .foot .meta{text-align:left}
+  .brand .name{display:none}
+  .phase{grid-template-columns:44px 1fr;gap:14px}
+  .phase .node{width:44px;height:44px;font-size:14px}
+  .journey-wrap::before{left:21px}
+  .mobile-menu .btn{display:inline-flex;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== Nav ===== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/brand.jpg" alt="Nexvon Fluency">
+      <span class="name">NEXVON FLUENCY<small>Global Language Learning</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#dores">Por que trava</a>
+      <a href="#metodo">Como funciona</a>
+      <a href="#ferramentas">Ferramentas</a>
+      <a href="#jornada">Jornada do iniciante</a>
+      <a href="#comprar">Preço</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#admin" data-open="admin">Painel Admin</a>
+      <a href="#afiliados" data-open="aff">Afiliados</a>
+      <a href="#admin" data-open="admin">Acessar sistema</a>
+    </nav>
+    <button type="button" class="btn btn-gold lead-trigger">Quero começar</button>
+    <button class="burger" id="burger" aria-label="Abrir menu">☰</button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#dores">Por que trava</a>
+    <a href="#metodo">Como funciona</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#jornada">Jornada do iniciante</a>
+    <a href="#comprar">Preço</a>
+    <a href="#faq">Dúvidas</a>
+    <a href="#admin" data-open="admin">🔐 Painel Admin</a>
+    <a href="#afiliados" data-open="aff">🤝 Afiliados</a>
+    <a href="#admin" data-open="admin">🚀 Entrar no sistema</a>
+    <a class="btn btn-gold" href="#comprar">Quero começar agora</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="orb gold float-slow" style="width:420px;height:420px;top:-80px;right:-120px"></div>
+  <div class="orb blue" style="width:380px;height:380px;bottom:-120px;left:-140px"></div>
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow reveal">Método imersivo · 40+ idiomas · Pagamento único</span>
+      <h1 class="reveal" data-delay="1">Domine qualquer idioma <em>assistindo</em> ao que você ama.</h1>
+      <p class="sub reveal" data-delay="2">Transforme filmes, séries, YouTube, podcasts e livros nas suas aulas. Você assiste ao que gosta; o Nexvon Fluency ensina a entender, guardar e falar — sem mensalidade, sem lista de palavras soltas, sem vergonha de errar.</p>
+      <div class="btn-row reveal" data-delay="3">
+        <button type="button" class="btn btn-gold lead-trigger">Quero falar outro idioma</button>
+        <a class="btn btn-ghost" href="#metodo">Como funciona na prática</a>
+      </div>
+      <div class="trust reveal" data-delay="4">
+        <span>✦ <b>+2.000</b> alunos ativos</span>
+        <span>🌍 <b>40+</b> idiomas liberados</span>
+        <span>⭐ <b>4.9/5</b> de avaliação</span>
+        <span>🛡️ <b>7 dias</b> de garantia</span>
+      </div>
+    </div>
+
+    <div class="reveal" data-delay="2">
+      <div class="player">
+        <div class="player-top"><span class="dot"></span><span>Netflix · Série no original</span><span style="margin-left:auto;color:var(--gold2)">legendas bilíngues ON</span></div>
+        <div class="screen">
+          <span class="fake-title">Night Letters · S01E03</span>
+          <div class="scene">
+            <div style="text-align:center">
+              <div class="sub-en" id="subEn">"I can't believe she finally said <span style="color:var(--gold2)">goodbye</span>…"</div>
+              <div class="sub-pt" id="subPt">"Não acredito que ela finalmente disse adeus…"</div>
+            </div>
+          </div>
+          <div class="word-lookup">
+            <b>goodbye</b>
+            <div class="tr">adeus / tchau</div>
+            <div class="ex">"She waved goodbye at the door."</div>
+          </div>
+        </div>
+        <div class="controls">
+          <span class="chip">0.75× velocidade</span>
+          <span class="chip gold">🔁 repetir frase</span>
+          <div class="progress"><i></i></div>
+        </div>
+        <div class="float-chip fc1"><span class="ic">🤖</span> Aria: treine a fala agora</div>
+        <div class="float-chip fc2"><span class="ic">📘</span> dicionário com IA</div>
+        <div class="float-chip fc3"><span class="ic">🃏</span> enviar flashcard ao Anki</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Vídeo de apresentação ===== -->
+<section class="video-sec" id="apresentacao">
+  <div class="container center">
+    <span class="eyebrow reveal">Apresentação oficial · Nexvon Fluency</span>
+    <h2 class="title reveal" data-delay="1" style="margin:0 auto">Conheça o <em>Nexvon</em> em 1 minuto.</h2>
+    <div class="video-shell reveal" data-delay="2">
+      <iframe id="apresentaVideo" class="video-frame" src="https://drive.google.com/file/d/1zmNWNCY8ZMZHzyh3qYVF2vs6jgVvkiKR/preview" title="Apresentação oficial Nexvon Fluency" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+      <div class="video-brand" id="videoBrand"><img alt="Nexvon Fluency" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOgAAABACAYAAAAQ5jv7AABx3ElEQVR4nL39d5wlR3n3gX6ruvvkyXFz3tWutLvKGaGEJEAiJ4EIstHrgI2xsbGxjcHG1xgHsHmNTTQ5GiwEEggQEqCctdLmOBsmhzMnd6qq+0eHc0Zgg3Q/9+2PVjNzTofqqif+nlCC53iI0lojhADAGPPsb4m/AgzGgMCAMQgAkZyvMYDEIETHOUIgJVhS4EhwJOQcQy4DRUfSnRcMdVnkbCg40JOXdBcdZDZL7/Ao69ZvQtrdPPTEcXYfW+TkXBNX+Ti5PG6gmZqr09MzyOjarZQ2XMDas7bTs3aQoTUleoqCpg+ZnENBGloLPscO1jl0pMrceJnKxEkas+OEjSlUcx6/WSZ0Kyi/iQo9tPYxYYA2Gq11NDdGx/+i+dDxz2Sukp/GmHTehEnOiH8RgDGY9IT4Zzxf8QnPWgbRcS0IKdMbi2i206uEkNEYMRghwUTfJKMznWNIfhcGgWw/o/OxxjxrOB0niY73jscu4vdfen77dLPkReJPO6ZQGDBCItDtOxiJECYdvBEiflJ0v2gOTPtJBhDxOhkDQiwZqjHxg5DRXUTHXCQ03rmeouN9Tft9BZJw4ZmOGfvVh/1cTo6eI37p79GLLB2oENEkyJQI2uNOlod4wpDRmklpsAVYAhwb8jb05iSDXRYr+jOs7M/QUzRkbcXGzSsZXb+e/hXLCcpldj12jIMzeR47FrLrqEtf0ebcLYOMDJXI2oYAyeCy5azbfBoTrRKfuOOn9Gy/jM2tAmu6G1SqIWWRYWhFlnXDNtdfOYi6YID7nxngvoeKTB/ppjmbwxUSSyu0CkCHGKOAEGNJUBohiRZag47fUSfvLARGt4mjzZyJQEvkWPtvAHTHl4aU6ZMbGSGW8CWY+D6iQ0h0MF9Cc6jkBkB0XkT0nQvbsf7pE5I3ij9PmKyD6hNhsPTcmGlM8r1ov0vMhCYWPmbJBHSe176ViZ+tiQWWiWfbJGMw8WcyVRDGCIwwbYYVtK9LnoXBGBFdkkxsrFiESWVWPN54XuKJFUbGAkAgiZ6drMlzPX4tBm0+dNM3k99LL7r/F75PJnMp89Ie/RKZHU2QEDoiEqI3lsJgCbCkwZaQsSBvG7qykt48jHQJTluZY+e2IdZsXkNuaIShDaMIvUB5z14mj5bp6l+N0xTkMxOsHXBZM1qiWi1zz+Nj7Ny6misvWsF5Z/YzMGxx9fpNdC0/nf98wHBkd8D+Wg3jNSmtXkG1ZbNYDmmuMGwecLjqoj6GR3PceXeOw0+BMhqjNeiQEAVGoVEYFAYZMaCOiSB+bWlEvLxgZESEJhFiMTekixgzbCqAUyYWoFPOWqJkiRlEdMxzdGmHRoCUVFLGNgmhCoROvljKDCZltPg5JhKvJuFkk+i5SDMRa9E2E0RrLFKuTwYu4n+J0DFtBjAdQoz4ObG1Fc2bSN/ZxDSYXCBjZjfJeNp3adNmItuMSd8jFZbGpPNmUg5MLoqtmWSgJhWH8XgkoGIrw0rpO/m+k5cKF375dfyK41cyaOcN/6cjMVFSqUdCdEulamIpCBlrTaOjFxFgCYMjwZaQtQ0FG3rzMFiClb0Wm1bk2L6lhzMu3sHwmS+HXDcmeJBw8hRuuUyoJV5tkicfO0l3/2oGewfZuXUFOtvDpJjnZ0cNs60Jrr3uLFav6iNbCFjf62I3m8wvamwnQ667F7+ZoXzCo+h5HFpoMtaTYd3yAtuWF3n1y5ZzR1by9EMCFSjCoIVUHkYHYEIgjExcE0YmkwBpDCbWo8lUJIxnUgIznQouEckxYYKIrY+UMBKXgeSiWHvGUh4T665Yq4qUuBMhIFJmEujovA5m7zBwl2jxlEaFiJ8R3ct0nAu/TJvSoewTpoxZyESToeM7ReMwsbEgMCbWviKhGZM+S6T3aGtHgeh4lk5nKJE3ApEKvXSIOmXd9okGtDEIGc+NaQuBiJFNYnDE40iMaPUsjdu2KJ99NB+66Zu/ikn/RwbtZMy+lzx59bO/TzRmmynbBNchS9vnC4M0ApFOmkkFqCUMtjDY0pC1DAVb0psTDJcsVg84bF2VZ+e2frZdcgYDOy/GZEsYb4xgcj/zzxxn9nidPQfL2JkCm0ZgaEMXY/MWt969lwvOWcV7fusy3v+ZU5ycDtl7bJ7NZ2zC9RUHDo5h6iFZK8RYA4R+FktpFsZO8YKuCm+7ei37Z0J2HznKyNAWQjvkiisHEUbz6D0uoVdHBU0IWiCbYCS2LdBaE5gQow3aGLTWpD52LJVF4qsY0LErgEk0hI7psD2DEbPqzr9SiWcSf5DEjG7Pu4gJOJXz6XqJlOHaGrCDyVJjNtIS7etkxDiIRL0nyo0Ozuhc+ZSRU62DaPtw8Rki1l6JUtKdQigRUETMIuJ7CGNASBCqQ2B0zEOnghAp28dCj/Z3Ka2KJb+J1Kro9GA7LBbTaeomcyHAyOgexmCk7FinpbxU/v5ZdyV89j8x6i9l0P+NOTsZM/n7fz6S1dbRNcnLCxNPNEhB5HNKgSXBiZk0ZwuylqI7b7FmeZG1m1bSvXodfjiOqO5BVCao7x9j34MnmZpxKWYzrFpVZOc5o1RFHwcmqxw92eS6qwfJiiojvRblchcDw2sIdI4/+dv/5tZ7W2zbuZ3Lt0seOxFS9QN81UT7TWZOHEFNlxFji1w+MMpIeR/dpWXUQocrrhnFbTZ58icLBPVZlJ7GhC2kKtOVC+gbcCjk89hCgrYJFbieolL3mCvXcD2FtB2EdNAm8klFKtFj6jGxgWZMbEWZTvqOGSvx7VSbUoQgVooxoYEQKtU+kjbhahObnbGZnRiFCYEZEk1HaoZHYIqIvavoe5lqtvaSm47nJNonHT+k40m0TfyK8W1MKjTo0JptDdd+UCc41MmiIuWcjp/xOW0gLhFE8T2SdzRtVuwE54TptDzah0iAsQ4aR0RCKLF+IiHHEkXa95Inry5//6y74H/Wpr/AoL9Kcy4FhjrM2CXHEowMEEiTWDbJy0V+pxTEvmdk3toy0qS2ZejvyrFssITt2FDswW9MYlPHMi4zT5/kxNOLTE55ZHIOvX0FZppZvvylA+yfOc7qFct4x1svY3Z+kU998wB7jw/iqx6+9t3dhNYgd+/N07X2Qo7Plpn62RgDG85CBw2KOR+nSzE00s/AYIlbb7+PMzaHsLgfkxlg7chZ1Pq6ueaG9cxPnmKyYdgwmmHL0DI2jaxk48YC285dT09J0hqbYPrIPKfGG9T9PNou0dIWx+db/PThvTxzZBrP5CIzLtFigsi/NQkSTPR7TKhatH1FkXgJCZHLtgaUKS1EzB8JQRP5ZyLWSBqMFLFbKdCxf2lQGBMDHCYyCSNRIDFGxgSsSEAeYZ5tL5Golci/o4NXEjZKVVFMTzoWBimxtzk9QfnbJnT8PJnMRfteQhADMyA7LBMTz28CSgmS9ya2bmK3zCT3Mem5CbNFmjDRpLJDcCTznJgSEoSMNXAMGIlEqC09fhWT/o8m7i9jzmiizbPQwrZWTY1yudRXinwuAx2+WLJKiaknhMYWmrwN/UWHoZKFLWC+3GTjtlUUShYLhw8iLEPW9zn22AynTjXJZByGB4oU+rr44u3H+Nb9HnbvRk4/zeaW167jnsenyJ/qY89MhcDv4bYHp7j/0P04g2cjC4MIa5RcKYdTyOPPjrGxsIjdZfHju59iQFl0lYb56L9/iw+983LK80eYPNFAjzaoD6zihTecw/21E7gnqhw+cYzxsQUef8Zl1a4j9BQFo47NUMbGCV2C6aPUFuusXDbI5RecwS2vehX//IUH+OytT2BkNmKOBOlHowIPadnx/LZ9qU5A9NmuntAaS0SYoUx8TqOxhMYWhpwFORtsodHaEGhBYATaCAIduWJamEirJxpAyA6iVkQ6S4CQEYGbNtG1zb9IcnTCEMmXiVkq4suMbvt17RASsbJsO3lCGBK9npCY7LgkunkkMqSIBFGiXZUxaB3h1UJY0dgTc7xTa5q2FtaJOS/aJj6I2F9t69/kdaPrI0sRISMrRFjt77XACAVW9hd4qpNJn30sYdBEe/5PzAksBYJI4piJtRIPXJu2KRafl0xmcm3bWolMJikMOUdQyDqAoe6GZKRk9bohtp+7jb1PPsPMqTJDJcGG/gx+XWHZkmzewVOakgi58aWbMb0N7t+9yLUXrUeqKa55wQDXdG1AZMf48o9cfOt0KsYiF1hYrSbSzoCULE4vQH2CTRs0GctjsTfPl259jBsuXsa5mwtYwTyW79FaaDEzB1NFn9zWrWy5+ir++//O0TpZhWYD49bR9xxBBy0cArocWDNQ4vKzlnPBacPkVZWpA0+wwj/Fn775HCbna9z200MIaUdSXisKWcmKNavYf/AIlp1JTdnUekmRww4BaBRa+QgZaV5jFKVChq6cTc5SZERAKQuj/QUGevJ4rYDZsstsLaDiGVoKAh3/MxCoiABtx0EZA6FGCIMlDBqJEg7SyiAQaANpKCHWQNqEEIQdWsZgWZKMLQmVQisLpXQK0MhMFrBIgK3U1I1pRBiNFAJJiNQ+BSeiM9dXGOlgZ3IIGSG4tgnIWYpSIUuxu4eu7h6kLam3XGbmqszOVWm0AqRt41gZtBDoJMZpEm2twfeiGc5kkZaVAmbp2JL1SKwYNNprASoKLQoHkS0CdmzudlqfS4+ESZ+tRdMrfh3mBAj8Rl+nQSM6TJlEsiU+hU4mNyYkKWIjIzZ1pdBxOAVyjsCWBgtF1ob+ksWqwTx/+O7Xc+L4GKdOeDz52IP88c1n0uXXOH6sgpYWgbRYaLhsXNfPwEgfk0Ef3/v5cf7olosodOdoiD5cWeLYuMXHvjnHvfuKOKVh8t09iGyefPcARhvCeoXW9F6G2c+FO3vZummYbqfBi8508GePsjhfZ2JOMDYnmGj2USnsZCy/hWVnbmb/zx/h4VtvR1UOopuTGH8RghY6dDE6QAceGR1wwfoefvP6DWwaDOkvQt/yAZ6qjPLGP72NiisxSHzP44zNo9z635/jAx/8Z7781e8j7WwkjVOh1ultGTAha5d38brrL8KWIbYtcbJd/PTuhyhPzfLCCzbw4hvOo7e/QP/QckrdfVSn93Hy4EEmJsrMLLo0mhovNAQKPAUBDo2W4NGH9zE01MOmdX309hQYXTlIy9Pcc98RHn7yBEo4KC1QHRau1oqBvgw7TluGhUL5IUJKWs2Atct72HHW6UxNTBOGGqUNgRJ898ePM1fTGGFF75dobgwChRQaG82WNf2845YbGB3pQWvBYgMee/wAX/367TgZiy7HcM4Z63jF61/OGWduo78vpJhTSOMT+C7lisvYiTqPPHmSH931BAf2HaXuQiAzhBq0Mmij6SravPUN15HPZfnat+7i5MQClpMl0c3t6TfpGgz1Fnj3u95Ed49DMZej1bD50D//J8enqgg7i5AWdqan/L/xV6JJEyZ9zokKkT/U8SexX5lYDCQ+QEJKCfBgiEIqkblio7Etg2NJjDC4gUIQxUCllLS8gAtecAmLDY97n4YjhyY4c+sqVp+1kcre/eS6A4w2DPbm6A1zNHSG6QmXc87O8vs3byNbBI88d99/nI/+530sX7WFF1z5anYdn0QVu+hePcLQ2j6kVWTiwBytqQaeb7NvNsfxU4f57df43HTzGVB+Gi2b2BbYeFhG0CjP4zcOo5Ti6UrI9gt2MrbnMKcen0aJBYxwMPgYYUcCSjr4QnD/4UXC2/bysfdcTFdXC225bFwRsmlFkScOVdAyg7QEtgwZ6lvgE//xdizp8YUv/wjLLsSzGft0MZEIQIch60ZzvOv1q3BElcLoMLk1lzI1Pc0XHznKS64rcfl1ayEnsYorQXYztDFkw3mDEGpQGkIFYRj5v0iws4j8Wv7k9z7F/v0n+Nu/eg1Da7IgNVgFfq/ax//53U/z7dvux8oWUv9LKUXWDvnXv72RV1y7HhN6GK3x9QB/+pffYPr4Ca69ZA2r+voI3CZCWginSHNhgq/86HDEBMJaYvIaY9ACXK/JdVdcwtvftAGla8hsAeGs5qF77yf0fbKW5Ma3XMfv/8GrGFw1CFYAzeOErXm075ERiq5hi3XL8lx58Zn87m9cyuNPjPMvH/0GP3nwMFiZyE/Uip6szTtu3MmqkZAXXbKS33jXpzg1VcdyMrEwioVHrJhMGJCzAt72hs0Mr7VB5GksDPLv//6fGOVHFtIvxWv+9+MXvdZfxZ8JsyUkIuLPYkQ2Yc0OlzxxD2JEMTKTLBk9PgwNbmDwQoGvIv9GaU2pp8ALrzmbr//oMLtOFSkWDe9692tpVZvs3TPF7oPTnJxcwJawalUvdneBfdMBP31qEpl3sHu6WGxKsoVRuvu2cM+jFT70f2/DV2DnMizbsozrXr6Ksy7oJt9TRNp5rEyJbGGATLbAgw89ztT0NGOzNj992uOeJ2Yxlo0k5Ht3Pcrjjz2Ns7AffXwf48cW2HbxOYhcD8g8RmYwdiby7dwmuZxm9Yo+rKzDwckmU56gtGGAwqp+BpZ3s6w/hzEKo0N0GKBCRRguUizO8B+f+G3e9XuvwoQtMCpGDE30O1GKHkZjZwTFUUn3ugK50RyBV2F+ZopsFgZHuxA5gRENlHcC4+0HXQbjAi0wjegfTTBN0DVEWMYtH2ff4ePc++hJ3vWHn2XyyDjanSNoHKereJKPffRtXH7pdgKvhZQagUZqjz97x4t49TXDyOA4jlggX+ziU1/4GV++9SHufGSCP3r/l8mMjDK8ZZChjT0Mbchz81vOoy8fW1ZGg1EYFWB0LDS0ZqjL5uXXrCf0ThL4Uwhd5QffuYv/vu1eevKSv33fq3n/+66hp3gYv/IwYXU3mBZ2vpdMaYRMcRA7k0OHdbzGMbLqGS47z+Iz//EObrhyO8ZzESay+LQfoEyDbGmRK6/o5mtf/FPWr+pD+S7ChAgdgGqPDSCXMahgGt04jG4cxm2Ogwlj306BDp8zg9rw65u3Ma+lrEoMWSeSXSRZKSkAFONdpo3YJlkegTap6SswCbKP0oZGy+PKF13OifkWuxe3MjU9z8uvHkAd3cVTP9/F2NEqntEsX9aNsAzYUOrSXHXlJqpNhexZzlMHXf7gvd/g+GwXvhgldJZj7AGMq7BaLgunKhzYV6TRMJjARoU2KjAEbpnrzsvzoXe9mka9xS3v+zlCFFk7ajM2Pc6KoV4u2rmc7qJFLjuJWlRUDvUxcubZDK5dy+TiGL4fIPw6G1YXecWLz+d1N1zIpz75Az7/jUlMDjJD/RTW9qHCEL/VS6sVEPgBxhIYHURESohWdXJZj3/6pzfR21Pi7z78ZZRxQMpf8NGwLJz+Aey8hzaSoNVksdKgFYAWNtLKoXUTYTxqszUmj87he4pWw6NR9wkCjVIQhIow1GgNRkzR8ATGgTvvPYn93u/y0Y++ip5BQdiaZ7gXPv0fv8vrbvpHHtt1FGPgNdds46arR6A5BxZYuR6+9u2DfPCfv4enQViCex8/xTdvO8Rv3LQeP1hEGHjh1Zt5/SvO4jNffwKc3LMQUlCBxxUv3MBZZw9gch6ZzCDNRh//9C9fZKZh+LObz+Rtb9yC8o6BMGSsIkoVOHE84OT4LLVKg9D16C1l2LK+i/4+SRjUCbxT9GSr/POH38Lk3L/y0NPjCMuOcsIzWaweB0WLSy5bzle/9B7e9NYPc/joNLaTRxNnHBkDWpF1JI4U4PkoArRXQWgFWoGl26Gq/+V4ti/63E1c2knaS9L7TIrJIuIQgRBtfzPiWRMBDrG3HcVD4/QqDVJCEGpyBcFV17yAr901Rt2+kFrtNrKhz/4H9jB5qo5SsGK0ixUj3dgZsPKSlSMlMv0Fsr0r+MHP57nl3f/NbHMEKzeMlS1iWxZOPkc+nyd0m5SPzfJQxcerhxjPUChkCKoCt1HmxNExvMYqHn/qJJV6QE5WOXCwxV6gK1dm2+oSO1drarUZLKE4VnmMcGEl63buwD3+EGefvYXXvGwH11y9lhWjdSae2MtjDzxBPmPR0yMZXdWNyWax8gWmTgacPDEfYY4xWmtZAilcUC7GBFjWBO//m5fT11fivX/xKdzAIIWIAcVIi9qOg5AWyvfRgYdXb1CvBdQ1TM26EIYQekhbsv/xE/zxO7/CQgvqrsELIitXRVgQYWfoQkafKym47e4TDH/obv7mL6/CyXn4rQlW93l8+mO/w8tv/Af68/DWq1eycOgZhkrryA0N8/MHq/zRX32VhqeixHwhCLTi45/4ES+77rfp6TagAiynxW//1vV85/t7mK0HgJWGj7RW9BYtfv/3ryDbowmUhcz1891v7OXeJ05y2fZB3vWOS9F6EWUMWaeLJx9Z5NNf+BH3PXCQ2XItArJ0ZOVtXDXIb7zpPG58zXYsWcEEVUZ7Hf74dy/nzb/7JWphGD3fisWf0eBOcv4Fw3zzq3/OW972j+zeP450sgitY9pX2I6NCANUoxnxbKuK0SrSsEaTQtfP4XjuyfIm+p8hqVxZUm/QYdrGPmdyvonCwcaYFEhKULEY9EYbUGHAzp2bKXb3sX8mwBMrCLWFG2aYm2uRcRykUBRzgmJR0j3cjciAlBopDC03y2e/upup2jKKfSswVhZp2TiOjfJaNMqTWDmXXD7PwsI8lrRpVMoYHdLTXaSZ7+WBXfN85NN3c/raLJ963w5GipLv3HmEv/3sLgJKHD42w/d+/ARvuPZ01i3T+M0GJ04sp2/ZDs7cNsJvXjXCpeeOMlCooab28cR9ezg50cBTsGJkkOFuTdhq4BSHefqJQ8wueggrg0SigGxWIkwL41ZBCJRVR1iLvPP3zyGXuYV3/clnaHlBDONHWsa2M2hPYbxFtK/x3G78IMILAiMIGk2UV0VaLcK6x3jZsOCDryBMrGYiSE+QrBmgIv9EaYNv4JNffZr+ngzvuuVMEE20VWfb8uV84aNv5eAjj9CnFjBuQHWmyrGFHt7xp99hptxCCCuiCg1g8fSBaX7848O84dXL8b0Kvudx+uYtvPaVl/KJz9+FtsAYK9ZOAa+5/mwuunQFoV9BIFmcDvnXj/+QjIR3/dbFDC/P4Ht1stkid95xhHe857scn/ewHIkQdgwuCzCChw8s8NT7f8DYqUXe+87zQZUJGtNctL3I9o393Lt3HsuW2LZBhx5CK4ywUOE4Z+0Y4utf/EPe+LaP8vTek0grm0YrHMfGuB6hXwUDyi9A6oYsyWj+/x+DJoeIk4aT9KzoiCSFbGP/EbuaJDCs04VPwKWUU2VEHEoFvOiKs9h94ARudgfG7sJTRR49eJBlW/PkbR8VGLq6bOysJNedxzcGO1Pi6LjivR/+Ij94KCDXvRmZ72LFhq1MnxxHBwFoDxOGWJkMjfIJQldh2VmM1yJ0a0xON7CEZu3adfz2W89jXc8UMqjgVxd59WVFVg2ezTMHFxnqzXJkbIZV/Q64C+hmjWWlYxyprGLPKc1b3/lvXLZO8YF3X8TZF4/y04cmqIXRUr3m2i3kmvPoWoFmI+S+u56hHkqQMTEKiZAC1VwkaE3GIIoVhdXkBG+/cSVZ6xb+4M8+R6XWQkgn8l+xCGsuVqWMUoLQ+KlJJbQmqNQRbo1AgG1DxYNFvy1Y24dJf0TWUZTyoAEhDQ1l+MhnH2f98i5ecc1yQt1A1w9zwcZR+tnA+DNPUchqJso5/vwTd7H36HyMQMdhjPiJoVF87sv38ZLLX0XWakbBuOAoN7/xcr53+/2cKvsR/q8VPTmLm288E+HOYgIfOzPIbbfu4ZFnTnHFWaNcddk6gmYVieHg7gXe84EfcHTeQ9oOykgSxyp5J+FYNAOfj372Qc7fOco1l3YTei5dOYvzto1y7955pCVBBYSVMsaECOmAMKjqHFtX9vOVT/0Ob/2dT/PEM2MIGcU2LUuimy6hXwMh0LTiOVRoo9phyOdwPGcGNUsYMtadSTYGkPqj8ckanZ6ZABpRDopOr9MYpJEYpejtcjjntBG+dvcYKns1G7Z0cfyBLBWVQ+YFoumycs0Apd4Cu07A3FiVR3ZP0DfYQ8/gSm794UmyA9sRlgVGMH1iHNvJEZKJYrhCkM3mqVfmEVqjpEQFHq3KDCZ0gUXeftNpLCtMETbnsdGYMCSrKly0WnF6r8T1mpy7vIenjyzSVBZd+Sz7Txyi2txIaWgT9e4iZ5y9mm/fsZ+RtcPc9dAkvoErzlnBi87sJVioYXX109Qljo3XaWkZ5ePqCK7XoUHVGoTBIlJaCNvGzmfQJsSnylteup7+7nfwm+/6JLPzTQB0oPHm61iVBgabMK8S1A6tFMFiFZpVBIblg0P8w9/chOtbCBHlCmulUGGIMRrpFPjSrffz+DPHEFKmlTRx7J55L+AD//Ygq0eu5qzNGQK/iWoeZ82yUdz6RiaPj/Oprx/grseOR2bds3LcouQUiwefOsHjuxa4dAeEQQulmmxeOcwLLtnJl257CCEtIORlV23l7I1ZWhOT6NAwp7v490/djQauvHInOctHVes4dp5vfeMJdp+sRwxlrDSxv7MAQBsB0qYeKm7//n5edNHFGNXAGJfT1vVgAZZlgdKE1QZChxgjEbZEEOBTYevIKF/75G/z5t/5JI/sOhrPs8ar1ZGtJkiBygVIGcU0hDEdSfm//vHcTdyOX5LKAQRRaZExUXqH6aiCSH9JkhSiSSI2fYkZVaPRKmTVYImJ3U8zu7gRM9SL21SEoaTcUJyoSFYYaPmK6YUst/z9/SyERTxt01+a4y2vX8maDZuYa+YxBpTXxCgDMkO+d4QQh3ypB3SIFC5GNwjcJipoIlSDwC1z/RUD/M6NG5D1/WjjoNwmJgzAGALPxzIBjhBUa1UINYdP1OnvM/RmSjy+73EKywb56z+4jkd/ei+HTszzgqMhp+YaLB/I8Xuv2Q7lSZpWnu6ulZw8UeSBw2W0dIhKjhVR5YvEuJqw6WNJm/mqx6npBc47ewTlVmiJXVy7fR2f/Ye38PY/+SIzCzV04ONVqlBuYqSDR5DSg/IN7mIT02pgSYkjp3j5mUWEiZY/DEJCPyAMFUpr7MGV3PaDTt0q0iVLsmX2T7m89x/v4xPvvZBl/T4IhfFctp5xGkcWctx61wNYQqBj5lxSXC5AaIu6r/jm9/Zy8VmXQOMoMgxBH+bGV72A//r+o7hhSHfW4vUvWk/zxDFCt0m2a5jb7xvj0X2nANiweoCgUkG5dVyt2fX0VGqdRe5UUuaXhGyS2GrEtONTFbyWxtYa8FjWmyULkQYMFOFiHWkUTU/y84enedGVG8lQw1s8xup8nc/904289V1f4rE9JxDK4NVcwmoTK2PjC42UyfOeban8esfzCLMkKK1Ibe/4r/TPyN43aGLkKgGGOiZIY6Jc0CTH0hiMDhnu6eLwwWmqchXVRdj36GGEttl/IscPHm9SVzkWF1zueniCyUYOJQvYmSz9Qys4eGyeFaM95LIQuDW034pCF8rg9A6w/drLOOPaS8kNrcLOdRMGLoFbQYcuYehhVIWrL15ORs0gURjfJWi1CD0fKS0s20JIG8/18d0QqVwIA8oLi1itcQbCXfzeS0rMj4/xvZ/tZ7YBn//mE+Szgr/5/Su4YD1YlkHmh5hbEPzlB7/A5IKbSlnimZSWRdiCxkKTRrlBvSr4iw89yNduPUFQhdbUIrXDu7hk+Rwf/4sbGOwuorwGYauG3/BpVFo0a27KoFoJ6hWXZsWjWQ/w6i7N8jyN8hSN8jTN8hyNxXma1TJ+o0q1WmdyqpwuuElzUKMPktTD5RvWstDwaboKK+/gFAXSmuAlL9vKLW+5kkyMNyRJByZF/JO0PMmdP9nNoZMSAolpBrgzU+xcEXLxWevBaM5a28eqrMvixCL1RcVMfYDPfPPhNss167Tma9Tn6ixMlmm04lBGmm3FkrEntJocdjaPW2uxOLnA3Mk56ouNaM40eBWX2nSF2kwFrx7wn988yN//2xM0KjbuXIP62FEG60/zb392LWduWUHgh4SBwG0pGnUf39MRMAYpmPdcj+flg6YJxql5GyNZSxIsOpmyDR61v4srALWJC5hBGEVPVjJZ9glXj+IveDTmZsgWRqi657NrYj83X2Mz4IxTfmwSJ6zypmvO4MlDc0xWFJWG4JJz1zE6vEAoszyya4rQ7sLJlegaGOHiqzfR1Z1jfqpJY/o40oo6OEhhIXMFgiDH0YMHUJetJ2xV0K0W4WKFsOWhXEW90iTwwW8pFhZb1CoeeSlYdA29PQH/8OfXcPjUFF+58wjFnh6ChsvDD+/hj3/3Rbzq8j6oTpPNrmb/oQZf/PS3+OFP9pHJ5CP/yxAvpsC2bdymojnXQghoaJtTNcUffeQBAu88bjivi7BRxZ09whl9/fzLn7yEnz+6m9piA131aIUQOm4SnkNIm2ZLYyoe0goJcz1MVCUIWFxsUakFhKFB2BJpSepqnHLdY0nKvUmI28KgeOnl2/jIX19FlxpnbM8higODZGyBDhrY1Sf5wJ+8iPmZeb555y5CS5LoghRQFAIjbE7Mt/j6d3bxB69cwfzB49SrASrb4Iqdozz42CFe8YJVSL+BG4bYpQG+d980j+0bj8cCx49OMzeYIWi1QGY5fcMAd+xe6HCz2uG+mDKjCEMM3px55kZqMxWCegPLylCuhnjx3d2WobrgRumFpQzkHD7ytT2oUPP261ai6osEepG8s8iHf+9yvv3jg9TrPqYeROHFfNB26X91hOWXHs+LQaUB4vKhNpiQ+Jptdf5LahxSSRL5sUkpTiSVJZDDxdMFRjavYexxiQo1dm6QruVn4C708bmf/ITXnW1x+dmr2Ll5mOUrcjzxdIXFaheP755i7PgEPUXJyPJhhGqSdbogWGR+7Bg/+24/2VyB6qlTNOYn8WqLGL+JNgoVuujWAl2ZPF55mqC+iPI12tNo36B9jQ4FjbpPedFDhwKjBCZoUugZ4Kabr2LXvoP849cX6Vl+BqvnH6CvYHPDq6/mtS9fg2xNobOr+NmPxvjCd/dz+65ZLLuYzlnUkSOOLQtJs+5Tq0ZM5uUMTi5DecHlz//9Ufy3n8M1Z5aoVubx/EnWZptsuOFMKouTtOZa+FqQKYUpSCQtiesG6EZASMBCvcQ7P/wzFmp+lNpHm3EiSCM+hIVZkgdsMCbkwh2r+ci7L6fUPIyTgeWrlnFsrM7KZXlE2EBKFyv/GO//w1dw8NgcjxwYR1jZJXWqmKQ2VfK5bz7AJVuvR4w3CXyNZppNQ8t4xYVrOH1VnoX5ClgSOzfE52/9YVpRrDHsOTjD1dtX4FZ8AuVx0c7lbN+1yDNjs/H4TUKkiXWNkBpCny2rB7nmoi005h9BaI3JWxyb8aOkeilwXYWqeggTYuMjpcQH/uW/9lGp+Lz56mXoRhljWmTtFm9/+elot0Kl7KIF5LrCyN9dwifP7Xh+GpQk3EK8aPF6GvhlYzDGxKVQmqSZU1Teo9PsoiRI09eVI9OTYe3WHvYfc5jIlnByNi9+6/nsfXSAn99xjD1Hfs5wdpaXX7qCHUXBB//PJXzwy/t57IjLqVbAKb/FnsMNrOIwhVKNPnuO5qxg/0+bBG4AYRPCRhSvxUQZHspDBS5P7TrO/IXbkI06lp1DeYp6uYkONE1XU6741JuaVkvh+R7bz17NS197Bfc8cIAPfewJGL2Mc9b3cNH5O7jqVZewbotCedNYxeUceWyO79x9hB/vmUPbudjqiJDSqEJfQdwypVH3qFcDhBAoGxINNOdq/uJTjzL5ym1ccUaBsFZFVGeRlRrKQNDS+MYgAhP7P9Eyua2QoB7iaoVflPjGoar8Dt+o3RkhOjrMbhM5JRjF+hVD/PlbL6N5+ClO2T6ZnEPVGeW9H9vHjS9ezwu3WahmHSGbkAl47ztezdv/8rPMV1sg7dhKaIttISwmyy2++eMDvObMLlrVOTK2Tdar84ar19FYnKKhQ+zSEI8/McOeo5MkzbsMmod2T/GqS0fJBi5KQTZb5d1vu4w///iPmJitARZCRihulGyvsVTIxpV9vP+P3gSzh6lVG5HLxSA/3TUR0yy0mj6NiouFwpY+XpxwHACf+dERXE/z1qtGoVVGteq4B5/EyThRdpyvwDXttMCkO8FzPJ4Xg6bNvjoxnzjlL2l4FWnF+AQZFx4npoVJmi8lMdEoTUwFiqGBAivWDiMHHLq6czjZEtLWlOc9FmfLILKM17s4NV9j37fGOPuRE7z7rRfi+NNIz2PTqm6uvXgrVsbhwX2L1P0WleYYgXFxa1Px0DRGhThOLup6EGokGWR2mFvvPc5o6SC3XDVAqzpLy9V4jQALTctTzMw3afmGplJcesP5nHPBZr5728N88bsnsDPLWbd6BVdetoYbXngGvavzGFXDyeaYeGaMT335QX68ewoyeaSSaGUwworB7FRvRRpdBehQY1sSEXcKjCZfUPE1//Rfe/CDbVx/Zj/NxXmCegNlIqg/IySWlXYfwqgQz4XAC/GUxurOsKIvA8al5Ws8HRGSMaB1XEAuTYpQKBWNb6ivyJ++5QVkFw4w7VbQaAqja/j47Xu58+lpjs/WWf0nl9ATNvBdj2brENlMg3e/7Xr++j++jRfGxd5J3mcbsOCOn+3nRdsvoje/iAoFfrOODFxkHIOUfRv45ld/EtFNjMyC5Mh8i7uenOMlZxUQYRPcJkOc5M9vOp8v/WAPTx+ZxQ2CqAmdBb2lDBfs3M7/ef1VFGqHmRs/iBGaQt8Qj+1zefLYQkrUWoMODFKCtDKkmQtINIav/uwYjhS88YUj+M05lGrhN1sk9aNSdrDX82BOeL6JCnFIOy2+jbVfWiZknoVaxT5norGS5IWoBYhCECJUyKU7lrFhZQnf+IxPVai3NG5zAalCHr79aeaOP0CwuAdpWshcN4EpcP+hCTLf3ss5OzZx7ukel23JccbGLKWhbsTgOZjCKP/22bv56Fd34wVFMrmeqDoEgxu4ZDIlcLpRJouTWYPJrOIrP3+KoV6X4UKOoyfLVBZanLe+iPYaNNyQFVtWcPEV28hnHf79X2/nv+8ZZ2D5Ti5Zt5YLL1/O1ZdlKXQdQ3mDWIUdVE48yRf/44fc+/A4WHlkGMeP5dJiZyEESIlWcf1mxsKxBC2hUTph4Chs4WnNv9+2D5vTuWZ7P/XyLI5tkXGi0IK0RMrUKgwwYQR8SAy9Oc0/vv8NNOoe87MV6k0fT3kEfotGtUG94VHs7mNwxRpuu3sXP3lwD6V8hnff9AKWm3G8yiKhUdh9A3zjgQW+/bMDAOybbPBPX9nNX928g9mpQ7SahqZ3mE3LMtzy2mv4+Fe/H7UASUgmpRCLubrPPU9N8RuXDVGdmceyAEKsjKQ0uIp7DlfZd2yStHQrNrmVgf++9zgvOPtilvdaNKt1/HqZUb3IH92wgnlvLbN1hbHylHI5Vo/2smYgR33iIbzaPI4FdqmXRm4ln7r1TkIkSdGtJQW2Ha1BNmOT+OMiZtQQ+OI9R/ECzWsvGULXF7CFxJKQsW0yGTt1W6K3/X8RB43/nwC5qY3fGUIRRDG9CE9PmTptTxELUCE0RgcUc/Dbb7qWuROTPL63zMrlIYcPHCObP5dMzgFf0lgYR/gzCF1GqypGRaljdr6be54p89ThBV5x4XK2jhZw/Ar5TDcZuwLeFO+5eRPbtw7xowdm+c5dM/gmh7QzGG3wXRc7P0Dfsp2UBpYxc3Q35VOzfPBr+3FMDRN6yKCJHy7jou1dXP7iM9m6bZhjh6b4x08+yGN7FqllRihZOV7y0g1cdVkLaY1Bw6I2fgK3OcN9d9zPvt0LKJEjWJK5k6ZqtBcfUGGIJKArb5FzLEzGSguIEx8VLBpK85Fb97DY2MiNl42QCarYdlR8HThRihyA73tkbUmuaOHYWUzlFFZ9moyCoq9pqRDXVwRaEWYVJivQ1iz9XaNMjJ3CEoZ3vPoCdnRX0LU5HEeSLfXw4EnB5763KyJnYWGAHzw+wcBAiddfOkJt7jgZK4M7fZBrtp7L9LUX818/fAAjMh3+WNLvyOL2+47x4vNGWNmTwZYCISEwEtW7nK9/6oeRQhAyhWGjDgWSiZrPP33taf7udy+hv7jA4swceSNw7CZrSzaZFVmsTEgQVtD+DM6ColgQ6EIXsmuEE24vH/j4XRybrSOEg0GjQ41lArIZQcYWSFsSJjV1adIFBBi+ct8YvjK8/ZoV5IMyjoxbpWREx9q2AbfncjxPE5dU+HXGRY1p+5XR/+LMokRzChG79gaJRoUBw/15/vGv3s7syVP8y51P88Kda+gpOjRnToA8g3x3H8oNqU7Ngnbb9zdh1JcWgbCy1Fp1Vq/sJtSGmekGgZhGj03Q3Z+lb4PFay6yeNnF2wmbD/OVO6fJdo3EWtxGWBlWnbaFC6/ayX/9+zzu/DDGaiDUPIXMAhtHS7zyDedx5cUj4DX4/q1P8JX/2s3UvE++q8To6j5+67d2cPFZdYRq0pwTHHniEE89eZC5+SaTcyETNaj4EjcUaC1RJu4DpNNGku3ZNJqubocsRXIZm8DkUlNQCtnRC1niGfj0Dw/hZCze+cq1ZE0DpM18IYPvBQBIqVi5shfHFziOgwqh1fTw3RDfh1zWpuWCH1hQEEhp0792E5+/8zBjs1Xe85tX8uZLetELp7CHhrCdLA+clPzbt+7HDQ0Cm6S5s0bw5R8dJGsJbjh7OTSqSCFYHH+Kl1+8k5nFrfzs4f0YnHb3gTj2O133+cEjk7zvjWspWWH0flYfn7prgn1j0wjhROGZjsZnkXuX4dEjC7zjw/fw+68/h8t2bCVvauSkh2PFGTzSYGwLIUvYVh7p9FIJernjwUn+8Qvf4/h8Pc7KApAIrSjlQnoHC1GXiv5ehJUwmeholBalMH77weMU8hZ/8toNFFUFYySNUjbOr47f8/+JDxrn1SZJ8NAOobRlYgyXxWAQRBUt7fxchQpCVo4W+MxHfo9Thyf4q4/+N00NJ2bLNOoZWsf3IVdcjjIhyzetoz43gXB6ELIApgEqQAqN0Qrt+Vx0ei8v2NzF2IkpGg2P8TmXgb4cttWLHBvHmBAnP8/LL8wxPuHz2MEjNPw8mcIgOqhxfM8e5k5N4i5OYbSH8ebZsMznDVfv4PpLR1nW12Li0Eluu/VpHt21wPSCT1dPlmuu28rr3nQxI6MK7ddZmHK452dzfPc7D+ErQagElZZmvmVRDzShkbG/l3S266iXJZqvXD5DdvVZmOZqyvUaC+UALeI+NyJGAJL2d0ISYvPJ7+2n0J3nzTdeTBBoZis2QZz1fvD4AnftLZK3HXKFQlTZEmoCz8NtNWlUW9QqAbWqS9MLMEZSfngX/3XvQdavH2F0IMc9j5/E86Pyqpbv8Z/fP8BcPUCIyPRLXRoh0UbzxTsPYNjCaWt70QqansI/dpId29bw6DNHabbSgEsHcUnufOQUF5y7kf6uLFoL6j58/ruPxtqzTWFpV53kSivDwZkmf/J/f8blO5fx2mu3ct6OlQwPOZSKFpZjQ65IyzhMT7g88NBJvvHdH3DvU6dwEQjLAROlWRotsCzQhRFMfzcNt0VL56i3IhAvcoFjVFgKJFGLk6/fc5SeksPvv+1KtHSouQU8v93BbWnfwV+T3eC5lZsF7mJfApEnU7QkQd4kDalNXFun4s5msR8qFCoMWDaU5wsfexveTJ2b3/MVJhtRP9HhUoZ3v+I09je7md/xIe7/aYX+vmXU5suE9THKp36EaR2CcA6hmhgToP0Gb71mI5dvkExMztPVXSLvSPp7M4wM5ekfyJHNZbCzWZSwcWUP9z2zwAN76tzzeIMa65DOAM3aAjm7yc5NGa4/L88Lt0gGszV83+eBJ6a5/8FDTM82yBYybNi2gle+9gLOPLMb6YTMl0OOPDXFgYXN3P7oPHvvv4OcHQEsXgit0NAKwQ1FVCMdM6iJw00i7jwh0Qz32Kxb0YvreswvNml6isVGQKCttCVOEttLcTihyElFT1eWQCmC0ND0om4FEQBllhhZnQ2uO1ml81/khwHaLGEGk97BjtIJhYwbTbeZLSr8DttAVQcNSemQdBh69rdGa6yO6zRE7UiETZIyGP3oRJnbOLSQmozRlGxNf7dNf1+J4f4C/T15sCTziy3GTsxyYsqloaJSPJ2ORaYjKTiGZQMFDJqWHxIqTbUe4quo48PSbn+RcrKkpiADensKhAiUMpTrCi+0olxrBJnS8vIvctXSo7OrwvMsN4u1pmmjx6azmZKJ21QQN4iQREwqonzPkd4sH//bl7GyC2764+9EzCmjbnHlhs9CI2RNr0fZHSNfGmFhchw7W2Ro83l4ap768TKENYwIQVhISyGkxfR8k4Wyy2LFp7c7j9Ya3/cJQ0N3UWPJKLPIdcc4rzfLldcPcuX6HJ/9/hEoznP6Rf1c94LNnLksoDucZnauyk8emecbdx1jZs7lok0l1m8pcMMrLuKSi1YT1qepHj3O+ILhHz/zJCHrqC/r5cCJUzSDDHUvRGmFMoLQCEIVNaPSKTDUlqjGxKmzQjJTCZhfHEeKyJ9UWiCkTAMfaSZX3HUgYi6bppI0FoL4jiJukBVl7ES9Zn/Jci5RYqIdP4tdCRXFJ1ITO/1/x3XR37EZFxOrsCRGyziOGvvPMXqb9C9Ki/9Fx72lhdIJUBNdl4BnoiOjKRplwlg6/cQYG19AOdQsLmiOzFeQZhHLioFLE1GmwomsEpJWmhFekrxRKxAcnmzF3ycdFyN2SdIW20B03DdEQ1U5LM64JGatkMkaiM6Web/28TxM3LgOFJOGVtLGwnFViugw12SsTS0RnVfIGj7wzou59vx+/vnfHufR41WSnqkgCLTmiaNz3PLqYfZNPMSa9TdzcHGaxuIc2y/dyBlnvoTb/v0YqlKJWhpqD43mBw8eY8NLN9HX47JY8ahUvGifFJ0HVaOWb5JzBPks9PQ6dA8VyPc67Nye4e/OWc/aTYP021VEZZrJ42XueGqBr/xojHueniW0La65cDlvvPlstm4aYmFygVs//0PCWosVg738fF+FBw/YtIpDDPf0sDA7jwkt0DFUb6K50cagdOSBp+mNMSLe6Z4YHVU/ZKwodhdIGQE4OtaDSRs5IZDSiokknkFpxdpLRbmo0gEh05K+NrN1as449C8EWoVEBG+BZUfMZkjbZwqIG3ErwEJaVtzuJgZCRMoqGJOkQBDdM23ZqZcimrFpmepmSfR8YzDGj+ZKZxBWVDYWaSwZ06LGqCC6v8wgYm0esZWVthpRwmB0pH2VilyjCIdNZsEGGcVMUx9TJEkaUShMhwEYFb2r5aTx1cQ9MYkQMvEcGqLYL6nD+pyP56FBReJeQgz8pIaSiCcv8VFF3BhMaBypCfyQt75qB6+5eohaw/DjB07GCGB7/AZ46sgCy9cNs6l2mMIyxfjxLK3qBCf270NsWkmmOEKrWkCrRYz2QYdMV3x+/swsL9vZRU6A74cYP8CtCMKGi+zPk+nPUhrtY9V5WymtOwORzzIomggqMD/L8V3T3PGDY9x6zzgP7lsgEILLLt3Oza+7hM3LDN70Mb7yidvZc2Ceal2xarSfwyemOVrPYDKD1O3V9PghtYUFbB3btybyyYi1ZrufajybgrjjfpR2aAnFxrWjnLVjFUNdGU6cHGe22qTlhbQCjY53FrAsi6nZBpMzrRhVhCjJQbF+3Shr1y2jVmnw5FOH0Yktk/bibANSUdplrM9MyPYz1jM03MvM5Bx7D45jRNJLJzk/ZP26EdZvWM5iucKTu46hRTsEAQmMotixfSO9vaVo9zcVWS+h0oRhtLeN0FHcdny6zvS8lwJGCQqWzUouPP88crkcu3btY3KmGmnmxL3ShkJOcN7FO8nmHXbvPsrEZCUO5bTNVQMIHSkWFXpkszZbNq9k29Y1DA920Wz57D9wgv0HJ5mba4CVS3cAaLtwik3rh1k52oUx8NSeUyzWw1hDmlTwSELOO28jpVKWVkvzxK7j+KFJ/dXnejyPpmEmBX8icytaPJGYvESMGWNd2MJQcBQZE7JpSw//5/WbyOY1p6p5Dp6cjwS6SaYxOmZrAbc/NM5LXrKVrzx6Nxu2XUt54gjjB/Ywc3SMsFkHy0E6OUzoR7V2dp4HDsyxcqjIlaeNMFpQVBab1F2DVcix8vSVbDh7NT3rB3D6B7By/WBqUC9zfM843//OAb7ynQPsGmvSNdDPNS+9kEt2riVvKe65+yH++t79XLx5kKy3SCOwyZeKnJqvU+rqYtazWLZqK07PDhYnnyHwvEhT6Y4EcRNjtSbRWLFJ19lhAkPoubz2NS/gLz74RlA1CFsErSqBVyNwW6hmC3wf28rwoY8/yt9/4t6oHjFtsBVw81uv4C/f/1p+dtdTXHv9BwgDOy4bSyR8uyTQiCicoY0GFfK+P38dr73xfD71r3fwW+/6FMKOWqykyx+4vPWmy/mrD7yCH97+GC995YdB2GlpW5KgYouQj/z927jqmtMjraMqhF6Z0Gugmk2ChofxFZaV5z1/9yM+9Y2nkDJLbIKhlWKgN88XP/cHrFo/wt13Psqbb/4wE1NVpJ0HBFoHDHQX+Nwnfou1G/u58Y3/wNe/9ShC5iClwKihtMZglMeLrjyTP/6jl3LR+Svo6s8CCpSLV61z5JjLl772JJ/83N2UKyHCskntgVBRylv829+8ig2rC3zmv57hXX/1TZTOxPMIhC43vuES/uMjbySXz/CXH7yDRx47AKJAkmr4XI/nUW7WAQx1AEXtetB2i82IQTVdGRjKGH7rNdtYtdohMzRCNtuPk5Wpe2J0gvhGx1e+/SS/ecuLyP7oXrr6L2Bo1SrGn74PvzGBNE1sJ0+oM2gjMViAQ0P5fPWnhwi9Vbz7TaezfmAQJXMU8opCb0BuyMO2ykhfolsuB58+ya3//STf/9ERDk5a5Hr7uPiybZTyDuX5WT726TuZmPcITQG0w/IFj/NX9JJxPRpugNEaZTkU+lZwzF1Bvljk6Kn9CHTU85VkejpY0nT8Ev2HFhFYT2IKUwd1jLmpeZ54ahZUiPJb6CBA+D6m6SGRjJ9aJGH+zsMSTdBjaH8y8gHj3cgit1VEHdmTKiMRr2Uct5Z6AcIjtKrjS1a9rSAFwlQhOIzXOBWtmxW5L53tKKU0SDMNusjYWIODh+YwYQPltTCej/BDtBfiB4LjxxfSqYrc2IS5NGHrAKZ1lCuv6uIbX/oj3nTzxzhxqhYJDiGQUqGDk+AvoPxKPL5UCZMwqQldfu93XsyHP3ADhd4W42Pj/PSuCU6dWqSYh9O39rHjtEE+9MfncNGOUW75k68xsxBETGpAWBme3D3G3/7Tf/HJv7+O33ztBvYcvJj/+Py9ILMY5XHB2ev4p/ddS1fmFJ/87G7+9d++hzLFSHOmXPzcjuehQZdgbiROR5r+J9p1CxYGR2i6HcMLtw9x4SXryC5bjujuZUUx5HffchZ/97GHKXtRQL2Tzk5ONvjkv3yfncuKPHjff6Lsqwj9RYLGSTK2IfRnKTkNsnadkT6LDauXs2X1IKet6mNFKUThMz0+RlaGZIfyOKUurFaJxkKN6eNjHDva4F+/tpunTwS0ZC9WoZ9WGPLAY0eo1wOgCHIUkS8gwjrGnaJYzJLPGdyGT9E2DK1ZzbhfZKq1AtW9mfmTewlr0wgSX0W3rYqEWAREGxC1y7ai2TIxYikQ2of6LHsfO8wrX/cVmn57XiwhseJ11kakwEXnoUMfavOErVoqNImBDNH2T2J/7lmCXTWhOoduNZ5110QDGFA+1MoYtxX5ZqkFEIvveCsL1axAY44vf+5h3vf3P3723TrZOX4Pk1oc0VgMYWWasKwRmQKXXrycL3/mFt70G5/g5EQdhEQpTVCdR1VcjIrQ6iRGGeEjAhN6XHbxZv7mj19I1pzk0/+xl7/7yN2cOFFDx01eeko2r7hmA+/9Pxeyoj/Ljm2rueveQx10Dlh5vnHnAc44fYQ/vuUM3vc757L/wDj3PHiUVct6+OhfXMuwPc4P7yzzl397J16YjRoHpLd47ir0eYFECdFF768TQ6Kj5b5BSoMjDHnb0J01nHP+RobOOAvR34fRi2j/CO9482p2jua459EFnjy8wPh8k1rLJwijib77nv2suXod693jdHXD6PpJhvpd1q8fYeOGc1k/KlnV69MvW1i1Jv5ig/riPJXFKtWaws5myPV00WpaHHx6kWNHD3Dq+ByBb3GokuWJkzZ1U8QPbLQfxMBAD3Yhi8isYuXWC2hUGyycfJSctcC21V3kggU2Lu9mdGSYHxwt8uDEMAxfQHdfN0cffgBBE7SfhjaWijOTzls8mRFyGJu/mghEQoWYxXkst0XOtvHCeDsHKwKIQq1QUQ+SX1ohYTwfMzcDjXpUeQSke+jFa9hm0U4ONRi3AQuzmJbbqTTT70FCEGLmyohmM7LkMZGvTUeTOCEwbgM9fYouEbBypJdsTmIBWkeM2PIVk7PNCMwRyTAT7Rk9VlUr+DOa7/3sEFe8sMULdpT4z4++jpv/4OucmqqByRAslvFm6gil0leNENnIp7Usw9vfdAl99iQ/+ckp/vDPbqPhSoSdi5WJZrGp+fx/H+DhJ+dYKDeYrfpROEir9g7dQqBx+PC/38+WVUWuv7CXf/zDF3LLfIN3vfVSzhyq8vSTLn/4lz9hblFH2WpLmedX89ezjuee6pdK37b2jJAunfqeUggsARlb0JWzWDaYY9sFmxGlIRA9EM5gghYiqHH+BsP6QoGZM4tMlRXTVY9GqMGC7rzNugGbS8/uJzNQp3flKP1re8gNrwB7ANQCTB2jOV6nXvZoNAImyz5ukMXS4Nc9Dh84xvhUjfmqRxAK8vkC+2YND56qUzEDCCuPkjJCBY0fsZAoYueWseG0szlx9BjzJ3dhWYKsBUWjGe7Lowv9/PywYK5wHhtWn87Yk99GtyYR2iVCB3VqQi7Roh1ugUhMTuLM5riHk/YV3kyFjb3wjX94FaFxcBwHKQVKaW6//xj/+uWfI0UmBTKSHwDGD/Gmy+has4O3EnMW0t20k3U0SX60RDVa+FMGEYSpySqSjnQJ3hAEuFML6ForBYXTfuuJOS8kpuVRO1bl1ed38ZJzrkMIgecFhK7GsiRPnvT4nb/5AY3ARP5xIiuS5BYE/myDpq/4r2/u5zu3H+Mjf34RV20r8IW/fyVv+9Nb0aFPWGnQkgapEkciBuMQGK3p6sqxabmFPzPDD394hIarEVaGTjElhASZZd+xWmw6OyReXLSEMcIsbKpNn/f90wOs/MuLWdtt+Px7LqPbbjF2oM57/uMZ9o3VEHaeJNabJDY8n0SF59k0LKEEE8eLOzuXkbosxoAbGqbm60zML7JRVtGNeNi+xgSaMAgJmi2as02as01U3Ud5IZZlKAzmKfR0M9Il6RmS5IZsZN6GQNJcqDM7NsnJfeOM7Z/i5MkWJ6aazFZDJuaabFyW5aU787RqLdAWuVweGShEsYvHn5phIegBK4eTXYVl9aPCOvgzSBEgbQvtTfPz732D0K9AUEFaFgM9NqsyBbIDK/n4zzQTagur1q1h4cR9LBx7EEkTQ1Q/CCxhmuSDJEQVzWLyMwF4op9+QzF9eI6wWWc4UwQscvkMSmsCLRjqbgfW0wkHkvKisBUyf7yMu9BAxjt2RTQf+4nCpOemvB1rWK/uUT7pksFCxmZxUuwQe8woN2TiyCyV2UbHSyYiu030zapPZaLGou8z57lobajVXDxPk8vYTJf1L+x+1vmHbUvq5YC5Sh2JxTfuOoHx4K/fvo0dPQ4ff89VfOTzD1GdblLxNXay2VQy+UkpHxpvsUzLaVJIsCytkdLqNB4wWuE4FkEQRmi5tOPVSVIx48mSNvtOVvjgf+7mb960Gat6kDmnyMd/OM2Pn5hAWAWSMBBxNwnx7C0jfs3jeSUqpMeztENipgkNoRR4Cho+zNQ1379jN1vWL2Nm9yH61yynd0DgVySeylBXNtXQQmXyZEpZMiVBb1+O0ZECA0N5fMtmes6iNrnA9NwUC7OS4ydajM96TFUsTpZtZpvDTC40aAU+2oeh1Rkuf/FZnNo9xpHDZXxjcbJi+MmBBtNNgXBshMxhF9dx5uXXc+roMWaP3IffOEYQNJHSIMJ6VCvqFOjp6WfHab2sX7aWT/8sw70T3YxuOYe8OMnY07fj6Pk47hdikkof006GT6RnZ+vFpKaxHaqKPvU9zfGjC5ycbvHP39lFIxTYTmz6CUGlGSJlNg43xISYbFcItFzFkcPzzE1HnRIgRCegVUokAiwrTRmAyDo6NdHkiGky2FViuDfD1GIrQmkBTECp4LCyr8TRI6eYrWVRBtr9hjo0spAsLPocr9X50Z5F/uHb+1IzNkmj1USFA4mgSVMCktQ4IZld8Ki2KuneL9+89wSBp/ijV6xmfV7wwVvOxfYqLMwHcQwzmclIqAhhqNV9du+dZ3Sty0Vb+ti2eoC9J+ZRyo5RKYCQnpLDH775MlTocccDh3lib5T/a4SMBWsH/YsMP3j4JFecs5Lz+jTHy5pv33ccyMbWRhynjTN5Ol3r53I8dxRXJKEDE6OCMfoYa00dk6TUgkAIWgpqgeTunx7h+KFZzlw/xFWXWVTGNAf2nGKmXKcVCKqtMKoWMBKkzamq4sCJCjknkmSBtli1speeksX9e4rsab6A3QfmqTVaaLsLp3stha0DyMoUtclHmSof5sixObxak2zewsoO8OCeBX5+TCJyo0gri5XtIZMv0DdQYvqkje8HIDNYMoNlF1AqRNpFnEyRc87OU1q9nC8+EvDFxwsMbN5OX6HKqcdvpainCWiihEYblUrwdEkFGJOmCpDGISPbKibYhMijHrStZkDNNRyZrlP1rY7VjRZeWE57TRBR07aU/QVaC7K24MzTRmkqEdWHSitdr1YQcPj4AkrLlHFA8NDuac4cGKAUVvjjG8/jv+87zvhcHSEFAz1FXnLRRnKNSRrFDI+N1SMGkzFBxr5otB8NaO0wU65j20W2bhxNOwQm8xDtiiY4MVGm2gxB2Ii41jKyNqDZCnAbHl66a4LkO4+MUyxmeMe1y+mWp/CCAJ0tdcxhR1KjMIQhfPn7e1n/hi2oxUne/Zrt/HDXPE8fmaLlB9jSYu3yPq6/aDXrMjNQ7OKx3kKEDaT5zyK1EI0wIDRaCSpNQb2gCWU26mcaipQ5oy6S8QotEcK//vG8fdDoD9rWro7sbNnxsULga0nVU4RKMnegwkMHKnzzwQlGersoOgWMjjZNUlqjNLQ8n7ob0PQg1JpQaQINDddn2XAXv/Was2nW57AHe1l9xZUcOzBGZXIOJ7uKc6+9FKEC7vm6RZjNMLVQh4qL5/Tylfvmuf94CXL9oF2U0SivRjizm+9/4SSW1AhdRYsM0u5COF2gPByngPKajC8UeOenfcZqKxjasB7HPUr56bsoeifwRB1JiEKjJIQmIVbiJIEY6hei3U4kQT5jyRZJWAlSUsjZDA8XmfNbUUMxYcUB8aUVEYk7Gy2BleIB+azNQH+W/h6bj73jLGqtKMHBijODvFAx62d410fuYr4aEBVfCoTMcPfjJzh9TS8vWJtjm6iw5roV1E2GbM4hqwPcyjRCCh6fcrjj/mMImUkZIyLCyHwWGHp6sqwsdrFybYmrL1hJEAr8UBGE0fZ8BoPV1cO//Nc+7rx/L1hR1lOSpSYsGB7uIhf4OE+68UtbIBy+es8xhCX5i5s2sbLHw+R74GfldByxgx8xmJ3l4b2z/PudRV534Qh5d5qXb8vwirM3IzI2YRAiPBdbTeGbIrffN82PHziCsPLRvHY4o0kVTbIKPd15lo0aKtUkDTDO9EoTHdob9/4/a3nyC0eHIa+NJEEmBYJQC1pIQhPtEaq1Zm66yZ5TzWi7t/jKRO71lCzsODAeakHTU7SizSqZPlHmDz/yE7YMFSj0fYYN1/4mW29+A/v3KY4/Ncm933+CrmIW2+lm/wnFTx6f40Vrczx2oMxP9hp8p0Aks+0IabYsMHWkrmG0hZXpw8oswymsRkiHrAxRQQu7qDhYsSgOLWfZ5jzze79HcOIBeuwmOUdjZSOwPtQOM3N1tHQAGQsojYoXTMcIZZKTucQnEbGBZwSLbojft4KwVkVbiURONr1NPCKBjjfrTXKUogm2mG34zMleUE2CZoNmPaBZ92k1Q1xX0fJDmk5XRGxx2CfJGGm48K/feob956/iim399Dg+flCFlkUobaabGR48XOVHjx6k7luxn9aBvAqDEYZQhUw3FCPLVhB6HrVqlWYjwPcUvqfwXIXrK7JddVpNNyLFFECLqMEPNW6+h3x/CV/OETFflNuqZZYv3XUU7QjeefPZOHaOxbhCJtnNOkmiQQCW5Pb7j3P01CJXn7WMTUOCLl3HdsENNJ6yOFm2uOfp4zx+eAEtcyRbPratRtEeo5EYIWlZDqxYj+u3ojpfIeO8jrZFFP14HvZtfIfnVs3SWuiLroz1ZFqS0VnNoJEopNFIodMdo0CR5J8aEyVia5NId/jt15/Nm65dT3O+wsJMDdvOInMFwlyRRaU4OdPk6X1THD06T2V6gXwpw8CFr6L/gt+hVh9h/0N7mT54AJqT4B/j/FXH+Yc39fPg7in+9vuClr0Wg40wLSwT9XJVRkcNrawiRg4xsvlCNp13Hkf2LuBWF5HSJ5PzKeRq0DhIV/AMG7un2bm+j/XLS/QIRdZSjKwfxu4f5jOf+zl3fu8RtLZoaEHdF7haEhqB0RbatMsIdLoCgEmSrxWFbEh3QRIEsFBV6LhqJCK6mBE63IqoFbEGoTFGk3NCChkTbaQcP8IoCIPIUtEatBB4xsIIOw4fJOBVTIzKo5iRDPXm6Cra2Jak1gyYWmhRdxXIjhhfAlZ1FO0LE1DMarKJ+2qiMUQkY9DKoHT0RB9BiEPEgJHgkkYhUPR3WziOpFxTND0Rp+AR05EG5dNVsJAySnAPVJSPm0JVIja7Y3o1YYAwiv6izWB3lmLexgs081WP2YqPMlaaBJEkuf9Cs/YE1TWK3pKgu2jjBjC3GKKNE5WsQSRU0wLzaCWc3ED5V/HY/4/VLM86YlMiGXsCxZvYvIscDRmbB/HOH0lPIhER1+hwF/+f91zN61/QQ+3UFEdOlckWJP1DNgOjOUrDeTL9JZyefsgN0AjyHDs+x6MPP83d9z7JvZ//LYobXsq5l76CxZ2jHHlqL7OHMjwzX+LWZwK2r+xiqHicSmkNm848j/27niFoTOK781gyh5Xtw8oOke3ZTM/KM8kN9zFkJMV8H/35FoN6H5t7TnLeJpvtay+gW9SgWiGo1GnOVKgu1CgGMDJU4u8/+Equvmw7P7v9fo4em2TPqQazTWiGEEgTpf8RJc7LVKsmAEnkb9c9Sb0Ve5PSTmEcE/dYTQRyMvVpdQuRGdwKJC1Px03IYkEap/ilNyDqTpBkoAkpSeKxkcWao6EMjVkPZhLzUkTJ33Y2uQlJNU1bg8ZjIkOtpaillSa0JUoyiA4GkCLRwgkDWGgsZhaj9A2k3bH3UBTjFAiMlaXmEv0tk44LnQGNpLg6EnDaigCf+ZZivuG2aVcKsLIk6GviM5rEVI0FkEhfI3JdynVDuRYCEmk5UVZcdMP2O3biNs/xeF4F2yQ+FslDzZLFiT6OJluZZP+W6LqINSNiUEox0FPk3W9/CUMZxee/+Dh7D1U4MuHTDEKEI8nmLHpLDt0Fm4HeAmvWL2Pr9lWsW9fDm16+nptv3MKJacNjT7vsO/5dvDVnc8mOc5itXcjTu2b41oHd7Koc56IrN/P0ZA/zFRc/8DDCwSosx873I7P95LtX0jO6mWxfF07W5bffNsymgTL96jjrcoZcUGL6+Di7HzjInj2nGDu6wGLZh1BjC0EuI+gfGmPl6h62bD2N33/XG7nvjp9Q/3bUIV0ZgVGGQEYotxAaY5JEA5ESr8FE8H9CjKaz7iPZ2CgxjxOgjrYJZYj2cyGqQYyyleJkCBH7SCIBUZ7dJSfxcRVpcy/L6VjYhMFErB3aZroxpIBoyhyWRbs7YGoqpOCYSNDbmHjTsQgRC6MoT1igUwJP4+8CMLGJLZICjnZafxJ3NOkHyRNM3ChcRu9mIKnm6WTsFCFHpDMlpEzdgui+Vuxw2B1jB2FkPNci/VAsnZlf+3heqX50SMX2nodpKDf9Lr3EJLBRRIgm7oRgjMHzPL721R/Tn3dYvqyf7p4Bzj23QKnboVDK4JQcnGwGjU2jrpibr/G97zxJc7FCzgrZccYA5122mRdfuJZX3TBCpS6YrVTZMw5S25xYcRGBdwHTrTLu7CHKU8dxqGMVM3SNbGJ081k4XUUCP0CaKtvWLvCGq3u4aOM0ZuEUx565j6/f8zhPPX2Kpm/hFPMUegtkh4ZZtTqHDVhKI/wQr95k8mSLuRMP8lT2YY6cKjNXaxCEEmMcjE5qMiPpn0jpdh616Ji/Dj81RmjpNN1SQRdPq9YQ+CCjzvTa6EgrCivyV8MAdIixHKSUUb+iUEclZbYTrZ8O2veLa02l7NjtWhCl01kOQsgUPzBax8RLVPoVl7wJy0EI0IEPKKQVP9dEjB+9mxUxYOghbRuEHTXcDqO9ZaQU6DCMwl1WBmnZqcmptYrzXKOEBBPEFTFOFOrQKmkeEBWtmyAAKZGOFeVKJ+GcJDk1bkSglQJLgNbR3BgDgcJIgbA7fOVkXpJkk+RZgkibx0V+aYjm/wlItMTXSAYUBYNTaR+LrVQyAXGsAUG0ZfvwQJZ33Hwx52/qo9tvsTg1iw48Vo7kWbO2h8JwFqcnh+wuQncJuofAWhENoDFNY67M7MkqU2OL7H98ivvu2EffcIkLX3IlGzdtxyqXue2xx3nyiTqB1Y1WIX5tAd1awPi1qBJGz+F7J/F9n3XDAW995Rauu3CY6vH7+c63d1GZn6W3P8/GnZt54auvZ/n6DRS7mhBOYJqz0Gqg6i103UMtetTnXGanXQKRoWt4EN0/xIWHyvzjv3yXhbEyws4sYT+RzlPSzsOKp0m3JX7MvUa05zXVQEIgZERQPd1dnH3mdsbGjjF27BhDQ0O4bot6o4VWiuXLR9myeRNP7dpNubzAshWr2HraFg4fOc7JySkwhnXr1zEzOUmzUae3tweDoFqtxTWV0aNXrFzG3Nw8XhAiDGSzWQaHhhmfmMKyJavXruLEiRMsX7WGyelpjNacd9EFtBpV9jzzND1dXTiZHK4XUih1Mzc7j21brF67kaNjJzHCZnColzN3nMG+vXuYGD/OqpUrWbduPcdPTHByfCqNd65aPsr09BSB75PP5znrgnPwg5Ann96LCkNGh4doNOvU6g16e/o468wzmJic5tDBwywfHaHRjPJ5ddwxIp/LUVkss3zVck6ePMXoiuVMziyQyWQ4/5KdzM/Ns+/AQaI6Uwsdbzq6xD3tNI+JtaiJwy3PI1le/upTnnVEDgttE6mjO3x6V9Hh7qROEkKAUj4rR3P85z9fz1/dvIaLl1Xp9SbJBjUGe7L0D/ehswXqfoGpuSzHDocc2dXg1K46c4fKLI7N0yq75IXHqqE6555uuP5FI7z+teexbf167v/GT/m3v/xnyicf5sPvXMdvXt7APfhNqvtuR88+gmgdwVYzSPck9RP3svDM13jVzlN8/UOncdbwUb70L/+Xn3z7+5yxocBbb97BG2/ZweUvW8um04sUMyFexaMx59OsWDTrOVqtIq6XJ6CAk8uSszXu/BQLh5+hq3mY17xiJR/7l7ewYV0flgnJSLBF3Ckk+ZlaHxqLgLztU8h4lLI+PUWf/i6fgS6PwW6X4Z4my/pcRrp9MpYCEwExb7npDQwPDXHGtu0gbS677IVs2rAOEzQYGR7gjW+4ke6ubm655TcpFIu86OqreNFVL+TNb3wNUrk4UvHO3/1tLrzgPIx22bljO2ecvg0Taoy0EVYWKW1edsP19HQXI20cNDlr51Z+73dvwXEspGXzgfe/j6uvuIwXX3c1FiEvufZKTt+ykU0bNpLNlzhj+5lccvHFLB8d5JILzkL7Zc7esY33/eV76eruoaerm7fd9EYGekps2bwRoxQveekN7NixnXwhF9ObxBKSV778Bnp6ezFYbNy0iVe8/GUM9PWC9kG1eNMbX89VV14JgWb7Gadz0fnn8tab3kBXKc/lL7yEd//hH3DO2Weydu1aVq9YzkUXnIMtFX/z/vdx6cUXcf1LXoItJTe+/jVs2rieradtIZvNpQBRT95npNtjpMdluNtlsMujv+jRV/DpyfkUHY+s9MhIF9mprJ7D8TzioAkcAEkycsScSZuKziNiTBlDYCrw2Limi8/9yyu5dGeOE3umefKxOsenBPVWlvqROos/m2em3GS+4lGvtQj9FhLoLVh0lxyEZWFnCxRKefp6bdatijZdXTOcZzhjcdHWbo5PB9z/w13knxzj995yNadvHeWP3/d1Zhc8MtksUlqEYcBAl+EDf/Zyrr1iGz/7wY+onprnqu19bFydJ1vymDs5zZNP+Bw5WmHsWJ2JUzXqjTpGeRgpUEailMQR4NiCXNYmm81QyGfpLWZYX5nmArGPCy45my988vf5P7/7CfYcmUfaOeKtUiMTMJ5TbRTDQwXOPH05PT1ZCgWHYtGmkJdks4KMJXAsgTSGVsvi0197jBOTLYp9PViWzcOPPMZb3nIT9z7wALYd71CNZsXKNcyVK9x227d57/YP0j+0DCkl9XoNSzrYQnH2mecghOAFL7iUu+/+CXYmH227bTmRqWoERodR4pyOzGs7k+Pqq6/GsSVnn3kGTz61h2ee3stZZ51DV3cJpUKWLVvO9+/4Aa9/3Ws5Y+c5YFlk89ko8T+2EK659hparRYXX3Qe+/YfwvNaPPnkk7zy1a/m/gceJpfLo1RArd6IWusIhREmNomdqMDazhJqzfxihdAP2LzlNFavWsno6DJ++OO7EShGRpZx4tRJGvUytVqNmZkZXvea1/DJz34ZYwSWbWM7GZ7Zs58rr74mxtoVw0MDfP1rX+emm27imb2HOXDoEEa3eOW1O9hxWj+hUoShxvWj5uaur/EDaLYU1arL7Gyd3YcXqXv/L0xcUu9zadgqySiiHd1LI3YCtPI5d8ca/v49L8aqz/N3H3qK2+46wYFTVSpxnDMH9ORsBnqLjPQVOGPbMOs39DE83M2KNSuxLEN5dpbZ6Tozcy4LiyEPPF3nxz8/giU1g10260fzbF5ZZMtojplGwDc+ewcve8vL+PZX/oyb3vJ3HJ9uYEnBtnUl/ulvXktfUfHt/7yNLSMldmwsMVuu8JXHx9gzVmWxqilkbXoHuunu62Lz6csZXjaCERbz05PMzDaZnfMpL9SYmK9zam6ByYUGMebJiA0X3L6XK19whPMvPZcPvf93+LO//Ty7Do5jRDYG0qL2IgaQ0mKm7PHj+w4jZBSaEiJuHUNnKZ/AGIkbOggnT6XqMjE5w/U3vJSpyUncZpV6o8kNL3sFmXwvu3bt4cyzz+P33/VeTo1PMHnqBHPz8wz09dBymwinyPDyVXz9m99m7bo1jKzYQMvXXPuiq8ByuPe+h9BoCEP8IORNb3wzd/zwLvzAZ3yqzI/uupfR0VFQu9i//yB79jzDm9/6FrTI8diu/bz+xjeTy2UpV+oszM9y3nnnsHz5Kr53+/dZtmoTJyZm+MGP7mbbttP5yd0/Z6FS45oXX8/CYgNtJFOz8/T39jA8spyJqTJIidI+QaB5042v5zvfvYPFcplGK2DDpq08s/co6zedzp13/YxiociKlctZrNT4+re+w+DQIJlCP66yuPPHP6WrbxilNY2WS6XmIp0Sh4+e5PiJMV583TV4fsB9Dz7Ky175SlzPY2FxESEdpLD51p37ue3HEe2qGF/RGpQxaJ3gCRYGiTZJO5Xndgh4nnHQGEFMneWocUwbKjIhUS8i0Dqkp2hz1UWnM3lsjKf3TVEDSrbF8mW9rFo2xBmbVrFhzSArSpr+XMhIr2ZgNEPP2h6c5aPQsxEIoDkGs/MEcx6t+YDZaY/x2Rbjs03ma4b5umZuZoHerGHDsgzdJYupluKS6y5karzMO97zLXJZm4++/zqG+zTPPHUUmwzz8yEnJhoUuwoMjZQo5CSrhkpsWNvDwIoe8sMlrKEu6FkLZGDhGWoHx2lMh7SagkpLsOBK5lsOE/Mu+w+f4sixCcaOnkQ3ol3KBlcOM7BsGfc9sR8vjMIICokWibZLUNQkrhj3+OkIjwjTIfo60vu0Chjo66ZSqaC0IZPJ0dPTg+sH1OsNpDD09XYzNzcDgG1ZdHd3UW+4hKHGth08txVpETuDwdDdVSQIAmr1ZiqEc7kMpWIpSrFUUfZX6LtksjYqDLGkJAjD6B7CRmlFf28PSoVU63WM1uSzGZyMQ6VSJZPNopRC+T7ZfB4VC/r+vj4WyosoFZJxLLq6SnieotlyI5pDk3VsCoUc9XqLIAjo6e3BsjMsVupYUuJ6LQQGx5ZpiZu0bJCRiayUQmsdZykapJAowLEsXM/FsW2UEWit6O/txnVdWm60KW8bGzVtTuqMbiQhmRhxTtwYxymVfxWPdcZBnzOD+s25PtHe4z4aQorSgonD8MKo2LQ1qNDHEj45Cb2lbk7fOMKWlV1sWTVAd0aQFz454QMuWUvTU7AYGCxQHO1FDwzgZ/qYqWWZma9QL0+hXA/dCjGNEIJIu0gR4JiA3lKRUqFAPYDx6RrVhQp5yyfT7XD+eRt5+OeH0MJw2qZe5ueqND2bycWQbMZisMuhtzuHdDSBtqm7Fq4C3xFQyFLoztM3MEJXsUDRzJMNXGSjRWuxSrPRwhiBnbHp7u6iWOrG5AaYaUn2HJzgsd3j3PPgYY6Mz+CGIB0HaefQJso4MkLGDBmhtW10MIb6O0IraTe7jrhW1BUhLguTItrWMdnCIE721pg43hgRUARCthtBCyFiJJLYc9Hx90mgP2GNCByUJtqgV8QpcDIZTxz3iwBEkRami462KLrz/PhdkjFAhMq2g/zR+QKx5JoUIY2v0XGBfFKlIjpotI2Qd4Cw6XjbuiYZRwJyiqQPbvzM9r4yzzpiwdKOSJk2r6YnCRyn8JwY9Hkly0c/Ox+bBAliswyNJcDoEEKP87aOcN0F6zhjXS9DOQiaVWqLVRarx2n4hrpwcPIZQmNotVSUJrZQ5sTsQU6WPWYWW5RrHi0veV60RV7URhhKeZvBniIjAwXWLu9l56Yhdm7o4tJzR9EMMzY2SX1hnmBxgZUDYEKFu7hANitYvXaA0+0Ch042eGJ/hd1HZ5hZbDBfaVGuNqm3NF6E1pMTkLfBtqJa13zOoVjIUShk6O4uMjLYxaZVvWxaoxkuzjPcvchITrDmjCw3nLOBP3jNVvaMuzy2f5afPLSfx/dOoslixaEMTdxRQOglzJmYtO0t5TqILqaICAS2lqD/nZnRQoi4cqUdS03ilsn5SRwwARyjLejjc0T72lRPdMQN0+ydOGm+zYzEccc2ciEkWIk7lAym8wwRtRlNDQcTtVBJlVaMbIs0PTIRW3EDr1QQxWl/Ceodj6ejA0z6eRz9Su8bPddKhUGSBJFkRyaodgfQngqqdtPFZH6WCojncqRX/LpaNPAW+tp1GjpeMB21xyfEEioy3IRixXCR1794C6+/dCX9skXLVZyYbLHvSI1jUw0OTzQ4NdtkodZisRlE0L2KQBMVD86ywHYsCtkMpZxFMWfhOE4UoJYSxxZkLAhDn2orZL7iU2t6dBWybN00yMuuOY2XXrGKsHEKt7IIRpKRklArsv3LePSZGt/9wSH2Hpyj3AiQTobukkNvV45CNhOFMUwsn5XBdX2qDY9aQ+F6ASoMCEJNqDWBidIXnYykVMyyfLDEhpXd7Nzcz1mnDbBlXQ9deYGdL7HgZvjmjw/yue88w9GTNbTIEM2gSGOlKQMS/50ufPJdtISmg6gigmqntrVB9KUEIhLTWcSZQ4kFlHJsfE1CW2koyLTv02HRJY25BIakP+6SuF8ydtpasX2nhIzbWucXSDStXxVLNFoy8kR8RFo/nhfieTHJOYIUJUlum2jTRN51jCxl6OTvdB7bEYv2Gybz17Yml7xBbFXYVvZ/1aCd2nPJ/X9dBtXBfJ80UXsTSygcCVlbUbShJweDJclAyWZ0uJeztq9nqEvRrC7iuj67DzXYP9ZgttzC9aMgczZjk8k4CNsm1BqtfJQGpRRSgGMZ8g4UMjaOHZvMca9O24J8ziLnSBxbYtsWBgs/sKg2FeVai5MzdTacNsxH/uHFrB1RaKWQtk2tLvjrv3+Ae+85yprhEsv68+Qygpbv0fADPD+qpFHaoJSJmTTK/DFao1QEcobGEGqJ1iJqUK0EXhDieiGhNpEPZWl6CzY7Nndz3hm99PQN0XQNvUNDTNctvnvXUzyxbxLPZPBV1HVeGZmWYyFiIZHWLopUU5H6o4IkeyslmI70uTQhryO7heTblLkjCo0auMWPSrRzmlkTZ/hglmYOmvZoEq0V/YxNXkFH/nDMkJ2CpT1qIreJJeNOy7YMcXF58mDR0dV+aYpfJ6slTBnFGzq0eVvRL+3PZGIrsePEJclUyWlLTGTTFjIps7fnGsCW9nNi0Ods4loi3pZNgCUlGWnIO5JSVtCVg+6sTckR2F6T8f0HmTAQhobpco3JSkjT01gZTUZqQm1wQ59GAH5g8FQYNYFSUW+eqLcRWHJpwFYCtgRHtjtCSsARkfmZnGtbMJrPMHt4kr9+/9286CVn0dVVIgwaPHTvHh7/6T42DmTwm7McWVTRbtOhxlNEHd2J3Dqlop9JlxuItySINWYY2YBIKbCFIOsI8rZFLm9RyFj0lrJ05y1KImT8WIUTRxu0lI0fnqLiBrQWffpKORqhhRtCoAWhlhgj4kZiEaOaNP9PJLoq9sM6DKm0paaVnttOMxNtTRQfSQe9zprSeAv1WBu2z00FRJqB035u21SMRUQSQxIWKevGQ0jGGWXbtHnNtO/W7oKYKvFEQOi2YZG8iiQVBInJkOQULx1p+6ZJhGGJJoxb9piO6ep0GVJJlMyjbp+3VDAmw+iUYM/vWHLpr6NFdbDQJ4mki4XBkgZbKDJCYMsQR2oywlDKaEZ6HQZLGQa6CwShptLSLDZ8FuoBdTfEDXRcBxoxpDbtplPxjhxYVpR1hYl2jM5YkLMkWVvgxKlgtgVZS5C1ot+lEGRsSXfOpq9o09OVwS7lmW+F1Bs+GVvQm7XocwT1ZkC5EbLY9HFDg1EGZKS9/NDghRo/1FHsL5aioW7/UyZqVxyHBpEiGpdtWWQdi0JGUMxIegoWQ715HMdivuYzUw2YqYZM1xQzdY2rLEIj2tozZcKke3m7LjFi1ohQdKJROwpxk5Szdq1pp2ZJTLEO32sJwz3LxkxNZNIMGTqJu0MDprtGpNq6/Zw2uSUEvkTFpKRo4rduW8i/TCf+4vmJ9hfx6NpnLZEwsR+pab+tiDVlMph2I5pUcAHJ7glLTPwlc9pxfWKG/5IzLaP/Rw36bO259O3j41cxqQ7KfYn6j8IoBiGi7WckOo3ZZaSiJyfpzlv0l7LYwhBqTd1VVFuKlq/ibRDaEkqYqBugLcAWhoxtkbXBEgbHhrwdEXvOkWQsiWMJchlJIWdRytnkMhYZW5DLSkoFi8HuLMuGCgwsKzF0xmqMMtTGZ8gWM2RLBaYOjLMw0WJu0WO24lFvKtxAo2NTNQo6K0Jj0AoCY/ACaAVRUDpUhkAZfAW+MvjKEOp2TrIlDcWMRTEj6C1aDJRyBAbGFzxm64bFlqbiauqBwNdWHENLGDMxqZIcFJlK5bb/lVSCdoj7mKiS7xPwJjnLxPSUsCSdJm4HQSToaHR+TPkJOBNr2KRG8pczYAfRdGjd9nfPYtDONLjUfxYdgxUdNyP2RTvYNfn4FyyFduOudhSZNtAUX5y851InoVO0mQ5/NFEiS+c9abO6RNO2JwABSB38Ugb9ZcwJ/4uJW/7+WXf9MiZNiEPHJmgCyycLLmOJFGgBniAwAldp8k60ZZwbSlxl8E3iX5kU7TJxsa+RUecBnyg/yRJgW4KME+14LC0BFmSyFsV8pCFLOUkuIynmHXq6M3SVMhQLFoUui/xwEasnhzdfx7JsQm3IFjP0rBpAmQqyUCDbHbBYjf5VmyFuK6SpYs2mIi3qK3ADgxcKQmVF5q0GT0XNvDxt0s15MXGdZhAXaFsShaYZaCYqikVX0PDBDS382KTVOjGLRBxaTnynNiyXADspk6ZQLLGZ2b4+qvNMDPPElNVpCdUSvSk61ldERfdRw7AYHJHR7yatZoo1amSv0jb+28SYKPclDJZyVFwwICONY4RZ6gMSmcCpRCGxBuJvRScDJb/FQuVZZW1JaCkpdE/GvkS5xvTXHufSFl/pKySLm8qAtqAR7Xq4pUI08eMBCHj2kTDnLzt+gUELF375dYkW/WVMKoWdTg7ouN1qW2Il5GCIUE1PgQiiF3IsGfttURlatBlQ4jOZ+P4CS0fb3lnGRCCMJVBCoBB4WpBVIupVZEtEIDBNjRsYitlo5zBpWwgrqoZwMpJ+Y+HN1alNVqnNtbCzNlbWQweCStVnfiGg2lAs1gPmqwGLzZB6K8T1wVeCQEn8AAJlCBSxjywIlcFVBi+U+KEhMKB1m/iljLSsjrWONpqGb6j50AwMzVDghRAoEe0Zmi5szIQJAxhi/zDua5RI8ljDCCNTOk7rOTuMUeg0PyOikURM8SyDNmWKhDnTxIkk3JDojkQYpMyZEGoSq0jOXWqSLhHlSYgo+U5Gjn4bODLp8xMhImmb9yJpuGZINsfrGFMylsTWNCn6bWiDVgnjtRVffJdfsC07ZipJEEmFikjDjomxsMSeiTdhQkC75010dDLns7Vn56z9wpEwKSw1d3Ww2JfU2SWb8xJrukQbRqWsmowFeUdQykhKOUnWkXiBouYqvBBClWicKJAeSW+NLWMGlZEEcWxBzoKsbcjYkowlyNmQzwpsKchZ0TblhayglBUU8za9RYfeksXqZUXWr+9DWpLjx+YpLwYUCg6r1/aTcSyOHJnn2MkaC3VNw4dKS9PwNc04nzJCagV+GCG3ke9pCGMgqeUr/Hhb+8gPFckWqdjxuHO2oTtnYQlo+JrZuqLqarwQPCUJVLTIOslpjhMLUlQ1ps5n7yydRkOSZUzNuES7xiVPMcLbRl7bsdAEVe0MW7QhlGfpkCUarP3kVNckNaQkAqXj2kSexPdPY7TCis30xLCP7tPGZdthmSVWQHr32GRJtFcyVx1jTrorRpeL9D7pu6aocIfZGsuGdL7jZ7XFXicLknaoX2oGC4TR6A5ul0E1NXF/FXPC/2LiJhc0H7rpm5036r7qntdGAt4smbL0/Ts0oYgFsCUNOVvQlbXwHEkYh0kyTkyY2qB11I7DiCgLxBIaS8bmiQAlBAEm3vxKYMIoT8a2ILAFWWNQiNTkVDog41h4oWCxEuC6IROzAXVXkw9CsrMtSoUsStuE2LgqpBEYPCVwA/ADEZmesV8ZadKYQWMt6gU62kVbkwoarUiFjQw1ntQEDmgVSfuGr6g0FS0lUVpGHRWkQOg2pmiMieKKHWqvXYL2bFOxrSEioanatJx2EmwTTxIjjS5JTL9OPSo6tGf7s5QYO2VBorlFork6xpSovI5biM74qkjIvL2RFLT92uR2nf508sOYuLFYwkwdGisao0jnMRmziLVmcsfkXNNx7zZSHM2JSYVico5uD9+03zF6ikVb7Sb10oLObZOFEL9gzv5PjJkcvzLM0mnyLp2oJKukrd6ljCotpIyAHStGWcGgTNRNztcm1hbpfj1Iy8KyBFLr6HMAraM9P9pqIppCGaWYhYYUS5BaYBmJrwUoAYEgGwhCLBq+YaESUK37zDdCWp6h5mmE1aS3pKk3Q9wQak3FYktTdzUtXxNqETO8JNCmbd5qCENBoDS+llE4xkSaNnmnJJ/UkpGuCBS4QqCMoRkIAmNFCLBOwiimw5SNl1ialAlTmk3sJxKLMxJsItl+sCN9L20vI3SkQeKwR5s4WUKcnYd41sdp4L8jXmpSrZZsrGuSryIyN21ib6OACWKaMI5om85x3jHJZylzLxUU7WFFgifR2iJmxLTjAaTzsuQ9O+YwsRXi/34xt0J0PqtDiCUaGVLmp0PYic5ndTDns+f6VzFnx6h//cPpWmFSWRNPeLKgMh2wifZpkVFsMmdD3oGsHW200/Sj7eCTLncy6SXTGcuK7yVFVK5miyj2aVuQtaPSK0uY+G/ISEnGNmQdSTEjGShZLBvMM9Tr0FXIUKm5zC66uH50956SQ393jjA0zCx6TMx7zNYi09OPxxYiCXVk3gbKRMypIvM28aGViQCzJCYaac9oXmxhsKUhY0Wpj6EytALSWGeK2MY02wkEdYI2bTpua7L/bTk7c2ujI8nxbWuJdiikXfaVYgkdpmpy2/S6VDO2BXXnyBLtkjB1GiqM3yGNaMQgUZqzmz5sqaZeyjSiYy6eZZJ3Tonp/Lyt6Z4dtlkypem92v2LU7/StE9a4mbEd0nzh5O/U8FqOpYrOt+fuvc58dxzTlRQuqOcTCQ5j1GMUkG6ea82kTY1sZqzhIh7vIq05kXH4jYqzWk3o4zuTdQ7NVLThKItaf24zbhjySg8paIJMGF0dcaKmKnlKip1iev71Jsh1YbGDaIEaKUDtI4Sq5telG8bAT4CP4xM1sDEYZQw+pmYt1E5kY6Aopg5tYl204aIqaQAZUXzFSoQKJROzGSRMrYx8ZsbSLdB0G2qTCR8ilYu2SohDjWYThpoE1ObSTsQ0thXkzGjJKlx6feGpdcKsYQVnsVlkJ4Xj6fjtCTwH91QtH90INXJbdORp68ej1t0MmX7Z6dmbZursfYS7b87BVoiCEyMk7Qzr57FcInASlRxx7EEkU2EamcMNsERknt2IMO/CDz96uP/C3th2CPQeSNXAAAAAElFTkSuQmCC"></div>
+    </div>
+    <div class="video-cta" id="videoEnd">
+      <h3>Gostou da ideia? <em>chegou a sua vez.</em></h3>
+      <p>Acesso vitalício, 40+ idiomas e as 9 ferramentas. Faça o pré-cadastro e siga para o checkout seguro da InfinitePay.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:8px">
+        <button type="button" class="btn btn-gold lead-trigger">Quero meu acesso vitalício</button>
+        <button type="button" class="btn btn-ghost" id="videoReplay">↺ Reproduzir apresentação</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Marquee ===== -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>NETFLIX <b>✦</b> YOUTUBE <b>✦</b> PODCASTS <b>✦</b> SÉRIES NO ORIGINAL <b>✦</b> LIVROS <b>✦</b> ARTIGOS E SITES <b>✦</b> 40+ IDIOMAS <b>✦</b> SEM MENSALIDADE <b>✦</b></span>
+    <span>NETFLIX <b>✦</b> YOUTUBE <b>✦</b> PODCASTS <b>✦</b> SÉRIES NO ORIGINAL <b>✦</b> LIVROS <b>✦</b> ARTIGOS E SITES <b>✦</b> 40+ IDIOMAS <b>✦</b> SEM MENSALIDADE <b>✦</b></span>
+  </div>
+</div>
+
+<!-- ===== Dores ===== -->
+<section class="pain" id="dores">
+  <div class="orb blue" style="width:360px;height:360px;top:10%;right:-140px"></div>
+  <div class="container">
+    <span class="eyebrow reveal">Você não é preguiçoso. Faltou caminho.</span>
+    <h2 class="title reveal" data-delay="1">Você até quer falar outro idioma. <em>o método</em> é que trava.</h2>
+    <p class="lead reveal" data-delay="2">Quem estuda há anos sem conversar costuma bater nos mesmos bloqueios. Cada um deles tem uma ferramenta no Nexvon para destravar.</p>
+
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="mock"><div class="streak"><i style="height:80%"></i><i style="height:62%"></i><i style="height:40%"></i><i style="height:18%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:14%"></i></div></div>
+        <h3>A empolgação dura uma semana</h3>
+        <p>Começa no app novo, some na correria do trabalho, volta três meses depois sem lembrar nada. Estudar por rajadas não fixa nada.</p>
+        <div class="solve">Nexvon usa o conteúdo que você já assiste — 15 minutos por dia viram hábito, e o PhrasePump lembra você de revisar.</div>
+      </div>
+
+      <div class="pain-card reveal" data-delay="1">
+        <div class="mock">
+          <div class="price-row"><span>Escola de idiomas · mensalidade</span><b>R$ 321–950</b></div>
+          <div class="price-row"><span>Material didático por semestre</span><b>+ R$ 560</b></div>
+          <div class="price-row"><span>Multa se desistir no meio</span><b>😣</b></div>
+        </div>
+        <h3>Escola cara e agenda engessada</h3>
+        <p>Aula em horário fixo, mensalidade que cai todo mês, material à parte e pressão para não atrasar a turma.</p>
+        <div class="solve">Pagamento único, acesso vitalício e estude no seu horário. Sem mensalidade, sem multa, sem renovação.</div>
+      </div>
+
+      <div class="pain-card reveal" data-delay="2">
+        <div class="mock player-mini">
+          <div class="bar"><i style="width:82%"></i></div>
+          <div class="saved"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <h3>Assiste legendado, mas não fixa nada</h3>
+        <p>O episódio passa, você entende “mais ou menos”, mas não anota uma palavra. No próximo vídeo, recomeça do zero.</p>
+        <div class="solve">Toque na palavra e o Dicionário com IA traduz com áudio e contexto; o Destaque Inteligente lembra plurais e derivadas.</div>
+      </div>
+
+      <div class="pain-card reveal">
+        <div class="mock"><div class="bubble">"Eu falo algo e todo mundo ri…" <span class="cross">✕</span></div></div>
+        <h3>Vergonha de abrir a boca</h3>
+        <p>Medo de errar, de soar estranho, de passar vergonha com nativo. O perfeccionismo paralisa antes mesmo de falar.</p>
+        <div class="solve">Aria, sua parceira de IA 24h, conversa sem julgamento e corrige na hora. Errar no treino é barato; errar na viagem, não.</div>
+      </div>
+
+      <div class="pain-card reveal" data-delay="1">
+        <div class="mock deck">
+          <div class="card-mini">apple — 🍎 — maçã</div>
+          <div class="card-mini dim">squirrel — ? — esquilo</div>
+          <div class="card-mini dim">tradition — ? — tradição</div>
+        </div>
+        <h3>Palavra decorada, palavra esquecida</h3>
+        <p>Lista de vocabulário na prova da semana, lista que some no mês seguinte. Palavra fora de contexto não vira fala.</p>
+        <div class="solve">PhrasePump revisa no momento certo com escuta; flashcards exportam ao Anki com áudio, imagem e a frase real do vídeo.</div>
+      </div>
+
+      <div class="pain-card reveal" data-delay="2">
+        <div class="mock maze"><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><span class="q">?</span></div>
+        <h3>Não sabe nem por onde começar</h3>
+        <p>São cursos, apps, métodos e ditudes conflitantes. Você não sabe se primeiro vê filme, se gramática, se fala.</p>
+        <div class="solve">Jornada guiada em 5 fases + Cursos Estruturados com exercícios de fala: cada semana tem uma ferramenta e um resultado claro.</div>
+      </div>
+    </div>
+
+    <div class="pain-close reveal">
+      <p>Nos seis cenários a saída é a mesma: aprender no que você já consome, com ferramentas que praticam a fala e fixam o conteúdo de verdade.</p>
+      <a class="btn btn-gold" href="#metodo">Ver o caminho que funciona</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Método ===== -->
+<section id="metodo">
+  <div class="container method-grid">
+    <div>
+      <span class="eyebrow reveal">Como funciona na prática</span>
+      <h2 class="title reveal" data-delay="1">Você assiste. <em>o Nexvon</em> ensina.</h2>
+      <p class="lead reveal" data-delay="2">Três movimentos simples. Você não muda a sua rotina — a rotina que vira aula.</p>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">1</span>
+          <div>
+            <h3>Escolha o que você já ama</h3>
+            <p>Abra Netflix, YouTube, podcast ou livro. As legendas bilíngues aparecem na hora: idioma original + português, lado a lado.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-delay="1">
+          <span class="num">2</span>
+          <div>
+            <h3>Toque na palavra e aprenda no contexto</h3>
+            <p>Tradução instantânea com áudio, repita a frase, abaixe a velocidade, marque palavras. O sistema reconhece plurais, conjugações e derivadas.</p>
+          </div>
+        </div>
+        <div class="step reveal" data-delay="2">
+          <span class="num">3</span>
+          <div>
+            <h3>Fale e fixe sem esforço</h3>
+            <p>O PhrasePump revisa vocabulário no momento ideal; um clique exporta flashcards ao Anki; a Aria conversa com você até a fala sair natural.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" data-delay="2">
+      <div class="demo">
+        <div class="demo-head"><span>Demonstração do player</span><span style="color:var(--gold2)">IA ativa</span></div>
+        <div class="demo-lines" id="demoLines">
+          <div class="demo-line active"><div class="en">"Where are you from?"</div><div class="pt">"De onde você é?"</div></div>
+          <div class="demo-line"><div class="en">"I grew up near the coast."</div><div class="pt">"Eu cresci perto da costa."</div></div>
+          <div class="demo-line"><div class="en">"Could you say that again slowly?"</div><div class="pt">"Você poderia repetir devagar?"</div></div>
+        </div>
+        <div class="demo-actions">
+          <span class="chip">🔁 repetir frase</span>
+          <span class="chip gold">📘 ver palavra</span>
+          <span class="chip">🃏 salvar no Anki</span>
+          <span class="chip gold">🤖 praticar com a Aria</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Ferramentas ===== -->
+<section class="tools" id="ferramentas">
+  <div class="container">
+    <span class="eyebrow reveal">9 ferramentas · tudo incluso · sem mensalidade</span>
+    <h2 class="title reveal" data-delay="1">O kit completo para sair do <em>básico</em> e conversar.</h2>
+    <div class="tools-grid">
+      <div class="tool-card reveal"><div class="idx">01</div><div class="tic">🎬</div><h3>Legendas Bilíngues</h3><p>Idioma original e sua língua nativa simultaneamente. Você treina o ouvido sem precisar traduzir tudo na cabeça.</p></div>
+      <div class="tool-card reveal" data-delay="1"><div class="idx">02</div><div class="tic">🎛️</div><h3>Controles Precisos</h3><p>Velocidade ajustável, pausa automática, repetição de frases e atalhos de teclado para não perder o ritmo.</p></div>
+      <div class="tool-card reveal" data-delay="2"><div class="idx">03</div><div class="tic">📘</div><h3>Dicionário com IA</h3><p>Clique em qualquer palavra: tradução instantânea, exemplos com áudio e o contexto exato daquela fala.</p></div>
+      <div class="tool-card reveal"><div class="idx">04</div><div class="tic">✨</div><h3>Destaque Inteligente</h3><p>Salve uma palavra e o sistema reconhece plurais, conjugações e derivadas — você aprende a família inteira de uma vez.</p></div>
+      <div class="tool-card reveal" data-delay="1"><div class="idx">05</div><div class="tic">🔁</div><h3>PhrasePump</h3><p>Exercícios de escuta com repetição espaçada. Revisão curta, na hora certa, sem esforço decorativo.</p></div>
+      <div class="tool-card reveal" data-delay="2"><div class="idx">06</div><div class="tic">🤖</div><h3>Aria — Parceira IA</h3><p>Converse e pratique com correções instantâneas. 24h por dia, sem julgamentos, sem pressa de turma.</p></div>
+      <div class="tool-card reveal"><div class="idx">07</div><div class="tic">🃏</div><h3>Exportação Anki</h3><p>Flashcards completos com áudio, imagem e contexto real. Um clique e revise onde quiser.</p></div>
+      <div class="tool-card reveal" data-delay="1"><div class="idx">08</div><div class="tic">🎧</div><h3>Podcasts, Livros & Sites</h3><p>Importe qualquer página ou livro com narração em áudio em tempo real e estude no trânsito, na fila ou no café.</p></div>
+      <div class="tool-card reveal" data-delay="2"><div class="idx">09</div><div class="tic">🎯</div><h3>Cursos Estruturados</h3><p>Programas de treinamento comprovados, com exercícios de fala para transformar compreensão em fluência real.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Jornada do iniciante ===== -->
+<section id="jornada">
+  <div class="orb gold" style="width:340px;height:340px;top:60px;left:-160px;opacity:.25"></div>
+  <div class="container">
+    <span class="eyebrow reveal">Para quem está começando agora</span>
+    <h2 class="title reveal" data-delay="1">Seu primeiro <em>rumo</em> à fluência, passo a passo.</h2>
+    <p class="lead reveal" data-delay="2">Não sabe por onde começar? Siga esta ordem. Cada fase usa ferramentas específicas e entrega um resultado mensurável.</p>
+
+    <div class="journey-wrap">
+      <div class="phase reveal">
+        <div class="node">1</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>Ligar o hábito</h3><span class="when">Semanas 1–2</span></div>
+          <p>Assista ao que você já ama com legendas bilíngues. Comece com velocidade reduzida e repita as frases em voz baixa. Meta: aparecer todo dia, nem que por 15 minutos.</p>
+          <div class="tool-tags"><span>🎬 Legendas Bilíngues</span><span>🎛️ Controles Precisos</span></div>
+          <div class="phase-result">→ Resultado: o idioma entra na sua rotina sem parecer tarefa.</div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="node">2</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>Montar vocabulário no contexto</h3><span class="when">Semanas 3–6</span></div>
+          <p>Toque nas palavras que aparecem com frequência, ouça o áudio, salve com a frase do vídeo. Não decique listas: aprenda palavras dentro das falas que você entende.</p>
+          <div class="tool-tags"><span>📘 Dicionário com IA</span><span>✨ Destaque Inteligente</span></div>
+          <div class="phase-result">→ Resultado: entende diálogos reais sem pausar a todo minuto.</div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="node">3</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>Fixar sem decorar</h3><span class="when">Semanas 7–10</span></div>
+          <p>As revisões curtas acontecem no momento em que o cérebro está prestes a esquecer. Cada palavra vem com áudio e a cena em que foi vista.</p>
+          <div class="tool-tags"><span>🔁 PhrasePump</span><span>🃏 Exportação Anki</span></div>
+          <div class="phase-result">→ Resultado: as palavras saem espontâneas, não só na hora da prova.</div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="node">4</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>Perder o medo de falar</h3><span class="when">Semanas 11–16</span></div>
+          <p>Converse com a Aria todos os dias, aceite errar e use os exercícios de fala dos cursos. O objetivo aqui não é acertar tudo — é falar em voz alta com frequência.</p>
+          <div class="tool-tags"><span>🤖 Aria — Parceira IA</span><span>🎯 Cursos Estruturados</span></div>
+          <div class="phase-result">→ Resultado: fala com segurança, sem o bloqueio de “depois eu pratico”.</div>
+        </div>
+      </div>
+
+      <div class="phase reveal">
+        <div class="node">5</div>
+        <div class="phase-card">
+          <div class="phase-top"><h3>Imersão de nível real</h3><span class="when">Em diante</span></div>
+          <p>Suba o nível: podcasts sem legenda, livros e artigos nativos, sites importados com narração. A fluência é consequência de exposição constante, não de intensidade pontual.</p>
+          <div class="tool-tags"><span>🎧 Podcasts, Livros & Sites</span><span>🎛️ Controles Precisos</span></div>
+          <div class="phase-result">→ Resultado: consome conteúdo nativo com confiança e segue avançando sozinho.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Stats ===== -->
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat reveal"><b data-count="2000" data-suffix="+">0</b><span>alunos ativos</span></div>
+    <div class="stat reveal" data-delay="1"><b data-count="40" data-suffix="+">0</b><span>idiomas liberados</span></div>
+    <div class="stat reveal" data-delay="2"><b data-count="9">0</b><span>ferramentas no sistema</span></div>
+    <div class="stat reveal" data-delay="3"><b data-count="7" data-suffix=" dias">0</b><span>de garantia incondicional</span></div>
+  </div>
+</div>
+
+<!-- ===== Preço ===== -->
+<section class="pricing" id="comprar">
+  <div class="container center">
+    <span class="eyebrow reveal">Oferta limitada · Pagamento único</span>
+    <h2 class="title reveal" data-delay="1" style="margin:0 auto">Acesso vitalício. <em>Hoje</em> por menos que uma mensalidade.</h2>
+
+    <div class="price-card reveal" data-delay="2">
+      <div class="old">de US$ 199</div>
+      <div class="price-big">US$ 99<span>pagamento único · acesso vitalício · sem mensalidade</span></div>
+
+      <div class="pay-grid">
+        <div class="pay-opt">
+          <div class="t">Cartão de crédito</div>
+          <div class="v">6x de R$ 89,67</div>
+          <div class="d">sem juros · total R$ 538,00 · parcelamento processado pela InfinitePay</div>
+          <button type="button" class="btn btn-ghost lead-trigger">Pagar no cartão</button>
+        </div>
+        <div class="pay-opt">
+          <div class="t">Cartão de débito</div>
+          <div class="v">R$ 538,00</div>
+          <div class="d">à vista, sem juros · processado pela InfinitePay</div>
+          <button type="button" class="btn btn-ghost lead-trigger">Pagar no débito</button>
+        </div>
+        <div class="pay-opt hot">
+          <div class="t">PIX · 10% OFF</div>
+          <div class="v">R$ 484,20</div>
+          <div class="d">total R$ 538,00 − R$ 53,80 · aprovação na hora</div>
+          <button type="button" class="btn btn-gold lead-trigger">Pagar com PIX</button>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--faint);text-align:center;margin:-8px 0 20px">Ao escolher o método você faz o pré-cadastro e segue para o checkout seguro da InfinitePay, onde o pagamento é concluído.</p>
+
+      <ul class="checklist">
+        <li>Todos os 40+ idiomas liberados, inclusive inglês, espanhol, francês e japonês</li>
+        <li>As 9 ferramentas do Nexvon: legendas, IA, Anki, PhrasePump, Aria e mais</li>
+        <li>Atualizações futuras inclusas — sem custo extra</li>
+        <li>Pagamento seguro via InfinitePay (crédito, débito e PIX)</li>
+        <li>Suporte direto pelo WhatsApp da equipe</li>
+        <li>Jornada do iniciante e cursos estruturados inclusos</li>
+      </ul>
+
+      <div class="guarantee">
+        <span class="g-ic">🛡️</span>
+        <div><b>Garantia incondicional de 7 dias</b><span>Se nos primeiros 7 dias você não amar o Nexvon, devolvemos 100% do seu dinheiro. Sem perguntas, sem burocracia.</span></div>
+      </div>
+
+      <button type="button" class="btn btn-gold lead-trigger" style="width:100%">Fazer pré-cadastro e garantir acesso vitalício →</button>
+      <div style="margin-top:16px"><a style="color:var(--gold2);font-weight:700;font-size:14px" href="https://wa.me/5519997048175" target="_blank" rel="noopener">Tirar dúvidas no WhatsApp (19) 99704-8175 →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="center">
+      <span class="eyebrow reveal">Antes de começar</span>
+      <h2 class="title reveal" data-delay="1" style="margin:0 auto">Dúvidas? Vamos <em>direto</em> ao ponto.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-q">Nunca estudei o idioma. Serve para mim?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim. A jornada do iniciante começa do zero: primeiro você cria o hábito com legendas bilíngues, depois monta vocabulário no contexto, fixa com revisões e só então parte para a fala. A Aria treina você sem exigir nível prévio.</p></div>
+      </div>
+      <div class="faq-item reveal" data-delay="1">
+        <button class="faq-q">Em quais plataformas o Nexvon funciona?<span class="plus">+</span></button>
+        <div class="faq-a"><p>O sistema acompanha o conteúdo que você já usa: Netflix, YouTube, podcasts, livros, artigos e sites. Após o pagamento, você recebe a extensão e o passo a passo de instalação no WhatsApp, com suporte para configurar tudo.</p></div>
+      </div>
+      <div class="faq-item reveal" data-delay="2">
+        <button class="faq-q">Pago mensalidade depois de comprar?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Não. É pagamento único com acesso vitalício. Atualizações e novas ferramentas são incluídas sem cobrança adicional — sem renovação automática e sem assinatura.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Quanto tempo preciso estudar por dia?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Entre 15 e 20 minutos no conteúdo que você já assiste. Estudo curto e diário supera sessões longas e esparsas: o cérebro consolida melhor com exposição regular, e o PhrasePump organiza as revisões para você.</p></div>
+      </div>
+      <div class="faq-item reveal" data-delay="1">
+        <button class="faq-q">Posso aprender vários idiomas ao mesmo tempo?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim. Todos os 40+ idiomas ficam liberados na compra. O mais eficiente é dominar a jornada em um idioma primeiro e usar os demais como segundo ritmo, mas as ferramentas trabalham com qualquer um dos idiomas disponíveis.</p></div>
+      </div>
+      <div class="faq-item reveal" data-delay="2">
+        <button class="faq-q">Como recebo o acesso depois de pagar?<span class="plus">+</span></button>
+        <div class="faq-a"><p>PIX e débito são aprovados na hora; no cartão, após a confirmação. Tudo é enviado pelo WhatsApp: extensão, instruções de instalação, materiais da jornada e contato de suporte direto com a equipe.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">E se não funcionar para mim?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Você tem 7 dias de garantia incondicional. Se não gostar ou não se adaptar, basta pedir o reembolso que devolvemos 100% do valor, sem perguntas e sem burocracia.</p></div>
+      </div>
+      <div class="faq-item reveal" data-delay="1">
+        <button class="faq-q">Funciona com inglês, espanhol, francês, japonês…?<span class="plus">+</span></button>
+        <div class="faq-a"><p>Sim. A base do método imersivo serve a mais de 40 idiomas. A estrutura da jornada (hábito → vocabulário → fixação → fala → imersão) é a mesma; você troca apenas o conteúdo que consome.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Final CTA ===== -->
+<section class="final">
+  <div class="orb blue" style="width:380px;height:380px;bottom:-120px;left:50%;transform:translateX(-50%);opacity:.25"></div>
+  <h2 class="reveal">Seu próximo episódio pode ser a sua <em>aula</em>.</h2>
+  <p class="reveal" data-delay="1">Hoje você escolhe entre continuar assistindo legendado sem aprender ou transformar cada vídeo, podcast e livro em fluência. O primeiro passo está a um clique.</p>
+  <div class="btn-row reveal" data-delay="2" style="justify-content:center">
+    <button type="button" class="btn btn-gold lead-trigger">Quero começar hoje — pré-cadastro grátis</button>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="container foot">
+    <img src="assets/brand.jpg" alt="Nexvon Fluency — Global Language Learning">
+    <div class="meta">
+      <div>Domine idiomas de forma imersiva — com o método mais envolvente do mundo.</div>
+      <div style="margin-top:8px">💬 <a href="https://wa.me/5519997048175" target="_blank" rel="noopener">(19) 99704-8175</a> · 🔒 Pagamento seguro InfinitePay</div>
+      <div style="margin-top:8px">© 2026 Nexvon Fluency · Acesso vitalício · 40+ idiomas</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Modal de pré-cadastro ===== -->
+<div class="lead-modal" id="leadModal" role="dialog" aria-modal="true">
+  <div class="lead-card">
+    <button class="lead-close" id="leadClose" aria-label="Fechar">✕</button>
+    <h3>Pré-cadastro <em>rápido</em></h3>
+    <p class="sub">Preencha os dados para liberar o preço vitalício e seguir para o checkout seguro da InfinitePay (cartão de crédito, débito e PIX).</p>
+    <form id="leadForm" novalidate>
+      <div class="lead-grid">
+        <div class="lead-field full"><label for="lName">Nome completo *</label><input id="lName" placeholder="Seu nome e sobrenome" autocomplete="name"></div>
+        <div class="lead-field"><label for="lEmail">E-mail *</label><input id="lEmail" type="email" placeholder="voce@email.com" autocomplete="email"></div>
+        <div class="lead-field"><label for="lWhats">WhatsApp com DDD *</label><input id="lWhats" inputmode="tel" placeholder="(19) 99704-8175" autocomplete="tel"></div>
+        <div class="lead-field"><label for="lCell">Celular com DDD *</label><input id="lCell" inputmode="tel" placeholder="(19) 98888-7777" autocomplete="tel"></div>
+        <div class="lead-field full"><label for="lBirth">Data de nascimento *</label><input id="lBirth" type="date"></div>
+      </div>
+      <div class="lead-lock">🔒 Seus dados servem apenas para liberar o acesso e o suporte no WhatsApp. Nenhum valor é cobrado agora.</div>
+      <button type="submit" class="btn btn-gold" id="leadSubmit" style="width:100%" disabled>Preencha os campos para liberar</button>
+      <p class="lead-note">Ao prosseguir você escolhe a forma de pagamento na InfinitePay: crédito parcelado, débito ou PIX com 10% de desconto. Se o checkout não abrir automaticamente, <a id="checkoutFallback" href="#" target="_blank" rel="noopener">clique aqui para abrir a InfinitePay</a>.</p>
+    </form>
+    <div id="leadSuccess" class="lead-success" style="display:none">
+      <h3>Pré-cadastro <em>registrado ✅</em></h3>
+      <p class="sub">Seu lead já entrou no painel de vendas da Nexvon (status: <strong>pendente</strong>). Agora escolha como finalizar:</p>
+      <div class="lead-summary" id="suSummary"></div>
+      <a id="successPay" class="btn btn-gold" style="width:100%" target="_blank" rel="noopener">💳 Abrir checkout InfinitePay — cartão, débito e PIX</a>
+      <a id="successWa" class="btn btn-whats" style="width:100%;margin-top:10px" target="_blank" rel="noopener">💬 Avisar equipe no WhatsApp e confirmar PIX</a>
+      <p class="lead-note">Pagamento seguro pela InfinitePay. Se o checkout não abrir, use o botão dourado acima; a equipe também recebe seus dados pelo WhatsApp.</p>
+      <button type="button" id="successClose" class="lead-mini">Continuar navegando pela página</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ===== Chat flutuante WhatsApp ===== -->
+<button type="button" class="wa-fab" id="waFab" aria-label="Falar com a equipe no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" transform="translate(2 2)"/></svg>
+</button>
+<div class="wa-panel" id="waPanel">
+  <div class="wa-head">
+    <img src="assets/brand.jpg" alt="Nexvon Fluency">
+    <div><b>Nexvon Fluency</b><span>🟢 Online — respondemos no WhatsApp</span></div>
+  </div>
+  <div class="wa-body">
+    <div class="wa-msg">Oi! 👋 Antes de fechar, fale direto com a equipe. Escolha uma mensagem rápida — nós já sabemos por qual parte da página você veio:</div>
+    <button type="button" class="wa-chip" data-wa="Quero saber o valor e as formas de pagamento (cartão parcelado, débito e PIX com desconto).">💳 Valor e formas de pagamento</button>
+    <button type="button" class="wa-chip" data-wa="Como funciona o método com filmes, séries, podcasts e livros?">🎬 Como funciona o método?</button>
+    <button type="button" class="wa-chip" data-wa="Nunca estudei o idioma do zero — o app serve para iniciantes?">🌱 Serve para quem está começando do zero?</button>
+    <button type="button" class="wa-chip" data-wa="Quero aproveitar os 10% de desconto no PIX.">⚡ Desconto de 10% no PIX</button>
+    <button type="button" class="wa-chip" data-wa="Quero garantir meu acesso vitalício agora, sem mensalidades.">🚀 Quero meu acesso vitalício</button>
+  </div>
+  <div class="wa-foot">Atendimento Nexvon Fluency · (19) 99704-8175</div>
+</div>
+
+<!-- ===== Overlay de acesso: admin / operador / afiliado ===== -->
+<div class="app-overlay" id="appOverlay">
+  <div class="app-top"><div class="container">
+    <div class="app-brand">
+      <img src="assets/brand.jpg" alt="Nexvon Fluency">
+      <div>NEXVON FLUENCY<small>Área restrita</small></div>
+    </div>
+    <button type="button" class="btn btn-ghost" id="appBack" style="padding:10px 18px;font-size:13px">← Voltar à página</button>
+  </div></div>
+  <div class="app-body">
+    <!-- Login unificado -->
+    <div id="viewLogin">
+      <h2>Acesso ao sistema</h2>
+      <p class="sub">Administradores, operadores e afiliados da Nexvon Fluency.</p>
+      <div class="app-tabs" id="loginTabs">
+        <button type="button" class="app-tab active" data-ltab="admin">👑 Administrador</button>
+        <button type="button" class="app-tab" data-ltab="operator">🧑‍💼 Operador</button>
+        <button type="button" class="app-tab" data-ltab="aff">🤝 Afiliado</button>
+      </div>
+      <div class="login-ways">
+        <form class="login-way" id="formAdminLogin">
+          <h4>Painel administrativo</h4>
+          <p>Gerencie vendas, leads, afiliados, operadores e comissões.</p>
+          <div class="app-field"><label>Senha de administrador</label><input type="password" id="admPass" autocomplete="current-password"></div>
+          <button class="btn btn-gold" id="admLoginBtn" style="width:100%" type="submit">Entrar como admin</button>
+          <div id="admDbStatus" class="login-status">Verificando conexão com o Supabase…</div>
+          <div id="admError" class="login-alert app-hide"></div>
+          <p class="lead-data" style="margin-top:10px">Senha inicial de teste após o reset do SQL: <b>admin123</b>. Se a senha foi alterada, execute o SQL consolidado para restaurar o teste; depois troque na aba <b>Segurança</b>.</p>
+        </form>
+        <form class="login-way app-hide" id="formOpLogin">
+          <h4>Conta de operador</h4>
+          <p>Acesso liberado pela equipe administrativa da loja.</p>
+          <div class="app-field"><label>Usuário</label><input id="opUser" autocomplete="username"></div>
+          <div class="app-field"><label>Senha</label><input type="password" id="opPass" autocomplete="current-password"></div>
+          <button class="btn btn-gold" style="width:100%" type="submit">Entrar como operador</button>
+        </form>
+        <div class="login-way app-hide" id="formAffWrap">
+          <div id="affLoginBox">
+            <h4>Área de afiliados</h4>
+            <p>Seu link de divulgação, cliques, vendas e comissões.</p>
+            <form id="formAffLogin">
+              <div class="app-field"><label>Código de afiliado</label><input id="affCode" placeholder="EX: FACHETTI" style="text-transform:uppercase"></div>
+              <div class="app-field"><label>Senha</label><input type="password" id="affPass" autocomplete="current-password"></div>
+              <button class="btn btn-gold" style="width:100%" type="submit">Entrar como afiliado</button>
+            </form>
+            <span class="switch" id="goReg">Quero ser afiliado →</span>
+          </div>
+          <div id="affRegBox" class="app-hide">
+            <h4>Cadastro de afiliado</h4>
+            <p>Divulgue o método e ganhe comissão sobre cada venda aprovada.</p>
+            <form id="formAffReg">
+              <div class="app-field"><label>Nome completo *</label><input id="regName"></div>
+              <div class="app-row">
+                <div class="app-field"><label>WhatsApp *</label><input id="regWhats" inputmode="tel"></div>
+                <div class="app-field"><label>E-mail</label><input id="regEmail" type="email"></div>
+              </div>
+              <div class="app-field"><label>Código do link (opcional)</label><input id="regCode" placeholder="Fica divertido, ex: NEXVON10"></div>
+              <div class="app-row">
+                <div class="app-field"><label>Senha *</label><input type="password" id="regPass"></div>
+                <div class="app-field"><label>Confirmar senha *</label><input type="password" id="regPass2"></div>
+              </div>
+              <button class="btn btn-gold" style="width:100%" type="submit">Solicitar cadastro</button>
+            </form>
+            <span class="switch" id="goLogin">← Já tenho cadastro</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel administrativo -->
+    <div id="viewAdmin" class="app-hide">
+      <div class="app-toolbar">
+        <strong style="font-size:18px">Painel administrativo</strong>
+        <span style="flex:1"></span>
+        <button type="button" class="mini" id="pushEnable" title="Ativar avisos locais de pagamento">🔔 Ativar avisos</button>
+        <button type="button" class="mini whats" id="admPendingWa" title="Enviar resumo de vendas pendentes para o WhatsApp da equipe">💬 Avisar pendentes</button>
+        <button type="button" class="mini" id="admRefresh">↻ Atualizar</button>
+        <button type="button" class="mini red" id="admLogout">Sair</button>
+      </div>
+      <div class="app-tabs" id="admTabs">
+        <button type="button" class="app-tab active" data-atab="dash">Visão geral</button>
+        <button type="button" class="app-tab" data-atab="sales">Vendas / Leads</button>
+        <button type="button" class="app-tab" data-atab="aff">Afiliados</button>
+        <button type="button" class="app-tab" data-atab="fin">Financeiro</button>
+        <button type="button" class="app-tab" data-atab="tax">Impostos 2027</button>
+        <button type="button" class="app-tab" data-atab="act">Atividade</button>
+        <button type="button" class="app-tab" data-atab="op">Operadores</button>
+        <button type="button" class="app-tab" data-atab="seg">Segurança</button>
+        <button type="button" class="app-tab" data-atab="set">Ajustes</button>
+      </div>
+      <section id="adm-dash">
+        <div class="app-grid" id="admStats"></div>
+        <div class="app-card" style="margin-top:16px"><h3>Últimos registros</h3><div id="admLatest"></div></div>
+      </section>
+      <section id="adm-sales" class="app-hide">
+        <div class="app-card">
+          <div class="app-toolbar">
+            <input id="fltSearch" placeholder="Buscar nome, e-mail ou WhatsApp…" style="flex:1;min-width:220px">
+            <select id="fltStatus"><option value="">Todos os status</option><option value="pendente">pendente</option><option value="pago">pago</option><option value="cancelado">cancelado</option></select>
+          </div>
+          <div style="overflow-x:auto"><table class="app-table" id="admSalesTable"><thead><tr><th>ID</th><th>Data</th><th>Cliente / lead</th><th>Valor</th><th>Comissão</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+      <section id="adm-aff" class="app-hide"><div class="app-card" id="admAffCards"></div></section>
+      <section id="adm-op" class="app-hide">
+        <div class="app-card"><h3>Adicionar operador com flags de acesso</h3>
+          <div class="app-row">
+            <div class="app-field"><label>Nome</label><input id="opName"></div>
+            <div class="app-field"><label>Usuário</label><input id="opUsername"></div>
+            <div class="app-field"><label>Senha</label><input type="password" id="opPassword"></div>
+          </div>
+          <label class="lead-data">Marque apenas as áreas que este operador pode acessar:</label>
+          <div class="perm-grid">
+            <label class="perm-item"><input type="checkbox" id="permVendas" checked><span>Vendas / leads</span></label>
+            <label class="perm-item"><input type="checkbox" id="permAff" checked><span>Afiliados</span></label>
+            <label class="perm-item"><input type="checkbox" id="permComm" checked><span>Comissões</span></label>
+            <label class="perm-item"><input type="checkbox" id="permFin"><span>Financeiro</span></label>
+            <label class="perm-item"><input type="checkbox" id="permTax"><span>Impostos</span></label>
+            <label class="perm-item"><input type="checkbox" id="permAct"><span>Atividade</span></label>
+            <label class="perm-item"><input type="checkbox" id="permOp"><span>Operadores</span></label>
+            <label class="perm-item"><input type="checkbox" id="permSet"><span>Configurações</span></label>
+          </div>
+          <button type="button" class="mini gold" id="opSave">Salvar operador com permissões</button>
+        </div>
+        <div class="app-card"><h3>Operadores ativos</h3>
+          <div style="overflow-x:auto"><table class="app-table" id="admOpTable"><thead><tr><th>Nome</th><th>Usuário</th><th>Permissões</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+      <section id="adm-set" class="app-hide">
+        <div class="app-card"><h3>Configurações da loja</h3>
+          <div class="app-field"><label>URL oficial do site</label><input id="setSiteUrl"></div>
+          <div class="app-row">
+            <div class="app-field"><label>Preço de referência (R$)</label><input id="setPrice" inputmode="decimal"></div>
+            <div class="app-field"><label>Comissão padrão (%)</label><input id="setComm" inputmode="decimal"></div>
+          </div>
+          <button type="button" class="mini gold" id="setSave">Salvar configurações</button>
+          <button type="button" class="mini" id="setBackup" style="margin-left:8px">Baixar backup (JSON)</button>
+          <label class="mini" style="margin-left:8px;cursor:pointer">Restaurar backup<input type="file" id="setRestore" accept=".json,application/json" style="display:none"></label>
+        </div>
+      </section>
+      <section id="adm-seg" class="app-hide">
+        <div class="app-card">
+          <h3>Trocar senha mestra do administrador</h3>
+          <div class="app-row">
+            <div class="app-field"><label>Senha atual</label><input type="password" id="oldAdminPass" autocomplete="current-password"></div>
+            <div class="app-field"><label>Nova senha</label><input type="password" id="newAdminPass" autocomplete="new-password"></div>
+          </div>
+          <div class="app-row">
+            <div class="app-field"><label>Repetir nova senha</label><input type="password" id="newAdminPass2" autocomplete="new-password"></div>
+            <div class="app-field"><label>Regra</label><input value="Use pelo menos 8 caracteres com letras e números" readonly></div>
+          </div>
+          <button type="button" class="mini gold" id="adminPassSave">Salvar nova senha</button>
+          <p class="tax-note">Se a senha atual não for aceita, o banco pode ter um hash antigo. Execute o bloco de reset incluído no arquivo SQL do Supabase para restaurar a senha inicial e depois troque aqui.</p>
+        </div>
+      </section>
+      <section id="adm-fin" class="app-hide">
+        <div class="app-card">
+          <h3>Financeiro — contas a receber e a pagar</h3>
+          <div class="fin-grid" id="finStats"></div>
+          <div class="ledger-form">
+            <div class="app-field"><label>Tipo</label><select id="leType"><option value="receber">A receber</option><option value="pagar">A pagar</option></select></div>
+            <div class="app-field"><label>Vencimento</label><input id="leDue" type="date"></div>
+            <div class="app-field"><label>Descrição</label><input id="leDesc" placeholder="Ex: fornecedor, anúncio, reembolso, comissão extra"></div>
+            <div class="app-field"><label>Categoria</label><input id="leCat" placeholder="Ex: Imposto, Marketing, Comissão"></div>
+            <div class="app-field"><label>Valor (R$)</label><input id="leAmount" inputmode="decimal" placeholder="0,00"></div>
+            <button type="button" class="mini gold" id="leAdd">Adicionar</button>
+          </div>
+          <div class="split-2">
+            <div><h3>Contas a receber</h3><div style="overflow-x:auto"><table class="app-table" id="finRecvTable"><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></div>
+            <div><h3>Contas a pagar</h3><div style="overflow-x:auto"><table class="app-table" id="finPayTable"><thead><tr><th>Vencimento</th><th>Descrição</th><th>Categoria</th><th>Valor</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></div>
+          </div>
+        </div>
+      </section>
+      <section id="adm-tax" class="app-hide">
+        <div class="app-card">
+          <h3>Impostos e retenções — painel 2027</h3>
+          <p class="tax-note">Marque apenas os impostos aplicáveis ao regime da Nexvon e ao município de serviço. As alíquotas devem ser conferidas com o contador no fechamento; o painel calcula a provisão automaticamente com as flags ativadas.</p>
+          <h3>Sobre vendas e receita própria</h3><div id="taxSaleList"></div>
+          <h3>Sobre comissões pagas a afiliados</h3><div id="taxCommList"></div>
+          <div class="app-toolbar" style="margin-top:14px">
+            <button type="button" class="mini gold" id="taxSave">Salvar configuração tributária</button>
+            <span id="taxSummary" class="lead-data"></span>
+          </div>
+        </div>
+      </section>
+      <section id="adm-act" class="app-hide">
+        <div class="app-card">
+          <h3>Tempo de interação com o painel de afiliados</h3>
+          <div style="overflow-x:auto"><table class="app-table" id="admActTable"><thead><tr><th>Afiliado</th><th>Código</th><th>Cliques</th><th>Acessos</th><th>Tempo total</th><th>Última atividade</th><th>Status KYC</th></tr></thead><tbody></tbody></table></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Painel de afiliado -->
+    <div id="viewAff" class="app-hide">
+      <div class="app-toolbar">
+        <strong style="font-size:18px" id="affTitle">Área de afiliado</strong>
+        <span style="flex:1"></span>
+        <button type="button" class="mini" id="affRefresh">↻ Atualizar</button>
+        <button type="button" class="mini red" id="affLogout">Sair</button>
+      </div>
+      <div class="app-card" id="affHello"></div>
+      <div class="app-grid" id="affStats" style="margin-bottom:16px"></div>
+      <div class="app-tabs" id="affTabs">
+        <button type="button" class="app-tab active" data-atab="link">Meu link</button>
+        <button type="button" class="app-tab" data-atab="sales">Minhas vendas</button>
+        <button type="button" class="app-tab" data-atab="bank">Dados bancários</button>
+        <button type="button" class="app-tab" data-atab="kyc">Verificação KYC</button>
+        <button type="button" class="app-tab" data-atab="pwd">Senha</button>
+      </div>
+      <section id="af-link" class="app-card">
+        <h3>Link de divulgação</h3>
+        <div class="app-field"><input id="affLinkInput" readonly></div>
+        <div class="app-toolbar">
+          <button type="button" class="mini gold" id="affCopyLink">📋 Copiar link</button>
+          <button type="button" class="mini whats" id="affShareWhats">💬 Compartilhar no WhatsApp</button>
+        </div>
+        <p class="lead-data">Todo clique e venda com este link aparece aqui e gera sua comissão automaticamente.</p>
+      </section>
+      <section id="af-sales" class="app-card app-hide">
+        <h3>Vendas do seu link</h3>
+        <p class="lead-data">A comissão líquida considera apenas as retenções tributárias ativadas pelo administrador no painel 2027.</p>
+        <div style="overflow-x:auto"><table class="app-table" id="affSalesTable"><thead><tr><th>Data</th><th>Cliente</th><th>Valor</th><th>Comissão bruta</th><th>Retenção</th><th>Líquida</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section id="af-bank" class="app-card app-hide">
+        <h3>Dados para recebimento</h3>
+        <div class="app-row">
+          <div class="app-field"><label>Titular</label><input id="bkHolder"></div>
+          <div class="app-field"><label>CPF / CNPJ</label><input id="bkCpf"></div>
+          <div class="app-field"><label>Banco</label><input id="bkName"></div>
+          <div class="app-field"><label>Agência</label><input id="bkAgency"></div>
+          <div class="app-field"><label>Conta</label><input id="bkAccount"></div>
+          <div class="app-field"><label>PIX (opcional)</label><input id="bkPix"></div>
+        </div>
+        <button type="button" class="mini gold" id="bkSave">Salvar dados bancários</button>
+        <button type="button" class="mini green" id="bkWithdraw" style="margin-left:8px">Solicitar saque do disponível</button>
+        <div style="margin-top:18px">
+          <h3 style="font-size:15px;margin-bottom:8px">Últimos saques solicitados</h3>
+          <div style="overflow-x:auto"><table class="app-table"><thead><tr><th>Data</th><th>Valor</th><th>Status</th><th>Previsão</th></tr></thead><tbody id="affWdTable"></tbody></table></div>
+        </div>
+      </section>
+      <section id="af-kyc" class="app-card app-hide">
+        <h3>Verificação de identidade (obrigatória para saque)</h3>
+        <p class="lead-data" style="margin:6px 0 12px">Envie uma selfie segurando o documento e uma foto nítida do RG/CNH. A equipe aprova no painel administrativo.</p>
+        <div class="app-row">
+          <div class="app-field"><label>📸 Selfie com documento</label><input type="file" id="kycSelfie" accept="image/*" capture="user"></div>
+          <div class="app-field"><label>🪪 Foto do documento</label><input type="file" id="kycDoc" accept="image/*"></div>
+        </div>
+        <div id="kycStatusLine" class="lead-data" style="margin:8px 0"></div>
+        <button type="button" class="mini gold" id="kycSend">Enviar verificação</button>
+      </section>
+      <section id="af-pwd" class="app-card app-hide">
+        <h3>Alterar senha</h3>
+        <div class="app-row">
+          <div class="app-field"><label>Nova senha</label><input type="password" id="affPwd1"></div>
+          <div class="app-field"><label>Repetir senha</label><input type="password" id="affPwd2"></div>
+        </div>
+        <button type="button" class="mini gold" id="affPwdSave">Alterar senha</button>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- KYC do afiliado (admin) -->
+<div class="lead-modal" id="kycModal" role="dialog" aria-modal="true">
+  <div class="lead-card" style="max-width:520px">
+    <button class="lead-close" id="kycClose" aria-label="Fechar">✕</button>
+    <h3 id="kycTitle">Verificação KYC</h3>
+    <div id="kycBody"></div>
+  </div>
+</div>
+
+<!-- Edição de venda/lead (admin) -->
+<div class="lead-modal" id="saleEditModal" role="dialog" aria-modal="true">
+  <div class="lead-card" style="max-width:560px">
+    <button class="lead-close" id="saleEditClose" aria-label="Fechar">✕</button>
+    <h3>Dados da venda / lead</h3>
+    <div class="lead-grid">
+      <div class="lead-field full"><label>Nome completo</label><input id="seClient"></div>
+      <div class="lead-field"><label>E-mail</label><input id="seEmail"></div>
+      <div class="lead-field"><label>WhatsApp</label><input id="seWhats"></div>
+      <div class="lead-field"><label>Celular</label><input id="seDoc" inputmode="tel"></div>
+      <div class="lead-field"><label>Nascimento</label><input id="seBirth" type="date"></div>
+      <div class="lead-field"><label>Status</label>
+        <select id="seStatus"><option value="pendente">pendente</option><option value="pago">pago</option><option value="cancelado">cancelado</option></select>
+      </div>
+      <div class="lead-field"><label>Valor (R$)</label><input id="seValue" inputmode="decimal"></div>
+    </div>
+    <button type="button" class="btn btn-gold" id="seSave" style="width:100%">Salvar alteração</button>
+  </div>
+</div>
+
+<script>
+// Reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Failsafe: guarantee every section renders even if intersection events don't fire (static capture / no-JS edge)
+setTimeout(()=>{
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>el.classList.add('in'));
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    if(el.dataset.done) return;
+    el.dataset.done="1";
+    const target=+el.dataset.count,suffix=el.dataset.suffix||"";
+    el.textContent=target.toLocaleString('pt-BR')+suffix;
+  });
+},1000);
+
+// Nav shadow
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>10),{passive:true});
+
+// Mobile menu
+const burger=document.getElementById('burger'),mm=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>mm.classList.toggle('open'));
+mm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mm.classList.remove('open')));
+
+// Counters
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const el=e.target,target=+el.dataset.count,suffix=el.dataset.suffix||"";
+    el.dataset.done="1";
+    let cur=0;const step=Math.max(1,Math.ceil(target/45));
+    const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=cur.toLocaleString('pt-BR')+suffix;},28);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const item=btn.parentElement,ans=item.querySelector('.faq-a'),open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{o.classList.remove('open');o.querySelector('.faq-a').style.maxHeight=null;});
+    if(!open){item.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px';}
+  });
+});
+
+// Hero subtitle rotation
+const lines=[
+  ['"I can\'t believe she finally said goodbye…"','"Não acredito que ela finalmente disse adeus…"'],
+  ['"Would you like to grab a coffee tomorrow?"','"Você quer tomar um café amanhã?"'],
+  ['"Learning here changed how I see the world."','"Aprender aqui mudou como eu vejo o mundo."']
+];
+let li=0;const en=document.getElementById('subEn'),pt=document.getElementById('subPt');
+setInterval(()=>{li=(li+1)%lines.length;en.style.opacity=0;pt.style.opacity=0;setTimeout(()=>{en.textContent=lines[li][0];pt.textContent=lines[li][1];en.style.transition=pt.style.transition='opacity .4s';en.style.opacity=1;pt.style.opacity=1;},350);},4200);
+
+// Demo lines highlight rotation
+const dl=document.querySelectorAll('#demoLines .demo-line');
+let di=0;setInterval(()=>{dl.forEach(d=>d.classList.remove('active'));di=(di+1)%dl.length;dl[di].classList.add('active');},3600);
+
+// Subtle tilt on tool cards (desktop)
+if(matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.tool-card,.pain-card').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform=`translateY(-5px) rotateX(${(-y*3).toFixed(2)}deg) rotateY(${(x*3).toFixed(2)}deg)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='';});
+  });
+}
+
+// ===== InfinitePay checkout + pré-cadastro (lead) =====
+const CHECKOUT='https://loja.infinitepay.io/alessandro-silva-icw/bae9625-nexvon-fluency-idiomas';
+const VIDEO_URL='https://drive.google.com/file/d/1zmNWNCY8ZMZHzyh3qYVF2vs6jgVvkiKR/preview';
+document.addEventListener('DOMContentLoaded',()=>{const f=document.getElementById('checkoutFallback');if(f)f.href=CHECKOUT;const sp=document.getElementById('successPay');if(sp)sp.href=CHECKOUT;});
+const SUPABASE_URL='https://wpwmghgwqlrhvqjqfkav.supabase.co';
+const SUPABASE_KEY='sb_publishable_jb5IABPi0WR7tYgu9Ico-Q_vFzRzo8Y';
+const WA_NUMBER='5519997048175';
+const leadModal=document.getElementById('leadModal');
+const leadForm=document.getElementById('leadForm');
+const leadSubmit=document.getElementById('leadSubmit');
+const leadSuccess=document.getElementById('leadSuccess');
+const suSummary=document.getElementById('suSummary');
+const successWa=document.getElementById('successWa');
+const successPay=document.getElementById('successPay');
+const lName=document.getElementById('lName'),lEmail=document.getElementById('lEmail'),lWhats=document.getElementById('lWhats'),
+      lCell=document.getElementById('lCell'),lBirth=document.getElementById('lBirth');
+
+// Origem do clique (seção) para registrar no lead e informar no WhatsApp
+const sourceLabels={header:'menu superior',hero:'início da página',apresentacao:'vídeo de apresentação',dores:'dores de quem estuda',metodo:'método em 3 passos',ferramentas:'ferramentas do app',jornada:'jornada para iniciantes',comprar:'preços e pagamento',faq:'perguntas frequentes',final:'CTA final'};
+let nfSource='início da página';
+function readSource(el){const sec=el.closest('section,header,footer');const id=sec?(sec.id||sec.tagName.toLowerCase()):'body';nfSource=sourceLabels[id]||('seção '+id);}
+
+function resetLeadView(){leadForm.style.display='';leadSuccess.style.display='none';leadForm.reset();validateLead();}
+function openLead(){resetLeadView();leadModal.classList.add('open');document.body.style.overflow='hidden';}
+function closeLead(){leadModal.classList.remove('open');document.body.style.overflow='';setTimeout(resetLeadView,260);}
+document.querySelectorAll('.lead-trigger').forEach(b=>{
+  b.addEventListener('click',()=>readSource(b));
+  b.addEventListener('click',openLead);
+});
+document.getElementById('leadClose').addEventListener('click',closeLead);
+leadModal.addEventListener('click',e=>{if(e.target===leadModal)closeLead();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLead();});
+
+const digits=s=>(s||'').replace(/\D/g,'');
+function validateLead(){
+  const ok=lName.value.trim().length>=3
+    && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lEmail.value.trim())
+    && digits(lWhats.value).length>=10
+    && digits(lCell.value).length>=10
+    && !!lBirth.value;
+  leadSubmit.disabled=!ok;
+  leadSubmit.innerHTML=ok?'Seguir para o checkout seguro da InfinitePay →':'Preencha os campos para liberar';
+}
+[lName,lEmail,lWhats,lCell,lBirth].forEach(el=>el.addEventListener('input',validateLead));
+function phoneMask(el){el.addEventListener('input',()=>{const d=digits(el.value).slice(0,11);el.value=d.replace(/^(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');});}
+phoneMask(lWhats);phoneMask(lCell);
+
+async function notify(title,body){
+  if(!('Notification' in window))return;
+  if(Notification.permission==='default'){try{await Notification.requestPermission();}catch(e){}}
+  if(Notification.permission==='granted'){try{new Notification(title,{body,tag:'nexvon-payment',renotify:true});}catch(e){}}
+}
+function whatsOpen(text){window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text),'_blank','noopener');}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4600);}
+
+// Grava a venda/lead na tabela sales do Supabase (painel admin do site original)
+async function pushSaleToAdmin(rec){
+  try{
+    const ref=localStorage.getItem('nf_ref')||'';
+    const row={
+      id:'L'+Date.now().toString().slice(-6),
+      date:new Date().toISOString().slice(0,10),
+      client:rec.name,
+      method:ref?('Checkout — aguardando · ref '+ref):'Checkout — aguardando confirmação',
+      value:538,
+      affiliate_id:null,
+      status:'pendente',
+      lead_email:rec.email,
+      lead_whats:rec.whats,
+      lead_doc:rec.cell,
+      lead_qty:1,
+      lead_birth:rec.birth
+    };
+    const r=await fetch(SUPABASE_URL+'/rest/v1/sales',{
+      method:'POST',
+      headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify([row])
+    });
+    if(!r.ok){const t=await r.text().catch(()=>'');console.warn('sales insert',r.status,t);return false;}
+    return true;
+  }catch(e){console.warn('sales insert offline',e);return false;}
+}
+
+function successText(r){
+  return 'Olá, equipe da Nexvon Fluency! Meu pré-cadastro foi registrado (cliquei em: '+r.source+') e quero finalizar meu acesso vitalício.\n\n👤 Nome: '+r.name+'\n📧 E-mail: '+r.email+'\n📱 WhatsApp: '+r.whats+'\n📞 Celular: '+r.cell+'\n🎂 Nascimento: '+r.birth+(r.ref?'\n🔗 Indicação: '+r.ref:'')+'\n\n💳 Checkout InfinitePay: '+CHECKOUT+'\n\nQuero o acesso vitalício por R$538,00 (PIX com 10% de desconto ou cartão em 6x sem juros). Podem confirmar minha compra, por favor?';
+}
+
+leadForm.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(leadSubmit.disabled)return;
+  const ref=(localStorage.getItem('nf_ref')||'').toUpperCase();
+  const rec={name:lName.value.trim(),email:lEmail.value.trim(),whats:lWhats.value,cell:lCell.value,
+             birth:lBirth.value,ref,source:nfSource,created:new Date().toISOString()};
+  try{const arr=JSON.parse(localStorage.getItem('nexvon_leads_v1')||'[]');arr.push(rec);localStorage.setItem('nexvon_leads_v1',JSON.stringify(arr));}catch(e){}
+  leadSubmit.disabled=true;
+  leadSubmit.textContent='Registrando seu pré-cadastro…';
+  const ok=await pushSaleToAdmin(rec);
+  suSummary.textContent='👤 '+rec.name+'\n📧 '+rec.email+'\n📱 WhatsApp: '+rec.whats+'\n📞 Celular: '+rec.cell+'\n🎂 '+rec.birth+(rec.ref?'\n🔗 Indicação: '+rec.ref:'')+'\n📍 Origem: '+rec.source;
+  successPay.href=CHECKOUT;
+  successWa.href='https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(successText(rec));
+  leadForm.style.display='none';
+  leadSuccess.style.display='block';
+  notify('Pré-cadastro recebido ✅','Abra o checkout da InfinitePay para concluir seu acesso vitalício de R$538,00.');
+  setTimeout(()=>{try{window.open(CHECKOUT,'_blank','noopener');}catch(e){}},900);
+  toast(ok?'✅ Pré-cadastro registrado no painel de vendas (pendente)!':'✅ Pré-cadastro salvo — finalize pelo checkout da InfinitePay.');
+});
+document.getElementById('successClose').addEventListener('click',closeLead);
+
+// ===== Chat flutuante WhatsApp =====
+const waFab=document.getElementById('waFab'),waPanel=document.getElementById('waPanel');
+waFab.addEventListener('click',()=>waPanel.classList.toggle('open'));
+function waOpen(msg){
+  const text='Olá, equipe da Nexvon Fluency! Estou na página (cliquei em: '+nfSource+') e gostaria de: '+msg;
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(text),'_blank','noopener');
+}
+document.querySelectorAll('.wa-chip').forEach(c=>c.addEventListener('click',()=>{
+  waOpen(c.dataset.wa);waPanel.classList.remove('open');
+}));
+
+// ===== Área restrita: painel admin, operadores e afiliados (mesmo backend Supabase) =====
+const appOverlay=document.getElementById('appOverlay');
+function unwrap(r){if(r&&typeof r==='object'&&'data'in r&&r.data&&typeof r.data==='object')return r.data;return r;}
+function okRes(r){return !!(r&&(r.ok===true||r.value==='ok'||r==='ok'||(r.data&&(r.data.ok===true||r.data==='ok'))));}
+async function appRpc(fn,params){
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',
+      headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify(params||{})});
+    const t=await r.text();let d=null;try{d=t?JSON.parse(t):null;}catch(e){}
+    if(typeof d==='string')return Object.assign({value:d},{__status:r.status,__statusText:r.statusText});
+    return Object.assign(d||{},{__status:r.status,__statusText:r.statusText});
+  }catch(e){return{error:{message:'offline',detail:e&&e.message},__status:0};}
+}
+function supHeaders(){return{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'};}
+async function checkAdminDb(){
+  const el=document.getElementById('admDbStatus');if(!el)return;
+  el.textContent='Verificando conexão com o Supabase…';
+  try{
+    const r=await fetch(SUPABASE_URL+'/rest/v1/settings?key=eq.admin&select=value',{headers:supHeaders()});
+    if(!r.ok){el.textContent='Supabase respondeu HTTP '+r.status+'. Rode o SQL consolidado no projeto.';return;}
+    const rows=await r.json();
+    el.textContent=Array.isArray(rows)&&rows.length?'Conexão OK · credencial admin encontrada no Supabase.':'Tabela acessível, mas a linha “admin” não existe; execute o SQL consolidado.';
+  }catch(e){el.textContent='Não foi possível alcançar o Supabase neste navegador. Verifique internet e CORS do projeto.';}
+}
+const BRL=v=>'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const TAX_DEFAULT={
+  sale:[
+    {id:'pis',name:'PIS — receita de serviço (não cumulativo)',rate:.65,enabled:false},
+    {id:'cofins',name:'COFINS — receita de serviço (não cumulativo)',rate:3.00,enabled:false},
+    {id:'csll',name:'CSLL — contribuição social sobre lucro',rate:1.00,enabled:false},
+    {id:'iss',name:'ISS — serviço digital municipal',rate:3.00,enabled:false},
+    {id:'irrf_venda',name:'IRRF / retenção sobre venda PJ',rate:1.20,enabled:false},
+    {id:'simples',name:'Simples Nacional — faixa do regime (ME/MEI)',rate:6.00,enabled:false}
+  ],
+  comm:[
+    {id:'irrf_af',name:'IRRF sobre comissão de pessoa física',rate:15.00,enabled:false},
+    {id:'inss_af',name:'INSS / contribuição sobre serviço autônomo',rate:11.00,enabled:false},
+    {id:'iss_af',name:'ISS sobre intermediação / indicação',rate:5.00,enabled:false}
+  ]
+};
+const clone=o=>JSON.parse(JSON.stringify(o||null));
+function normTaxes(raw){const t=clone(TAX_DEFAULT);if(!raw||typeof raw!=='object')return t;['sale','comm'].forEach(g=>{Array.isArray(raw[g])&&raw[g].forEach(r=>{const item=t[g].find(x=>x.id===r.id);if(item){item.enabled=!!r.enabled;item.rate=Number(r.rate)||item.rate;}});});return t;}
+function normFinance(raw){return {entries:Array.isArray(raw&&raw.entries)?raw.entries.filter(x=>x&&x.id):[]};}
+function rateSum(group){return (group||[]).filter(x=>x.enabled).reduce((s,x)=>s+Number(x.rate||0),0);}
+function affForSale(s){if(!s)return null;const id=s.affiliateId||s.affiliate_id;const code=s.affiliateCode||s.affiliate_code||'';const method=(s.method||'');return ADM.data.affiliates.find(a=>a.id===id)||ADM.data.affiliates.find(a=>a.code&&(code===a.code||method.includes(a.code)))||null;}
+function grossComm(s){const a=affForSale(s);return a?Number(s.value||0)*rateOf(a)/100:0;}
+const normStatus=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+const isPaid=s=>['pago','paid','confirmado','confirmada','aprovado','approved','concluido','concluida'].includes(normStatus(s&&s.status));
+const isCanceled=s=>['cancelado','cancelada','cancelled','canceled','rejeitado'].includes(normStatus(s&&s.status));
+const isApproved=a=>['aprovado','approved','ativo','active','liberado'].includes(normStatus(a&&a.status));
+const kycApproved=k=>!!k&&['aprovado','approved','ativo'].includes(normStatus(k.status));
+const saleBadge=s=>isPaid(s)?'aprovado':isCanceled(s)?'rejeitado':'pendente';
+const wdPaid=w=>['pago','paid','confirmado','confirmada'].includes(normStatus(w&&w.status));
+const wdBadge=w=>wdPaid(w)?'aprovado':'pendente';
+function fmtTime(total){const t=Math.max(0,Math.round(Number(total||0)));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return h?`${h}h ${m}m`:(m?`${m}m ${s}s`:`${s}s`);}
+const ADM={role:null,pass:'',user:null,data:{sales:[],affiliates:[],operators:[],clicks:{},paidCommissions:{},settings:{siteUrl:'https://nexvonfluency.com.br/',productPrice:538,defaultCommission:20,taxes:clone(TAX_DEFAULT),finance:{entries:[]}}}};
+let AFF=null;
+const vLogin=document.getElementById('viewLogin'),vAdmin=document.getElementById('viewAdmin'),vAff=document.getElementById('viewAff');
+function showView(v){[vLogin,vAdmin,vAff].forEach(x=>x.classList.add('app-hide'));v.classList.remove('app-hide');}
+function openApp(where){
+  appOverlay.classList.add('open');document.body.style.overflow='hidden';
+  document.getElementById('mobileMenu').classList.remove('open');
+  if(where==='admin'){showView(vLogin);switchLoginTab('admin');}
+  else if(where==='aff'){showView(vLogin);switchLoginTab('aff');}
+  else showView(vLogin);
+}
+function closeApp(){appOverlay.classList.remove('open');document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);}
+document.getElementById('appBack').addEventListener('click',closeApp);
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openApp(a.dataset.open);}));
+
+function switchLoginTab(t){
+  document.querySelectorAll('#loginTabs .app-tab').forEach(b=>b.classList.toggle('active',b.dataset.ltab===t));
+  document.getElementById('formAdminLogin').classList.toggle('app-hide',t!=='admin');
+  document.getElementById('formOpLogin').classList.toggle('app-hide',t!=='operator');
+  document.getElementById('formAffWrap').classList.toggle('app-hide',t!=='aff');
+}
+document.querySelectorAll('#loginTabs .app-tab').forEach(b=>b.addEventListener('click',()=>switchLoginTab(b.dataset.ltab)));
+document.getElementById('goReg').addEventListener('click',()=>{document.getElementById('affLoginBox').classList.add('app-hide');document.getElementById('affRegBox').classList.remove('app-hide');});
+document.getElementById('goLogin').addEventListener('click',()=>{document.getElementById('affRegBox').classList.add('app-hide');document.getElementById('affLoginBox').classList.remove('app-hide');});
+
+function authOf(){return ADM.role==='operator'?{op_user:ADM.user.username,op_pass:ADM.pass}:{admin_pass:ADM.pass};}
+function rateOf(a){return Number(a&&(a.commission??a.commission_rate??a.commissionRate??ADM.data.settings.defaultCommission))||ADM.data.settings.defaultCommission;}
+const PERM_MAP={dash:'dashboard',sales:'vendas',aff:'afiliados',fin:'financeiro',tax:'impostos',act:'atividade',op:'operadores',seg:'seguranca',set:'ajustes'};
+function hasPerm(perm){if(ADM.role==='admin'||perm==='dashboard')return true;const p=ADM.user&&Array.isArray(ADM.user.permissions)?ADM.user.permissions:[];return p.includes('admin')||p.includes(perm);}
+function applyOpPermissions(){
+  document.querySelectorAll('#admTabs .app-tab').forEach(b=>{b.classList.toggle('app-hide',!hasPerm(PERM_MAP[b.dataset.atab]));});
+  Object.entries(PERM_MAP).forEach(([tab,perm])=>{const el=document.getElementById('adm-'+tab);if(el)el.classList.toggle('app-hide',!hasPerm(perm));});
+  const active=document.querySelector('#admTabs .app-tab.active');if(active&&active.classList.contains('app-hide'))switchAdmTab('dash');
+}
+
+/* ----- Administrador / operador ----- */
+function showAdmError(msg){const el=document.getElementById('admError');if(!el)return;el.textContent=msg;el.classList.remove('app-hide');}
+function hideAdmError(){const el=document.getElementById('admError');if(el)el.classList.add('app-hide');}
+document.getElementById('formAdminLogin').addEventListener('submit',async e=>{
+  e.preventDefault();hideAdmError();const pass=document.getElementById('admPass').value.trim();if(!pass)return showAdmError('Digite a senha de administrador.');
+  const btn=document.getElementById('admLoginBtn');btn.disabled=true;btn.textContent='Verificando no Supabase…';
+  const r=await appRpc('admin_login',{pass});
+  btn.disabled=false;btn.textContent='Entrar como admin';
+  if(okRes(r)){
+    ADM.role='admin';ADM.pass=pass;await refreshAdmin();enterAdmin();
+    notify('Painel administrativo liberado','Autorize as notificações para receber alertas de pagamento.');toast('Acesso administrativo liberado!');checkAdminDb();
+  }else{
+    const d=unwrap(r)||{};const status=r&&r.__status;const raw=d.error&&typeof d.error==='object'?d.error.message:(d.error||d.message||d.code||'');
+    let msg;
+    if(status===0)msg='Sem conexão com o Supabase neste aparelho. Confirme a internet e abra pela área pública do site; depois tente novamente.';
+    else if(status===404||/PGRST202|Could not find function|admin_login/i.test(String(raw||'')))msg='A função admin_login não está instalada neste Supabase. Execute o arquivo supabase-nexvon-completo.sql no SQL Editor e aguarde o Run concluído.';
+    else if(r&&r.value==='erro')msg='A senha não confere com o hash salvo. Execute o bloco final do SQL consolidado para restaurar o teste admin123 e tente entrar novamente.';
+    else msg='Não autenticou (HTTP '+(status||'?')+'). '+(raw||'Verifique o SQL do Supabase e a chave pública.');
+    showAdmError(msg);toast('Acesso negado — veja o aviso abaixo do botão.');
+  }
+});
+checkAdminDb();
+document.getElementById('formOpLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const u=document.getElementById('opUser').value.trim();const p=document.getElementById('opPass').value;if(!u||!p)return toast('Informe usuário e senha.');
+  const r=await appRpc('operator_login',{op_username:u,pass:p});const d=unwrap(r);
+  if(d&&!d.error&&(d.id||d.username)){
+    ADM.role='operator';ADM.pass=p;ADM.user=d;
+    const g=await appRpc('operator_get_all',{auth:{op_user:u,op_pass:p}});
+    mergeAdmin(unwrap(g));enterAdmin();notify('Acesso liberado','Avisos de pagamento serão exibidos com permissão do navegador.');toast('Bem-vindo, '+(d.name||d.username||'operador')+'!');
+  }else{const msg=d&&(d.error||d.message);toast(msg==='nao_encontrado'||msg==='senha_incorreta'?'Usuário ou senha incorretos.':(msg||'Usuário ou senha incorretos.'));}
+});
+function enterAdmin(){showView(vAdmin);applyOpPermissions();switchAdmTab('dash');renderAdminAll();}
+document.getElementById('admLogout').addEventListener('click',()=>{ADM.role=null;ADM.pass='';ADM.user=null;closeApp();});
+document.getElementById('admRefresh').addEventListener('click',async()=>{await refreshAdmin();renderAdminAll();toast('Dados atualizados.');});
+
+function mergeAdmin(d){
+  if(!d)return;
+  ADM.data.sales=Array.isArray(d.sales)?d.sales.map(saleSrv):[];
+  ADM.data.affiliates=Array.isArray(d.affiliates)?d.affiliates.map(a=>{
+    const clicks=Number(a.clicks||ADM.data.clicks[a.code]||0);const commission=Number(a.commission??a.commission_rate??a.commissionRate??ADM.data.settings.defaultCommission)||20;
+    return Object.assign({clicks,commission},a,{clicks,commission});
+  }):[];
+  ADM.data.operators=Array.isArray(d.operators)?d.operators:[];
+  ADM.data.clicks=(d.clicks&&typeof d.clicks==='object')?d.clicks:{};
+  ADM.data.paidCommissions=(d.paidCommissions&&typeof d.paidCommissions==='object')?d.paidCommissions:{};
+  const s=d.settings||{};const site=(s.site&&typeof s.site==='object')?s.site:{};const legacy=(typeof d.settings==='object'&&!s.site)?d.settings:{};
+  ADM.data.settings={
+    siteUrl:site.siteUrl||s.siteUrl||legacy.siteUrl||'https://nexvonfluency.com.br/',
+    productPrice:Number(site.productPrice||s.productPrice||legacy.productPrice)||538,
+    defaultCommission:Number(site.defaultCommission||s.defaultCommission||legacy.defaultCommission)||20,
+    taxes:normTaxes(site.taxes||s.taxes||legacy.taxes),
+    finance:normFinance(site.finance||s.finance||legacy.finance)
+  };
+}
+async function refreshAdmin(){
+  const r=ADM.role==='operator'
+    ? await appRpc('operator_get_all',{auth:authOf()})
+    : await appRpc('admin_get_all',{admin_pass:ADM.pass});
+  mergeAdmin(unwrap(r));
+}
+function saleSrv(s,over){
+  const base=Object.assign({},s,{id:s.id,date:s.date||s.created_at||'',client:s.client||s.client_name||'',method:s.method||'Checkout — aguardando confirmação',value:Number(s.value??s.amount??0),affiliate_id:s.affiliateId||s.affiliate_id||null,affiliateCode:s.affiliateCode||s.affiliate_code||'',status:s.status||'pendente'});
+  base.lead_email=base.leadEmail=base.lead_email||s.leadEmail||null;base.lead_whats=base.leadWhats=base.lead_whats||s.leadWhats||null;base.lead_doc=base.leadDoc=base.lead_doc||s.leadDoc||null;base.lead_qty=base.leadQty=Number(base.lead_qty||s.leadQty||1);base.lead_birth=base.leadBirth=base.lead_birth||s.leadBirth||null;
+  return Object.assign(base,over||{});
+}
+let adminInitSeen=false;
+function notifyNewPaid(){
+  const paid=ADM.data.sales.filter(isPaid);
+  let seen=[];try{seen=JSON.parse(localStorage.getItem('nf_paid_seen')||'[]');}catch(e){}
+  if(adminInitSeen){
+    const fresh=paid.filter(s=>!seen.includes(s.id));
+    if(fresh.length){notify('Nova venda paga 🎉',fresh.map(s=>(s.client||'Cliente')+' · '+BRL(s.value||538)).join(', ').slice(0,180));}
+  }
+  try{localStorage.setItem('nf_paid_seen',JSON.stringify(paid.map(s=>s.id)));}catch(e){}
+  adminInitSeen=true;
+}
+function renderAdminAll(){renderStats();renderSalesTable();renderAffCards();renderOpTable();fillSettings();renderTaxConfig();renderFinance();renderActivity();notifyNewPaid();}
+
+function renderStats(){
+  const sales=ADM.data.sales;const paid=sales.filter(isPaid);
+  const rev=paid.reduce((t,s)=>t+Number(s.value||0),0);
+  const comm=paid.reduce((t,s)=>t+grossComm(s),0);
+  const totalClicks=Object.values(ADM.data.clicks).reduce((t,v)=>t+Number(v||0),0);
+  document.getElementById('admStats').innerHTML=[
+    ['Leads / vendas',sales.length],['Pagas',paid.length],['Faturado',BRL(rev)],['Comissão a pagar',BRL(comm)],['Cliques nos links',totalClicks]
+  ].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  const last=sales.slice(-6).reverse();
+  document.getElementById('admLatest').innerHTML=last.length?last.map(s=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--border);font-size:13px"><span>${s.client||s.leadEmail||s.id}</span><span style="color:var(--gold2);font-weight:700">${BRL(s.value)}</span><span class="badge ${saleBadge(s)}">${s.status}</span></div>`).join(''):'<p class="lead-data">Nenhum registro ainda. Os pré-cadastros da landing aparecem aqui.</p>';
+}
+function renderSalesTable(){
+  const q=(document.getElementById('fltSearch').value||'').toLowerCase();
+  const st=document.getElementById('fltStatus').value;
+  let rows=ADM.data.sales.slice();
+  if(q)rows=rows.filter(s=>(s.client+' '+(s.leadEmail||'')+' '+(s.leadWhats||'')).toLowerCase().includes(q));
+  if(st)rows=rows.filter(s=>st==='pago'?isPaid(s):st==='cancelado'?isCanceled(s):(!isPaid(s)&&!isCanceled(s)&&normStatus(s.status)===normStatus(st)));
+  document.querySelector('#admSalesTable tbody').innerHTML=rows.map(s=>{
+    const a=affForSale(s);
+    const leadEmail=s.leadEmail||s.lead_email,leadWhats=s.leadWhats||s.lead_whats,leadCell=s.leadDoc||s.lead_doc,leadBirth=s.leadBirth||s.lead_birth;
+    const ref=((s.method||'').match(/ref ([A-Z0-9_-]+)/)||[])[1]||'';
+    const lead=(leadEmail||leadWhats)?`<div class="lead-data">📧 ${leadEmail||'—'} · 📱 ${leadWhats||'—'} · 📞 ${leadCell||'—'} · 🎂 ${leadBirth||'—'}${ref?` · 🔗 ${ref}`:''}</div>`:'';
+    const wa=s.leadWhats?`<button type="button" class="mini whats" onclick="admSaleZap('${s.id}')">ZAP</button>`:'';
+    const edit=(s.leadEmail||s.client)?`<button type="button" class="mini" onclick="admEditSale('${s.id}')">Dados</button>`:'';
+    const pay=!isPaid(s)?`<button type="button" class="mini green" onclick="admMarkPaid('${s.id}')">✓ Pago</button>`:'';
+    const alarm=`<button type="button" class="mini" title="Avisar equipe por notificação e WhatsApp" onclick="admPaymentAlert('${s.id}')">🔔</button>`;
+    const del=ADM.role==='admin'?`<button type="button" class="mini red" onclick="admDelSale('${s.id}')">Excluir</button>`:'';
+    return `<tr><td class="hide-sm" style="font-family:monospace;font-size:11px">${s.id}</td><td>${(s.date||'').slice(0,10)}</td><td><b>${s.client||'—'}</b>${lead}</td><td>${BRL(s.value)}</td><td>${grossComm(s)>0?BRL(grossComm(s)):'—'}</td><td><span class="badge ${saleBadge(s)}">${s.status}</span></td><td><div class="app-actions">${alarm}${wa}${edit}${pay}${del}</div></td></tr>`;
+  }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--faint);padding:26px">Nenhuma venda encontrada.</td></tr>';
+}
+function admSaleZap(id){const s=ADM.data.sales.find(x=>x.id===id);if(!s||!s.leadWhats)return;const d=(s.leadWhats||'').replace(/\D/g,'').slice(-11);window.open('https://wa.me/55'+d+'?text='+encodeURIComponent('Olá, '+s.client+'! Aqui é da equipe Nexvon Fluency. Recebemos seu pré-cadastro e queremos liberar seu acesso vitalício.'),'_blank');}
+function paymentText(s,kind){
+  return '🚨 Alerta de '+(kind==='pago'?'pagamento':'venda pendente')+' — Nexvon Fluency\n\n'
+    +'Cliente: '+(s.client||'—')+'\nE-mail: '+(s.leadEmail||s.lead_email||'—')+'\nWhatsApp: '+(s.leadWhats||s.lead_whats||'—')+'\nCelular: '+(s.leadDoc||s.lead_doc||'—')+'\nValor: '+BRL(s.value||538)+'\nStatus: '+(s.status||'pendente')+'\nData: '+((s.date||'').slice(0,10)||'—')+'\n\n💳 Checkout: '+CHECKOUT+'\n\nPor favor, confirme o pagamento e libere o acesso.';
+}
+function admPaymentAlert(id){
+  const s=ADM.data.sales.find(x=>x.id===id);if(!s)return;
+  notify(isPaid(s)?'Pagamento confirmado 🎉':'Venda pendente ⏳',(s.client||'Cliente')+' — '+BRL(s.value||538));
+  whatsOpen(paymentText(s,s.status));
+}
+document.getElementById('pushEnable').addEventListener('click',async()=>{
+  await notify('Avisos da Nexvon ativados','Vendas e pagamentos serão alertados aqui quando o painel estiver aberto.');
+  toast(Notification.permission==='granted'?'Notificações liberadas!':'Permissão de notificação não concedida no navegador.');
+});
+document.getElementById('admPendingWa').addEventListener('click',()=>{
+  const rows=ADM.data.sales.filter(s=>!isPaid(s)&&!isCanceled(s));
+  if(!rows.length)return toast('Nenhuma venda pendente no momento.');
+  let text='⏳ Resumo de vendas pendentes — Nexvon Fluency\nTotal: '+rows.length+'\n\n';
+  rows.slice(0,20).forEach((s,i)=>{text+=(i+1)+'. '+(s.client||'—')+' · '+BRL(s.value||538)+' · '+(s.leadWhats||s.lead_whats||'—')+'\n';});
+  text+='\n💳 Checkout: '+CHECKOUT;
+  whatsOpen(text);
+});
+async function admMarkPaid(id){
+  const s=ADM.data.sales.find(x=>x.id===id);if(!s)return;
+  const r=await appRpc('admin_upsert_sale',Object.assign({auth:authOf()},{sale:saleSrv(s,{status:'pago'})}));
+  if(okRes(r)){toast('Venda marcada como paga!');notify('Pagamento confirmado 🎉',(s.client||'Cliente')+' · '+BRL(s.value||538));whatsOpen(paymentText(Object.assign({},s,{status:'pago'}),'pago'));await refreshAdmin();renderAdminAll();}else toast('Não foi possível atualizar no servidor.');
+}
+async function admDelSale(id){
+  if(!confirm('Excluir este registro de venda/lead?'))return;
+  const r=await appRpc('admin_delete_sale',Object.assign({auth:authOf()},{sale_id:id}));
+  if(okRes(r)){toast('Registro excluído.');await refreshAdmin();renderAdminAll();}else toast('Exclusão não confirmada pelo servidor.');
+}
+document.getElementById('fltSearch').addEventListener('input',renderSalesTable);
+document.getElementById('fltStatus').addEventListener('change',renderSalesTable);
+
+function affPayload(a){return {id:a.id,name:a.name,contact:a.contact||'',code:a.code,commission:rateOf(a),status:a.status||'aprovado',password:''};}
+function renderAffCards(){
+  const box=document.getElementById('admAffCards');const affs=ADM.data.affiliates;
+  if(!affs.length){box.innerHTML='<p class="lead-data">Nenhum afiliado cadastrado ainda.</p>';return;}
+  const paid=ADM.data.sales.filter(isPaid);
+  box.innerHTML='<div class="app-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">'+affs.map(a=>{
+    const as=paid.filter(s=>affForSale(s)&&affForSale(s).id===a.id);const gen=as.reduce((t,s)=>t+Number(s.value||0),0);const r=rateOf(a);
+    const base=ADM.data.settings.siteUrl||'https://nexvonfluency.com.br/';const link=base+(base.includes('?')?'&':'?')+'ref='+a.code;
+    const badge=isApproved(a)?'<span class="badge aprovado">✓ Aprovado</span>':isCanceled(a)?'<span class="badge rejeitado">Rejeitado</span>':'<span class="badge pendente">Pendente</span>';
+    const actions=!isApproved(a)&&!isCanceled(a)?`<button type="button" class="mini green" onclick="admApprove('${a.id}')">Aprovar</button><button type="button" class="mini red" onclick="admReject('${a.id}')">Recusar</button>`:'';
+    const del=ADM.role==='admin'?`<button type="button" class="mini red" onclick="admDelAff('${a.id}')">Excluir</button>`:'';
+    const paidFlag=!!ADM.data.paidCommissions[a.id];
+    const paidBtn=ADM.role==='admin'?`<button type="button" class="mini ${paidFlag?'green':''}" onclick="admTogglePaid('${a.id}',${paidFlag?'false':'true'})">${paidFlag?'✓ Comissão paga':'Marcar comissão paga'}</button>`:'';
+    const wds=a.withdrawals||[];
+    const act=(a.meta&&a.meta.activity)||a.activity||{};
+    const actHtml=`<div class="lead-data" style="margin-top:8px">⏱ Acessos: <b>${act.visits||0}</b> · Tempo no painel: <b>${fmtTime(act.seconds)}</b>${act.lastActive?` · Último: ${new Date(act.lastActive).toLocaleDateString('pt-BR')}`:''}</div>`;
+    const wdHtml=wds.length?`<div style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;font-size:12px">${wds.map(w=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0"><span>${w.date||'—'} · ${BRL(w.amount)}</span><span class="badge ${wdBadge(w)}">${w.status||'solicitado'}</span>${ADM.role==='admin'&&!wdPaid(w)?`<span style="display:flex;gap:6px"><button type="button" class="mini green" onclick="admWd('${w.id}','${a.id}','pago')">Pago</button><button type="button" class="mini red" onclick="admWd('${w.id}','${a.id}','cancelado')">Cancelar</button></span>`:''}</div>`).join('')}</div>`:'';
+    return `<div class="stat" style="background:var(--surface)"><b style="font-size:15px">${a.name}</b><div style="font-size:12px;color:var(--muted);margin:6px 0">${a.contact||'—'}<br><span style="font-family:monospace;color:var(--cyan)">${a.code}</span> · ${r}% ${badge}</div><div style="font-size:12px">Cliques: <b>${ADM.data.clicks[a.code]||0}</b> · Vendas: <b>${as.length}</b> · Gerado: <b>${BRL(gen)}</b> · Comissão: <b style="color:var(--gold2)">${BRL(gen*r/100)}</b></div><div class="lead-data" style="word-break:break-all;margin:8px 0">🔗 ${link}</div><div class="app-actions"><button type="button" class="mini" onclick="navigator.clipboard.writeText('${link.replace(/'/g,"\\'")}');toast('Link copiado!')">Copiar link</button><button type="button" class="mini" onclick="admKycView('${a.id}')">KYC</button>${paidBtn}${actions}${del}</div>${actHtml}${wdHtml}</div>`;
+  }).join('')+'</div>';
+}
+async function admApprove(id){
+  const a=ADM.data.affiliates.find(x=>x.id===id);if(!a)return;
+  const r=await appRpc('admin_upsert_affiliate',Object.assign({auth:authOf()},{aff:Object.assign(affPayload(a),{status:'aprovado'})}));
+  if(okRes(r)){toast('Afiliado aprovado!');await refreshAdmin();renderAdminAll();}
+}
+async function admReject(id){
+  if(!confirm('Recusar este afiliado?'))return;const a=ADM.data.affiliates.find(x=>x.id===id);
+  const r=await appRpc('admin_upsert_affiliate',Object.assign({auth:authOf()},{aff:Object.assign(affPayload(a),{status:'rejeitado'})}));
+  if(okRes(r)){toast('Afiliado recusado.');await refreshAdmin();renderAdminAll();}
+}
+async function admDelAff(id){
+  if(!confirm('Excluir este afiliado?'))return;
+  const r=await appRpc('admin_delete_affiliate',Object.assign({auth:authOf()},{aff_id:id}));
+  if(okRes(r)){toast('Afiliado excluído.');await refreshAdmin();renderAdminAll();}
+}
+async function admTogglePaid(affId,paid){
+  const r=await appRpc('admin_set_paid_commission',Object.assign({auth:authOf()},{aff_id:affId,paid:!!paid}));
+  if(okRes(r)){toast(paid?'Comissão marcada como paga.':'Comissão desmarcada.');await refreshAdmin();renderAdminAll();}else toast('Servidor não confirmou a comissão.');
+}
+async function admWd(wdId,affId,status){
+  const r=await appRpc('admin_set_withdrawal_status',Object.assign({auth:authOf()},{wd_id:wdId,status}));
+  if(okRes(r)){toast('Saque atualizado: '+status);await refreshAdmin();renderAdminAll();}else{const d=unwrap(r);toast((d&&(d.error||d.message))||'Servidor não confirmou o saque (execute o SQL v6 no Supabase).');}
+}
+function renderOpTable(){
+  document.querySelector('#admOpTable tbody').innerHTML=ADM.data.operators.map(o=>`<tr><td><b>${o.name}</b></td><td style="font-family:monospace;font-size:12px">${o.username}</td><td>${(o.permissions||[]).join(', ')||'—'}</td><td>${ADM.role==='admin'?`<button type="button" class="mini red" onclick="admDelOp('${o.id}')">Excluir</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--faint);padding:22px">Nenhum operador.</td></tr>';
+}
+document.getElementById('opSave').addEventListener('click',async()=>{
+  const name=document.getElementById('opName').value.trim();const username=document.getElementById('opUsername').value.trim().toLowerCase();const password=document.getElementById('opPassword').value;
+  const permMap={permVendas:'vendas',permAff:'afiliados',permComm:'comissoes',permFin:'financeiro',permTax:'impostos',permAct:'atividade',permOp:'operadores',permSet:'ajustes'};
+  const permissions=Object.keys(permMap).filter(id=>document.getElementById(id).checked).map(id=>permMap[id]);
+  if(!name||!username||!password)return toast('Preencha nome, usuário e senha.');
+  if(!permissions.length)return toast('Marque pelo menos uma área de acesso.');
+  const r=await appRpc('admin_upsert_operator',Object.assign({auth:authOf()},{op:{id:'OP'+Date.now(),name,username,password,permissions,active:true}}));
+  if(okRes(r)){toast('Operador salvo com '+permissions.length+' permissões!');['opName','opUsername','opPassword'].forEach(i=>document.getElementById(i).value='');Object.keys(permMap).forEach(id=>document.getElementById(id).checked=false);document.getElementById('permVendas').checked=document.getElementById('permAff').checked=document.getElementById('permComm').checked=true;await refreshAdmin();renderAdminAll();}else toast('Servidor indisponível para este cadastro.');
+});
+async function admDelOp(id){if(!confirm('Excluir este operador?'))return;const r=await appRpc('admin_delete_operator',Object.assign({auth:authOf()},{op_id:id}));if(okRes(r)){toast('Operador excluído.');await refreshAdmin();renderAdminAll();}}
+function fillSettings(){
+  document.getElementById('setSiteUrl').value=ADM.data.settings.siteUrl;
+  document.getElementById('setPrice').value=ADM.data.settings.productPrice;
+  document.getElementById('setComm').value=ADM.data.settings.defaultCommission;
+}
+document.getElementById('setSave').addEventListener('click',async()=>{
+  const settings={siteUrl:document.getElementById('setSiteUrl').value.trim(),productPrice:Number(document.getElementById('setPrice').value)||538,defaultCommission:Number(document.getElementById('setComm').value)||20,taxes:ADM.data.settings.taxes,finance:ADM.data.settings.finance};
+  const r=await appRpc('admin_save_settings',Object.assign({auth:authOf()},{settings}));
+  if(okRes(r)){ADM.data.settings=settings;toast('Configurações salvas!');}else toast('Servidor indisponível.');
+});
+document.getElementById('adminPassSave').addEventListener('click',async()=>{
+  const oldP=document.getElementById('oldAdminPass').value,newP=document.getElementById('newAdminPass').value,newP2=document.getElementById('newAdminPass2').value;
+  if(oldP===newP)return toast('A nova senha precisa ser diferente da atual.');
+  if(newP.length<8||!/[A-Za-z]/.test(newP)||!/\d/.test(newP))return toast('Use ao menos 8 caracteres com letras e números.');
+  if(newP!==newP2)return toast('As senhas novas não coincidem.');
+  const r=await appRpc('admin_change_pass',{old_pass:oldP,new_pass:newP});
+  if(okRes(r)){ADM.pass=newP;['oldAdminPass','newAdminPass','newAdminPass2'].forEach(i=>document.getElementById(i).value='');toast('Senha mestra atualizada com sucesso!');}
+  else{const d=unwrap(r);toast((d&&(d.error||d.message))||'Senha atual não conferiu no Supabase.');}
+});
+document.getElementById('setBackup').addEventListener('click',()=>{
+  const blob=new Blob([JSON.stringify(ADM.data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexvon-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);
+});
+/* ----- Financeiro, impostos e atividade de afiliados ----- */
+function financeData(){
+  const sales=ADM.data.sales;
+  const paid=sales.filter(isPaid);
+  const pending=sales.filter(s=>!isPaid(s)&&!isCanceled(s));
+  const gross=paid.reduce((t,s)=>t+Number(s.value||0),0);
+  const commDue=paid.reduce((t,s)=>t+grossComm(s),0);
+  const wds=ADM.data.affiliates.flatMap(a=>(a.withdrawals||[]).map(w=>Object.assign({},w,{aff:a.name})));
+  const paidWd=wds.filter(w=>['pago','paid','confirmado'].includes(normStatus(w.status))).reduce((t,w)=>t+Number(w.amount||0),0);
+  const pendingWd=wds.filter(w=>!['pago','paid','confirmado'].includes(normStatus(w.status))).reduce((t,w)=>t+Number(w.amount||0),0);
+  const taxes=ADM.data.settings.taxes;
+  const saleTax=rateSum(taxes.sale)*gross/100;
+  const commTax=rateSum(taxes.comm)*commDue/100;
+  const entries=ADM.data.settings.finance.entries;
+  return {sales,paid,pending,gross,commDue,wds,paidWd,pendingWd,saleTax,commTax,entries};
+}
+function renderFinance(){
+  const f=financeData();
+  const recvPrev=f.entries.filter(e=>e.type==='receber'&&e.status!=='recebido').reduce((t,e)=>t+Number(e.amount||0),0);
+  const recvDone=f.entries.filter(e=>e.type==='receber'&&e.status==='recebido').reduce((t,e)=>t+Number(e.amount||0),0);
+  const payPrev=f.entries.filter(e=>e.type==='pagar'&&e.status!=='pago').reduce((t,e)=>t+Number(e.amount||0),0);
+  const payDone=f.entries.filter(e=>e.type==='pagar'&&e.status==='pago').reduce((t,e)=>t+Number(e.amount||0),0);
+  const aReceber=f.pending.reduce((t,s)=>t+Number(s.value||0),0)+recvPrev;
+  const aPagar=Math.max(0,f.commDue-f.paidWd)+f.saleTax+f.commTax+payPrev+f.pendingWd;
+  const caixa=f.gross+recvDone-f.paidWd-payDone;
+  document.getElementById('finStats').innerHTML=[
+    ['Faturado pago',BRL(f.gross)],
+    ['A receber',BRL(aReceber)],
+    ['Compromissos a pagar',BRL(aPagar)],
+    ['Caixa líquido estimado',BRL(caixa)]
+  ].map(([k,v])=>`<div class="fin-card"><b>${v}</b><span>${k}</span></div>`).join('');
+  const row=e=>{
+    const done=e.type==='receber'?e.status==='recebido':e.status==='pago';
+    const action=done?`<span class="badge ${e.status}">${e.status}</span>`:`<button type="button" class="mini green" onclick="finToggle('${e.id}')">${e.type==='receber'?'Recebido':'Pago'}</button>`;
+    return `<tr><td>${e.due||'—'}</td><td>${e.desc||'—'}</td><td>${e.cat||'Geral'}</td><td style="color:var(--gold2);font-weight:700">${BRL(e.amount)}</td><td>${action}</td><td><button type="button" class="mini red" onclick="finDel('${e.id}')">Excluir</button></td></tr>`;
+  };
+  document.querySelector('#finRecvTable tbody').innerHTML=f.entries.filter(e=>e.type==='receber').map(row).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:20px">Nenhuma conta manual a receber. Vendas pendentes entram automaticamente nos totais.</td></tr>';
+  document.querySelector('#finPayTable tbody').innerHTML=f.entries.filter(e=>e.type==='pagar').map(row).join('')||'<tr><td colspan="6" style="text-align:center;color:var(--faint);padding:20px">Nenhuma conta manual a pagar. Comissões, saques e impostos aparecem nos totais superiores.</td></tr>';
+}
+document.getElementById('leAdd').addEventListener('click',()=>{
+  const amount=Number(document.getElementById('leAmount').value.replace(/[^\d.,-]/g,'').replace(',','.'))||0;
+  const desc=document.getElementById('leDesc').value.trim();
+  if(!desc||amount<=0)return toast('Informe descrição e valor.');
+  const entry={id:'F'+Date.now(),type:document.getElementById('leType').value,due:document.getElementById('leDue').value||new Date().toISOString().slice(0,10),desc,cat:document.getElementById('leCat').value.trim()||'Geral',amount,status:'previsto'};
+  ADM.data.settings.finance.entries.unshift(entry);
+  saveFinanceSettings();toast('Lançamento adicionado.');renderFinance();
+});
+async function saveFinanceSettings(){
+  await appRpc('admin_save_settings',Object.assign({auth:authOf()},{settings:ADM.data.settings}));
+}
+function finToggle(id){
+  const e=ADM.data.settings.finance.entries.find(x=>x.id===id);if(!e)return;
+  e.status=e.type==='receber'?'recebido':'pago';
+  saveFinanceSettings();renderFinance();toast('Lançamento atualizado.');
+}
+function finDel(id){
+  ADM.data.settings.finance.entries=ADM.data.settings.finance.entries.filter(x=>x.id!==id);
+  saveFinanceSettings();renderFinance();
+}
+function renderTaxConfig(){
+  const t=ADM.data.settings.taxes;
+  const list=(group,el)=>{document.getElementById(el).innerHTML=group.map(x=>`
+    <div class="tax-row">
+      <input type="checkbox" data-group="${group===t.sale?'sale':'comm'}" data-id="${x.id}" ${x.enabled?'checked':''}>
+      <label>${x.name}</label>
+      <input class="tax-rate" data-group="${group===t.sale?'sale':'comm'}" data-id="${x.id}" inputmode="decimal" value="${x.rate}" aria-label="Alíquota %">
+    </div>`).join('');};
+  list(t.sale,'taxSaleList');list(t.comm,'taxCommList');
+  const f=financeData();
+  document.getElementById('taxSummary').textContent=`Provisão atual: vendas ${BRL(f.saleTax)} · comissões ${BRL(f.commTax)} · total ${BRL(f.saleTax+f.commTax)}`;
+}
+document.getElementById('taxSave').addEventListener('click',async()=>{
+  const taxes=clone(ADM.data.settings.taxes);
+  document.querySelectorAll('.tax-row input[type=checkbox]').forEach(cb=>{
+    const group=taxes[cb.dataset.group].find(x=>x.id===cb.dataset.id);if(!group)return;
+    group.enabled=cb.checked;
+    const rate=document.querySelector(`.tax-rate[data-group="${cb.dataset.group}"][data-id="${cb.dataset.id}"]`);
+    group.rate=Number(rate.value.replace(',','.'))||group.rate;
+  });
+  ADM.data.settings.taxes=taxes;
+  const r=await appRpc('admin_save_settings',Object.assign({auth:authOf()},{settings:ADM.data.settings}));
+  if(okRes(r)){toast('Configuração tributária salva!');renderTaxConfig();renderFinance();}else toast('Servidor não confirmou a configuração.');
+});
+function renderActivity(){
+  document.getElementById('admActTable').innerHTML=ADM.data.affiliates.map(a=>{
+    const meta=a.meta||{};const act=meta.activity||meta||{};
+    const kyc=(a.kyc&&a.kyc.status)||'pendente';
+    return `<tr><td><b>${a.name||'—'}</b></td><td style="font-family:monospace">${a.code||'—'}</td><td>${ADM.data.clicks[a.code]||a.clicks||0}</td><td>${act.visits||0}</td><td><span class="time-pill">${fmtTime(act.seconds)}</span></td><td>${act.lastActive?new Date(act.lastActive).toLocaleString('pt-BR'):'—'}</td><td><span class="badge ${kyc}">${kyc}</span></td></tr>`;
+  }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--faint);padding:22px">Nenhum afiliado cadastrado.</td></tr>';
+}
+function switchAdmTab(t){
+  document.querySelectorAll('#admTabs .app-tab').forEach(b=>b.classList.toggle('active',b.dataset.atab===t));
+  [['dash','adm-dash'],['sales','adm-sales'],['aff','adm-aff'],['fin','adm-fin'],['tax','adm-tax'],['act','adm-act'],['op','adm-op'],['seg','adm-seg'],['set','adm-set']].forEach(([k,id])=>document.getElementById(id).classList.toggle('app-hide',k!==t));
+}
+document.querySelectorAll('#admTabs .app-tab').forEach(b=>b.addEventListener('click',()=>switchAdmTab(b.dataset.atab)));
+
+/* ----- Afiliados ----- */
+function affNormalize(g){
+  if(!g||typeof g!=='object')return null;
+  const aff=(g.affiliate&&typeof g.affiliate==='object')?g.affiliate:g;
+  const rawSales=Array.isArray(g.sales)?g.sales:(Array.isArray(aff.sales)?aff.sales:[]);
+  const sales=rawSales.map(s=>Object.assign({date:s.date||s.created_at||'',client:s.client||s.client_name||'',value:s.value??s.amount??0,status:s.status||'pendente',method:s.method||'',lead_email:s.leadEmail||s.lead_email||null,lead_whats:s.leadWhats||s.lead_whats||null},s));
+  const settings=(g.settings&&g.settings.site&&typeof g.settings.site==='object')?g.settings.site:(g.siteSettings||g.settings||null);
+  return {
+    sales,
+    withdrawals:Array.isArray(aff.withdrawals)?aff.withdrawals:[],
+    bank:(aff.bank&&typeof aff.bank==='object')?aff.bank:{},
+    clicks:(typeof g.clicks==='number')?g.clicks:(typeof aff.clicks==='number'?aff.clicks:0),
+    settings,
+    kyc:aff.kyc||null,status:aff.status||null,code:aff.code||null,name:aff.name||null,id:aff.id||null,commission:aff.commission??aff.commission_rate??null,meta:aff.meta||{}
+  };
+}
+function affApply(n){
+  if(!n)return;
+  AFF.sales=n.sales;AFF.withdrawals=n.withdrawals;AFF.bank=n.bank;AFF.clicks=n.clicks;
+  if(n.settings)AFF.settings=n.settings;if(n.kyc)AFF.kyc=n.kyc;
+  if(n.status)AFF.status=n.status;if(n.code)AFF.code=n.code;if(n.name)AFF.name=n.name;if(n.id)AFF.id=n.id;if(n.commission!=null)AFF.commission=n.commission;if(n.meta)AFF.meta=n.meta;
+  AFF.meta=AFF.meta||{};AFF.meta.activity=AFF.meta.activity||{visits:0,seconds:0,lastLogin:null,lastActive:null};
+}
+document.getElementById('formAffLogin').addEventListener('submit',async e=>{
+  e.preventDefault();const code=document.getElementById('affCode').value.trim().toUpperCase();const pass=document.getElementById('affPass').value;
+  if(!code||!pass)return toast('Informe código e senha.');
+  const r=await appRpc('affiliate_login',{aff_code:code,pass});const d=unwrap(r);
+  if(d&&!d.error&&(d.id||d.code||d.ok===true)){
+    AFF=Object.assign({password:pass,sales:[],withdrawals:[],bank:{},settings:ADM.data.settings,clicks:0,status:'pendente',meta:{activity:{visits:0,seconds:0,lastLogin:null,lastActive:null}}},{...d});
+    const g=await appRpc('affiliate_get_data',{aff_id:(d.id||d.code),aff_pass:pass});
+    affApply(affNormalize(unwrap(g)));
+    enterAff();beginAffSession();toast('Bem-vindo(a), '+(AFF.name||code)+'!');
+  }else{const msg=d&&(d.error||d.message);toast(msg==='senha_incorreta'||msg==='nao_encontrado'?'Código ou senha incorretos.':(msg||'Código ou senha incorretos.'));}
+});
+document.getElementById('formAffReg').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=document.getElementById('regName').value.trim();const whats=document.getElementById('regWhats').value.trim();const email=document.getElementById('regEmail').value.trim();
+  const code=(document.getElementById('regCode').value.trim().toUpperCase()||'NF'+Math.random().toString(36).slice(2,7).toUpperCase());
+  const pass=document.getElementById('regPass').value;const pass2=document.getElementById('regPass2').value;
+  if(!name||!whats||!pass)return toast('Preencha nome, WhatsApp e senha.');
+  if(pass!==pass2)return toast('As senhas não coincidem.');
+  const r=await appRpc('affiliate_register',{p_name:name,p_contact:'WhatsApp: '+whats+(email?' / '+email:''),p_code:code,p_pass:pass,p_commission:20});
+  const d=unwrap(r);
+  if(d&&d.error)return toast('Servidor: '+d.error);
+  toast('Cadastro enviado! Use seu código '+code+' para entrar após a aprovação.');
+  document.getElementById('formAffReg').reset();document.getElementById('affRegBox').classList.add('app-hide');document.getElementById('affLoginBox').classList.remove('app-hide');document.getElementById('affCode').value=code;
+});
+function enterAff(){showView(vAff);switchAffTab('link');renderAff();startAffPolling();}
+let affTimer=null,affHeartbeat=null,affSessionStart=0;
+function affAct(){if(!AFF.meta)AFF.meta={};if(!AFF.meta.activity)AFF.meta.activity={visits:0,seconds:0,lastLogin:null,lastActive:null};return AFF.meta.activity;}
+function affTaxRate(){const s=AFF.settings||{};const taxes=s.taxes||ADM.data.settings.taxes||{comm:[]};return rateSum(taxes.comm||[]);}
+async function saveAffActivity(){if(!AFF||!AFF.id)return;await appRpc('affiliate_update',{aff_id:AFF.id,aff_pass:AFF.password,payload:{meta:{activity:affAct()}}});}
+function beginAffSession(){
+  const act=affAct();act.visits=(act.visits||0)+1;act.lastLogin=new Date().toISOString();act.lastActive=act.lastLogin;affSessionStart=Date.now();saveAffActivity();
+  clearInterval(affHeartbeat);
+  affHeartbeat=setInterval(()=>{
+    if(document.getElementById('viewAff').classList.contains('app-hide'))return;
+    const a=affAct();a.seconds=(a.seconds||0)+20;a.lastActive=new Date().toISOString();renderAffTime();saveAffActivity();
+  },20000);
+  window.addEventListener('beforeunload',saveAffActivity);
+}
+function sessionSeconds(){return affSessionStart?Math.floor((Date.now()-affSessionStart)/1000):0;}
+function renderAffTime(){const act=affAct();const el=document.getElementById('affActivityLine');if(el)el.innerHTML=`⏱ Sessão atual: <b>${fmtTime(sessionSeconds())}</b> · Total no painel: <b>${fmtTime((act.seconds||0)+sessionSeconds())}</b> · Acessos: <b>${act.visits||0}</b>`;}
+function startAffPolling(){if(affTimer)clearInterval(affTimer);affTimer=setInterval(async()=>{if(!AFF||document.getElementById('viewAff').classList.contains('app-hide'))return;await refreshAff();renderAff();},15000);}
+document.getElementById('affLogout').addEventListener('click',()=>{AFF=null;closeApp();});
+document.getElementById('affRefresh').addEventListener('click',async()=>{await refreshAff();renderAff();});
+async function refreshAff(){
+  if(!AFF)return;const g=await appRpc('affiliate_get_data',{aff_id:(AFF.id||AFF.code),aff_pass:AFF.password});const n=affNormalize(unwrap(g));if(!n)return;
+  affApply(n);
+}
+function affLink(){const base=(AFF.settings&&AFF.settings.siteUrl)||'https://nexvonfluency.com.br/';return base+(base.includes('?')?'&':'?')+'ref='+AFF.code;}
+function renderAff(){
+  if(!AFF)return;
+  document.getElementById('affTitle').textContent='Olá, '+AFF.name;
+  const affBadge=isApproved(AFF)?'aprovado':isCanceled(AFF)?'rejeitado':'pendente';
+  document.getElementById('affHello').innerHTML='<b>'+AFF.name+'</b> · Código <span style="color:var(--gold2);font-family:monospace">'+AFF.code+'</span> · Comissão <b>'+rateOf(AFF)+'%</b> · Status <span class="badge '+affBadge+'">'+(AFF.status||'aprovado')+'</span><div id="affActivityLine" class="lead-data" style="margin-top:8px"></div>';
+  const rate=rateOf(AFF);const taxRate=affTaxRate();const paid=(AFF.sales||[]).filter(isPaid);
+  const grossComm=paid.reduce((t,s)=>t+Number(s.value||0)*rate/100,0);
+  const retention=grossComm*taxRate/100;
+  const netComm=grossComm-retention;
+  const withdrawn=(AFF.withdrawals||[]).reduce((t,w)=>t+Number(w.amount||0),0);
+  const available=Math.max(0,netComm-withdrawn);
+  document.getElementById('affStats').innerHTML=[
+    ['Cliques',AFF.clicks||0],['Vendas pagas',paid.length],['Comissão bruta',BRL(grossComm)],['Líquido disponível',BRL(available)]
+  ].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  document.getElementById('affLinkInput').value=affLink();
+  document.querySelector('#affSalesTable tbody').innerHTML=(AFF.sales||[]).map(s=>{
+    const gross=Number(s.value||0)*rate/100;const tax=gross*taxRate/100;const net=Math.max(0,gross-tax);
+    return `<tr><td>${(s.date||'').slice(0,10)}</td><td>${s.client||'—'}</td><td>${BRL(s.value)}</td><td style="color:var(--gold2);font-weight:700">${BRL(gross)}</td><td>${BRL(tax)}</td><td><b>${BRL(net)}</b></td><td><span class="badge ${saleBadge(s)}">${s.status}</span></td></tr>`;
+  }).join('')||'<tr><td colspan="7" style="text-align:center;color:var(--faint);padding:22px">Nenhuma venda com seu link ainda.</td></tr>';
+  renderAffTime();
+  const b=AFF.bank||{};
+  document.getElementById('bkHolder').value=b.holder||'';document.getElementById('bkCpf').value=b.cpf||'';document.getElementById('bkName').value=b.bankName||'';document.getElementById('bkAgency').value=b.agency||'';document.getElementById('bkAccount').value=b.account||'';document.getElementById('bkPix').value=b.pix||'';
+  document.getElementById('affWdTable').innerHTML=(AFF.withdrawals||[]).map(w=>`<tr><td>${w.date||'—'}</td><td style="color:var(--gold2);font-weight:700">${BRL(w.amount)}</td><td><span class="badge ${wdBadge(w)}">${w.status||'solicitado'}</span></td><td>${w.payDate||'—'}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;color:var(--faint);padding:16px">Nenhum saque solicitado.</td></tr>';
+  const k=AFF.kyc;
+  document.getElementById('kycStatusLine').innerHTML=(!k||!k.selfie)?'Status: <span class="badge pendente">Não enviado</span>':'Status: <span class="badge '+(kycApproved(k)?'aprovado':'pendente')+'">'+(k.status||'pendente')+'</span> · enviado em '+(k.date||'').slice(0,10);
+}
+document.getElementById('affCopyLink').addEventListener('click',()=>{const el=document.getElementById('affLinkInput');el.select();navigator.clipboard.writeText(el.value);toast('Link copiado!');});
+document.getElementById('affShareWhats').addEventListener('click',()=>{const text=encodeURIComponent('🔥 NEXVON FLUENCY 🔥\n\nDomine qualquer idioma assistindo ao que você ama — acesso vitalício, sem mensalidade.\n\n👉 '+affLink());window.open('https://wa.me/?text='+text,'_blank');});
+document.getElementById('bkSave').addEventListener('click',async()=>{
+  const bank={holder:document.getElementById('bkHolder').value.trim(),cpf:document.getElementById('bkCpf').value.trim(),bankName:document.getElementById('bkName').value.trim(),agency:document.getElementById('bkAgency').value.trim(),account:document.getElementById('bkAccount').value.trim(),type:'corrente',pix:document.getElementById('bkPix').value.trim()};
+  if(!bank.holder||!bank.cpf||!bank.bankName||!bank.agency||!bank.account)return toast('Preencha titular, CPF, banco, agência e conta.');
+  const r=await appRpc('affiliate_update',{aff_id:AFF.id,aff_pass:AFF.password,payload:{bank:bank}});
+  if(!(unwrap(r)&&unwrap(r).error)){AFF.bank=bank;toast('Dados bancários salvos!');}else toast('Servidor indisponível — tente novamente.');
+});
+document.getElementById('bkWithdraw').addEventListener('click',async()=>{
+  const k=AFF.kyc||{};
+  if(!k.selfie||!k.doc)return toast('Envie a selfie e o documento na aba Verificação antes de sacar.');
+  if(!kycApproved(k))return toast('Seu KYC ainda precisa ser aprovado pela equipe.');
+  const rate=rateOf(AFF);const taxRate=affTaxRate();const paid=(AFF.sales||[]).filter(isPaid);
+  const gross=paid.reduce((t,s)=>t+Number(s.value||0)*rate/100,0);
+  const net=Math.max(0,gross*(1-taxRate/100));
+  const withdrawn=(AFF.withdrawals||[]).reduce((t,w)=>t+Number(w.amount||0),0);const available=Math.max(0,net-withdrawn);
+  if(available<=0)return toast('Nenhum valor líquido disponível para saque.');
+  const req={id:'S'+Date.now(),amount:Number(available.toFixed(2)),date:new Date().toLocaleDateString('pt-BR'),payDate:'dia 10 útil',status:'solicitado'};
+  AFF.withdrawals=(AFF.withdrawals||[]).concat([req]);
+  await appRpc('affiliate_update',{aff_id:AFF.id,aff_pass:AFF.password,payload:{withdrawals:AFF.withdrawals}});
+  toast('Solicitação de saque líquido de '+BRL(available)+' enviada!');renderAff();
+});
+document.getElementById('affPwdSave').addEventListener('click',async()=>{
+  const p1=document.getElementById('affPwd1').value,p2=document.getElementById('affPwd2').value;
+  if(!p1||p1!==p2)return toast('As senhas não coincidem.');
+  await appRpc('affiliate_update',{aff_id:AFF.id,aff_pass:AFF.password,payload:{new_password:p1}});
+  AFF.password=p1;document.getElementById('affPwd1').value='';document.getElementById('affPwd2').value='';toast('Senha alterada!');
+});
+function switchAffTab(t){
+  document.querySelectorAll('#affTabs .app-tab').forEach(b=>b.classList.toggle('active',b.dataset.atab===t));
+  [['link','af-link'],['sales','af-sales'],['bank','af-bank'],['kyc','af-kyc'],['pwd','af-pwd']].forEach(([k,id])=>document.getElementById(id).classList.toggle('app-hide',k!==t));
+}
+document.querySelectorAll('#affTabs .app-tab').forEach(b=>b.addEventListener('click',()=>switchAffTab(b.dataset.atab)));
+(function(){
+  const h=location.hash.replace('#','');
+  if(h==='admin')openApp('admin');else if(h==='afiliados')openApp('aff');else if(h==='entrar')openApp('login');
+})();
+
+/* ===== Rastreio de link de afiliado (?ref=CODIGO) ===== */
+(function(){
+  const p=new URLSearchParams(location.search);const ref=(p.get('ref')||'').trim().toUpperCase();
+  if(!ref)return;
+  localStorage.setItem('nf_ref',ref);
+  appRpc('increment_click',{aff_code:ref});
+  const chip=document.createElement('div');
+  chip.style.cssText='position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:140;background:#10B981;color:#fff;padding:9px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:0 10px 30px -10px rgba(16,185,129,.6)';
+  chip.textContent='🎁 Você foi indicado pelo código '+ref;
+  document.body.appendChild(chip);setTimeout(()=>chip.remove(),6000);
+})();
+
+/* ===== KYC: envio pelo afiliado ===== */
+function resizeImgData(file,maxW,cb){
+  const r=new FileReader();
+  r.onload=e=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');let w=img.width,h=img.height;if(w>maxW){h=h*maxW/w;w=maxW;}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',0.7));};img.src=e.target.result;};
+  r.readAsDataURL(file);
+}
+document.getElementById('kycSend').addEventListener('click',()=>{
+  const sf=document.getElementById('kycSelfie').files[0],df=document.getElementById('kycDoc').files[0];
+  if(!sf||!df)return toast('Envie a selfie e a foto do documento.');
+  const out={};let done=0;
+  const finish=k=>v=>{out[k]=v;done++;if(done===2)submitKyc(out);};
+  resizeImgData(sf,800,finish('selfie'));resizeImgData(df,800,finish('doc'));
+});
+async function submitKyc(k){
+  const payload={kyc:{selfie:k.selfie,doc:k.doc,status:'pendente',date:new Date().toISOString()}};
+  await appRpc('affiliate_update',{aff_id:AFF.id,aff_pass:AFF.password,payload});
+  AFF.kyc=payload.kyc;toast('KYC enviado! Aguarde a aprovação da equipe.');renderAff();
+}
+
+/* ===== KYC: visualização e aprovação no admin ===== */
+function admKycView(id){
+  const a=ADM.data.affiliates.find(x=>x.id===id);if(!a)return;
+  document.getElementById('kycTitle').textContent='KYC — '+a.name;
+  const k=a.kyc;const body=document.getElementById('kycBody');
+  if(!k||!k.selfie){body.innerHTML='<p class="lead-data">KYC não enviado por este afiliado.</p>';}
+  else{
+    body.innerHTML='<div style="text-align:center"><div class="lead-data">📸 Selfie com documento</div><img src="'+k.selfie+'"><div class="lead-data">🪪 Documento</div><img src="'+(k.doc||'')+'"><div class="lead-data">Enviado em: '+(k.date||'').slice(0,10)+' · Status: <b>'+(k.status||'pendente')+'</b></div>'+(kycApproved(k)?'<span class="badge aprovado" style="margin-top:10px;display:inline-block">Aprovado</span>':'<button type="button" class="mini green" style="margin-top:10px" onclick="admApproveKyc(\''+id+'\')">✓ Aprovar KYC</button>')+'</div>';
+  }
+  document.getElementById('kycModal').classList.add('open');
+}
+async function admApproveKyc(id){
+  const r=await appRpc('admin_set_kyc_status',Object.assign({auth:authOf()},{aff_id:id,status:'aprovado'}));
+  if(okRes(r)){toast('KYC aprovado!');await refreshAdmin();renderAdminAll();admKycView(id);}else toast('Servidor não confirmou a aprovação.');
+}
+document.getElementById('kycClose').addEventListener('click',()=>document.getElementById('kycModal').classList.remove('open'));
+document.getElementById('kycModal').addEventListener('click',e=>{if(e.target.id==='kycModal')e.currentTarget.classList.remove('open');});
+
+/* ===== Edição de venda / lead no admin ===== */
+let seId=null;
+function admEditSale(id){
+  const s=ADM.data.sales.find(x=>x.id===id);if(!s)return;seId=id;
+  document.getElementById('seClient').value=s.client||'';
+  document.getElementById('seEmail').value=s.leadEmail||s.lead_email||'';
+  document.getElementById('seWhats').value=s.leadWhats||s.lead_whats||'';
+  document.getElementById('seDoc').value=s.leadDoc||s.lead_doc||'';
+  document.getElementById('seBirth').value=s.leadBirth||s.lead_birth||'';
+  document.getElementById('seStatus').value=s.status||'pendente';
+  document.getElementById('seValue').value=s.value||0;
+  document.getElementById('saleEditModal').classList.add('open');
+}
+document.getElementById('seSave').addEventListener('click',async()=>{
+  const s=ADM.data.sales.find(x=>x.id===seId);if(!s)return;
+  const row=saleSrv(s,{
+    client:document.getElementById('seClient').value.trim()||s.client,
+    lead_email:document.getElementById('seEmail').value.trim(),
+    lead_whats:document.getElementById('seWhats').value.trim(),
+    lead_doc:document.getElementById('seDoc').value.trim(),
+    lead_birth:document.getElementById('seBirth').value,
+    status:document.getElementById('seStatus').value,
+    value:Number(document.getElementById('seValue').value)||0
+  });
+  const r=await appRpc('admin_upsert_sale',Object.assign({auth:authOf()},{sale:row}));
+  if(okRes(r)){toast('Venda atualizada!');document.getElementById('saleEditModal').classList.remove('open');await refreshAdmin();renderAdminAll();}else toast('Servidor não confirmou a alteração.');
+});
+document.getElementById('saleEditClose').addEventListener('click',()=>document.getElementById('saleEditModal').classList.remove('open'));
+document.getElementById('saleEditModal').addEventListener('click',e=>{if(e.target.id==='saleEditModal')e.currentTarget.classList.remove('open');});
+
+/* ===== Restauração de backup JSON ===== */
+document.getElementById('setRestore').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=async()=>{
+    try{
+      const data=JSON.parse(rd.result);let n=0;
+      (data.sales||[]).forEach(s=>{appRpc('admin_upsert_sale',{auth:authOf(),sale:saleSrv(s)});n++;});
+      (data.affiliates||[]).forEach(a=>{appRpc('admin_upsert_affiliate',{auth:authOf(),aff:affPayload(a)});n++;});
+      (data.operators||[]).forEach(o=>{appRpc('admin_upsert_operator',{auth:authOf(),op:{id:o.id,name:o.name,username:o.username,password:o.password||'',permissions:o.permissions||[],active:true}});n++;});
+      toast('Backup enviado: '+n+' registros.');await refreshAdmin();renderAdminAll();
+    }catch(err){toast('Arquivo de backup inválido.');}
+  };
+  rd.readAsText(f);
+});
+
+// ===== Vídeo embutido na página (iframe externo, sem pesar no HTML) =====
+const videoFrame=document.getElementById('apresentaVideo');
+document.getElementById('videoReplay').addEventListener('click',()=>{if(videoFrame)videoFrame.src=VIDEO_URL;});
+
+// ===== Olhinho para mostrar/ocultar senha em todos os campos =====
+document.querySelectorAll('input[type="password"]').forEach(inp=>{
+  const wrap=document.createElement('div');wrap.className='pw-wrap';
+  inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+  const eye=document.createElement('button');eye.type='button';eye.className='pw-eye';eye.textContent='👁';
+  eye.setAttribute('aria-label','Mostrar senha');
+  eye.addEventListener('click',()=>{
+    const show=inp.type==='password';
+    inp.type=show?'text':'password';
+    eye.textContent=show?'🙈':'👁';
+    eye.setAttribute('aria-label',show?'Ocultar senha':'Mostrar senha');
+    inp.focus();
+  });
+  wrap.appendChild(eye);
+});
+</script>
+</body>
+</html>
